@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126398;
-	b=GPLUrVTXjRSuNBn6NZ9WWegwt2V7Z8Jjnt7Wtqt26F0eQ7HhZ/SDshN7Bbgh3KkqH7Iu
-	 R6pS3wyXoDn1OpJ8z/sOroqbNkvb2v9CqgMCmdyHnDeMm28CKAtK6ULPaKh8h1gTu3a2j
-	 yzob6LLQKebTrn8Ho/p7G9uvNuUtiObZmqNZrvsFce/y7h94GfqCJrv+SCFluv0bW/lDi
-	 XpX44YBOo9I9DEVnFJZFvFVt5jefC1Y53Y/UMeOwtjHbL9x463tVYBjIwb7QaDsY3n70n
-	 ZSRdSrDuGPnxGWcK48z6tkWWwXrZKvDH+zRQgTdOvmZ4+avHFavNJxTW9nUFbWe/i1g==
+	t=1796126399;
+	b=MgInwh4hqP7u02NW/2jf2T/kJTexG1HbRx35dlybZi/dPHpi92DaoPznPjLHCzwri7BJ
+	 x5v94HiUoC8WV6HoTBS2X4rWejR/P0YojzVTES0Lqxss5E7kVbGiCBwyJIgm/jGDweN0e
+	 vHZiJ7EvoK2Ux9mYTp0O+koLmszoeW70DyAmzk69w+uhbF2teP8BXPBL1PqtuJwWx2IfQ
+	 uWQOm1T5uMpIB78l1m1u2A+P1FljC2lop3hrQ8+BRvPUsDrHC5d+lh+sZXEioHee4LB2V
+	 hmDXEzLqcR1HQEURAOZis+gm3sDix5y2YGviqDc0X/2P+E5xm7pw8+dXE8r778M7K7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126399;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=WO1HLXtjLe+iGrmaIORKDJFInemIYPt6lvR+z1ldziEZLkjUzurXAo2ReSl7cczT+bBE
-	 0DC7D/oidvlcAGIwsuIpBe7CxXfVhF4N7mW2XwgGyx+YuLzgIM87zlQg5yZoBW3uvXXKT
-	 mhKzz0mkdNDnosS4zy5iTUefO159mpuwdoOi0Abcqu1hMkYmbmGSJPba31n6sY7hht932
-	 jy20CK+3Z49ih688FE5m0PjvalcSxjxfxazgpRMrKlRDz3/ySArBEYaJLx1DUktuRfxhS
-	 nRj9IctbIb1gUF/9GtfyP1/jiNWe5y0W9ipFp/j1mdiWx+7h3ChyTs67GDwijo5UPDA==
+	bh=z7ZTqedXwTg4aQ4F9XfUo+w/NDQz/zz1jdFCNEDI+8M=;
+	b=4dljw/5hoOhT9B9kCviM7XLps05L3ByKpZcQCXvXaMH966lAv+vmqMPQO0+KLXCyPoM5
+	 Ey/2QTG7xhFwFHSzj/vzU9SRKv6Ywtpgtj5QNtGWxXUMAJhqej9ImdVTiOV7U64zBmPZX
+	 zyQRWlgR0zqKN0P6A6Wo39Y1TcO1GuOmXKjpg6h9YFT5RDhXTaj9A7kyX9xgqHq8owxw5
+	 ctg4ov0tF6jCMwlLQlIFXaYavW+lIJTCX+qmyOoynHNGoIpxB+zDVOUuZO1gB04a22EuG
+	 23JLe5FAlv1VhWVQzxr0DHHgCK6c2bbFAwrbYYAObmBCScC97mcim1hWHeWtL6Y/oVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Lxh0k7cH;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=K5gwbI7+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4CB606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4A9606A6A3
 	for <bridge@lists.linux.dev>; Tue,  1 Dec 2026 11:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4CB606A6A4
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4A9606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Lxh0k7cH
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=K5gwbI7+
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8BF6920284F;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7C7A42020B9;
 	Tue, 01 Dec 2026 12:59:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126392;
@@ -43,40 +43,40 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=Lxh0k7cHpX9L9D0TFsyjPAlFdj20PwvvN8pci1bAHYEeVew9O6lj+Wf/7C7iDNH3QUIw5m
-	VvT3aowqm71SLwjuKT3NTYIXc22F1FAc3z2bj42f0wK1Rk3BkNSUHPkijA8PgNwWB3iFE/
-	3WiiViUf15MI/HSYtRDrQmfZedwDgtzUkhDleIXvTOo6xXNsL/bgMTKq50mUB51f1wGej3
-	qwrSXbQimxNX2Ox56zGWxnGaOOKyijAw+EJ3TrsnkQtnTRtgpFsAjQUyN41e8ng9mUqGLu
-	BDcrtBydNY/5mAY8hkZJsPmydVK48N0e2uFHNR1LTttJqsxiAKkb3f7oPzX8fg==
+	bh=z7ZTqedXwTg4aQ4F9XfUo+w/NDQz/zz1jdFCNEDI+8M=;
+	b=K5gwbI7+bw0ady2aOj1C+nZe2jnJ6LX4lgKxZKaM/lEaAgoThJCgfYwG0Oz8QnSV4QWtRa
+	5lM9RV8reugssfwXz3l++4jyQ7feefXFnbdaFsOP1E0Cd6AkZdo0YdyQiMa5qY7TJ5vKSj
+	5LcDBCUIjxLx6OJKbI5Rx+g2GOscV6FSfJxpGoLE+G5b6n/cKMILt83sosEnRVBmPqjueQ
+	rlyU3+uR4vU5aaENHqlIK6opf1qsN5UA2/cUArnaX+lAs0VPOQhTclwgQs70dOKSvRY+SL
+	Dwbb7JEGlEFm9qkkmmxD3Y6fQlJYFRc+AUWBxOhB9e/eDmEsCjEzwtTOBbse/Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126392;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=KkW5AzIBTj2bySjXTO+26AWEBqZJY2pMY1YOx31ln18BR7lfmAYliviWTJOpqLb8axbAde
-	P1/mnzzzQPkNtHX1ioLLUDcda0I9ypfwm0xNjLo08xNGA7uH0I/T6idlwuvcPwQ6tmCxR8
-	QhE1PlL5rMMNCoSEomTYS0EqtFL9/81KZJbMyaiMZF+Z/jECihiyrLBqiFU0VxKbrekQEY
-	STo43Me5FHO/yaQWJrnTEHROrfILD+qmqxT94Nr3jCbc1RfAFWnOmPijGKHYsm0mdBJwe7
-	nF5PwOf27tah1sMoIc19ZoOfUAHlKdYsW08f0FRwvVRqi0pBsnNSDfYdJO1Iuw==
+	bh=z7ZTqedXwTg4aQ4F9XfUo+w/NDQz/zz1jdFCNEDI+8M=;
+	b=E1GcFXN4c5+uqJj1ZsnTgrj+AytuppzpMVyR7zvvP3GKfcJ1yky6mQnqWToJUio+B789LR
+	16/wDlngXBOaheOT5Q1xhJoc/a+5K8CtU8p88jrh3rjVVQ7r2HAmFEKRbf5t3xxFB2c8kM
+	T95rnC39q6DBvdJWVI0XOTB9EqXANBnLyyv44tr/AJFIhMgZLC1ganDeiDVWxIRbgizy8h
+	ZLMzEjisr8/WACeChKs0S/WcKUxc4+I/0yTL1Hf7xNgMQXqyWYOVCMVPkK9ejuWJUMi885
+	JXU7z+GE3XkWchhPWlaKicADcKmDZw6bxDpP5HYQ/2Yd4xfQpXQjyJPgOI9FHQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126392; a=rsa-sha256;
 	cv=none;
-	b=eaTWzEEnvwJ2RjanU0Q3ZRrIfgYph17VcJTeRnFX0nWxOUKZPOQPXUPt576grDecmrYGBw
-	yoWhbOw2EEKoWcRbRxgWmfbZhK2TZPrZaa27EGwvioh9aiGTzDhypFpPgAIfN4tH+beiQv
-	xZCQzNYDFFmg6GZyQw+0f7SouZ7BaOzKuG5DLvqu9f2oTQHEP1kAXXAP+V7+AKAqsmmCNR
-	eh+5JFNbZXaDjfX4qdTOxwuwqPpDXZ276kpgdjGOfAbLoRQVc1bnJx0JZjvOj2QOIikfF8
-	CizF04uxwzKrYKB6mIsK9VA10PEXgIJ4VPoWUF/Jl/KDN4KAo+gTCwTfbrWIrw==
+	b=IKWT4toED7M4iaE7m7lSJ4n9E5Da25dAW9dHMmKZ1anBrEnJxYd+cC+WJb6SKl847bVVcH
+	Yaq7zjkfT60rE90bup0lYeMnS7N+laKhsKPmk/SlDYaDZuATRJzNPr+7mBkDw5fXGDOVAu
+	zN1jUtJ6Pvwg7XndCMiiwUk06kZCGaNatc58QLnzrF+AiKYvqXKhxNj/9Z2Nk+1id4MRVX
+	NAgdnouoCBW/smtnOB5pSOpXsbxWSel8sbXK1ufZpNFJyFrkSHr63F9c+97ZrDPX0wVYCA
+	Hs2LaJDzGeWApatSwJWjtnMoTJ0y216u+36E46eus37bwlyfE61+ns5CyNH4pQ==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 40E23381F0F; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
+	id 3D50938116F; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 12:59:50 +0100
-Subject: [PATCH net-next v2 7/7] net: dsa: microchip: ksz9477: report the
- trapped link-local groups
+Date: Tue, 01 Dec 2026 12:59:48 +0100
+Subject: [PATCH net-next v2 5/7] net: dsa: microchip: ksz9477: do not learn
+ addresses on the CPU port
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ksz-stp-link-local-v2-7-5dd1201d67c6@pengutronix.de>
+Message-Id: <20261201-ksz-stp-link-local-v2-5-5dd1201d67c6@pengutronix.de>
 References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 To: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
@@ -103,79 +103,191 @@ Cc: Simon Horman <horms@kernel.org>,
  Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-Tell the tagger which link-local groups the KSZ9477 family and LAN937x
-trap to the CPU. The tagger then no longer marks these frames as
-forwarded, and the bridge can forward them to the other ports of the
-switch, as group_fwd_mask and the STP state allow. With STP off, the
-bridge now also relays STP BPDUs (01:80:C2:00:00:00) between the switch
-ports, as a software bridge does.
+Do not learn addresses on the CPU port of the KSZ9477 family and
+LAN937x. Set ds->assisted_learning_on_cpu_port instead, so that DSA
+adds the addresses that the bridge learns on ports outside the switch
+as static entries on the CPU port.
 
-Tested on a KSZ9893: with the group_fwd_mask bit for 01:80:C2:00:00:0E
-set, the bridge relayed 20 of 20 frames to that group from lan1 to lan2
-with this change, and 0 of 20 without it.
+The patch "report the trapped link-local groups" lets the bridge
+forward some trapped frames in software, for example BPDUs while STP is
+off. It sends them back through the CPU port with the original source
+address, and a learning CPU port would record the sender there. Frames
+from the other switch ports to that sender would then end at the CPU.
+I saw this on a KSZ9893.
+
+While a KSZ9477 offloads HSR, the CPU port learns as before, because
+DSA adds no entries for HSR ports. HSR and a bridge use the same CPU
+port, so it cannot learn for one and not for the other; they are no
+longer offloaded at the same time. This combination was already
+problematic before this patch: with a bridge on top of hsr0, the CPU
+port could learn the ring nodes.
 
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
+Q: Does a refused HSR join really fall back to software HSR?
+A: Not after an earlier HSR offload on that port: ksz9477_hsr_leave()
+   does not clear the HSR feature flags that ksz9477_hsr_join() sets, so
+   the HSR core still treats forwarding as offloaded. This is older than
+   this series, and I did not fix it here.
+
+Q: Why not a static CPU-port entry for the HSR MAC address instead?
+A: I cannot test HSR offload, and HSR is not related to this problem.
+   That would be a separate change to the HSR offload code.
+
 Changes in v2:
-- Commit message: say that the bridge relays BPDUs with STP off
+- Turn learning on the CPU port back on while HSR is offloaded
   (sashiko).
-- Drop the helper comment; the field comment covers it.
+- Do not offload HSR and a bridge at the same time.
+- Flush what the CPU port learned when HSR offload ends.
 ---
- drivers/net/dsa/microchip/ksz9477.c      | 1 +
- drivers/net/dsa/microchip/ksz_common.h   | 8 ++++++++
- drivers/net/dsa/microchip/lan937x_main.c | 1 +
- 3 files changed, 10 insertions(+)
+ drivers/net/dsa/microchip/ksz9477.c      | 49 ++++++++++++++++++++++++++------
+ drivers/net/dsa/microchip/ksz_common.c   |  9 ++++++
+ drivers/net/dsa/microchip/lan937x_main.c |  9 +-----
+ 3 files changed, 50 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
-index 095830fb5273ed4164af7955a5485290bf1e9c6e..17c55e4311eadcfb7974219c351aa7d88ea2819a 100644
+index 98211d9835734c52f25dcbf7494df45166bcc8da..2b563e44945413b95941776146b05399cda11ab8 100644
 --- a/drivers/net/dsa/microchip/ksz9477.c
 +++ b/drivers/net/dsa/microchip/ksz9477.c
-@@ -2127,6 +2127,7 @@ static int ksz9477_connect_tag_protocol(struct dsa_switch *ds,
+@@ -1710,7 +1710,6 @@ static int ksz9477_setup(struct dsa_switch *ds)
+ 	struct ksz_device *dev = ds->priv;
+ 	u16 storm_mask, storm_rate;
+ 	struct dsa_port *dp;
+-	struct ksz_port *p;
+ 	const u16 *regs;
+ 	int ret;
  
- 	tagger_data = ksz_tagger_data(ds);
- 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+	ksz_tagger_set_link_local_to_cpu(ds);
+@@ -1792,13 +1791,7 @@ static int ksz9477_setup(struct dsa_switch *ds)
+ 	if (ret < 0)
+ 		return ret;
  
- 	return 0;
- }
-diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index 7b96d110b1f64f4226ee7a371da38cd7e5b3767a..76f08e4dd9235912b9515b6431284745f68c4341 100644
---- a/drivers/net/dsa/microchip/ksz_common.h
-+++ b/drivers/net/dsa/microchip/ksz_common.h
-@@ -7,6 +7,7 @@
- #ifndef __KSZ_COMMON_H
- #define __KSZ_COMMON_H
+-	/* Start with learning disabled on standalone user ports, and enabled
+-	 * on the CPU port. In lack of other finer mechanisms, learning on the
+-	 * CPU port will avoid flooding bridge local addresses on the network
+-	 * in some cases.
+-	 */
+-	p = &dev->ports[dev->cpu_port];
+-	p->learning = true;
++	ds->assisted_learning_on_cpu_port = true;
  
-+#include <linux/dsa/ksz_common.h>
- #include <linux/etherdevice.h>
- #include <linux/irqdomain.h>
- #include <linux/kernel.h>
-@@ -836,6 +837,13 @@ static inline bool is_lan937x_tx_phy(struct ksz_device *dev, int port)
- 		dev->chip_id == LAN9372_CHIP_ID) && port == KSZ_PORT_4;
- }
+ 	if (dev->irq > 0) {
+ 		ret = ksz_girq_setup(dev);
+@@ -1897,6 +1890,29 @@ static int ksz9477_tc_cbs_set_cinc(struct ksz_device *dev, int port, u32 val)
+  */
+ #define KSZ9477_SUPPORTED_HSR_FEATURES (NETIF_F_HW_HSR_DUP | NETIF_F_HW_HSR_FWD)
  
-+static inline void ksz_tagger_set_link_local_to_cpu(struct dsa_switch *ds)
++/* The HSR ports are in no bridge, so DSA adds no static entry for the HSR
++ * MAC address on the CPU port. Let the CPU port learn it while HSR is
++ * offloaded, so that frames to that address are not flooded to the other
++ * ring port.
++ */
++static void ksz9477_hsr_cpu_learning(struct dsa_switch *ds, int port,
++				     bool learning)
 +{
 +	struct ksz_device *dev = ds->priv;
++	struct ksz_port *p;
++	int cpu_port;
 +
-+	ksz_tagger_data(ds)->link_local_to_cpu = dev->link_local_to_cpu;
++	cpu_port = dsa_upstream_port(ds, port);
++	p = &dev->ports[cpu_port];
++
++	p->learning = learning;
++	ksz_port_stp_state_set(ds, cpu_port, p->stp_state);
++
++	/* Drop what the CPU port learned while HSR was offloaded */
++	if (!learning)
++		ksz9477_flush_dyn_mac_table(ds, cpu_port);
 +}
 +
- static inline int ksz_get_sgmii_port(struct ksz_device *dev)
+ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
+ 			    struct net_device *hsr,
+ 			    struct netlink_ext_ack *extack)
+@@ -1937,6 +1953,17 @@ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	/* The CPU port learns while HSR is offloaded, so it would also learn
++	 * the senders of frames that an offloaded bridge forwards in software.
++	 */
++	dsa_switch_for_each_user_port(hsr_dp, ds) {
++		if (dsa_port_bridge_dev_get(hsr_dp)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "HSR offload not supported while a bridge is offloaded - using software HSR");
++			return -EOPNOTSUPP;
++		}
++	}
++
+ 	/* Self MAC address filtering, to avoid frames traversing
+ 	 * the HSR ring more than once.
+ 	 */
+@@ -1963,6 +1990,8 @@ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
+ 		data |= HSR_DUPLICATE_DISCARD;
+ 		data &= ~HSR_NODE_UNICAST;
+ 		ksz_write8(dev, REG_HSR_ALU_CTRL_0__1, data);
++
++		ksz9477_hsr_cpu_learning(ds, port, true);
+ 	}
+ 
+ 	/* Enable per port self-address filtering.
+@@ -1998,8 +2027,10 @@ static int ksz9477_hsr_leave(struct dsa_switch *ds, int port,
+ 	ksz_port_cfg(dev, port, REG_PORT_LUE_CTRL, PORT_SRC_ADDR_FILTER, false);
+ 
+ 	dev->hsr_ports &= ~BIT(port);
+-	if (!dev->hsr_ports)
++	if (!dev->hsr_ports) {
+ 		dev->hsr_dev = NULL;
++		ksz9477_hsr_cpu_learning(ds, port, false);
++	}
+ 
+ 	ksz_switch_macaddr_put(ds);
+ 
+diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
+index 78af51c182b91d4903c002b1b3f65be9599d19e2..86959d5ac16eb21fb7e1d984f6e65afc2a8593f6 100644
+--- a/drivers/net/dsa/microchip/ksz_common.c
++++ b/drivers/net/dsa/microchip/ksz_common.c
+@@ -2798,6 +2798,15 @@ int ksz_port_bridge_join(struct dsa_switch *ds, int port,
+ 			 bool *tx_fwd_offload,
+ 			 struct netlink_ext_ack *extack)
  {
- 	return dev->info->sgmii_port - 1;
++	struct ksz_device *dev = ds->priv;
++
++	/* See ksz9477_hsr_join() */
++	if (dev->hsr_ports) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Bridge offload not supported while HSR is offloaded");
++		return -EOPNOTSUPP;
++	}
++
+ 	/* port_stp_state_set() will be called after to put the port in
+ 	 * appropriate state so there is no need to do anything.
+ 	 */
 diff --git a/drivers/net/dsa/microchip/lan937x_main.c b/drivers/net/dsa/microchip/lan937x_main.c
-index 6e95630f99008ea2c02fc4998a004a34d732b2dd..ddb495a0082a237199fc3c6aa35faea85bd4cb4a 100644
+index f0fb9498026120b3069b31d01bd0252be6f15403..6e95630f99008ea2c02fc4998a004a34d732b2dd 100644
 --- a/drivers/net/dsa/microchip/lan937x_main.c
 +++ b/drivers/net/dsa/microchip/lan937x_main.c
-@@ -916,6 +916,7 @@ static int lan937x_connect_tag_protocol(struct dsa_switch *ds,
+@@ -770,7 +770,6 @@ static int lan937x_setup(struct dsa_switch *ds)
+ 	struct ksz_device *dev = ds->priv;
+ 	u16 storm_mask, storm_rate;
+ 	struct dsa_port *dp;
+-	struct ksz_port *p;
+ 	const u16 *regs;
+ 	int ret;
  
- 	tagger_data = ksz_tagger_data(ds);
- 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+	ksz_tagger_set_link_local_to_cpu(ds);
+@@ -843,13 +842,7 @@ static int lan937x_setup(struct dsa_switch *ds)
+ 	if (ret < 0)
+ 		return ret;
  
- 	return 0;
- }
+-	/* Start with learning disabled on standalone user ports, and enabled
+-	 * on the CPU port. In lack of other finer mechanisms, learning on the
+-	 * CPU port will avoid flooding bridge local addresses on the network
+-	 * in some cases.
+-	 */
+-	p = &dev->ports[dev->cpu_port];
+-	p->learning = true;
++	ds->assisted_learning_on_cpu_port = true;
+ 
+ 	if (dev->irq > 0) {
+ 		ret = ksz_girq_setup(dev);
 
 -- 
 2.47.3
