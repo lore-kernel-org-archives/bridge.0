@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796126395;
-	b=nPYz7ZiCxVzpZAKB5gF6NSPZ4mBpYZTI9+mJ4b2A9qCkarAIe59XITNS2BD7a8Ydbh+l
-	 VmdBUYA7L4iXLiGODc1hIPfbje30ueQSC+7uCH1qxLgsFD9V08hCUQLLH/mLNSpmgQgVI
-	 aIjeBdR4o+A+NlvMxt+lbSqEYzXl9plPW4AXFS5XJ2+xnnVAyHkXAKJuQHFdg3uGoJDKy
-	 UI7N2syPDhkSr7FPnEaeaYayaVSld2pw/FIcJdfNUzEzROGCu+EuFbn+c8/gJpjujygvu
-	 w2J1qG2ZjXMQLlAU8gU5gjFrB/WpkLaR3KfQ37IET8XHRe2HSaaQQZV/QX3Lp4AajSg==
+	b=Dh0MgG9aK5hYgsPURmIgiEkaoT/ac7J5QvolhrLEF1OK0JYWLQ/XtrES60MZwsEHU1dg
+	 q2Hr42uFPzkbombCXOwX3nfHvRD/IQln8h51+fB2JUQVYNjnL3r+LJPps7RGrj8muJnzl
+	 gveI3M06g1oY/nummE5BqXELF9aMPfXSQDFHKDIc8te6cJOXjx9uURUcFBXtBYH04fqsf
+	 HcGutN2idyXgQ1fTHMQ/Ase/T1j2zpz5qSn7tXgTgHPoVmd9gvExoZqqcF1CBe101l51r
+	 2mbtQ5j7ar4bOu3jGl4g4QMwhdzPme2fA2BU5+CLbdETspIzF8lKyQSQTZD2MMw6Ngg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796126395;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=OrZpi/ZNoRYjGTzSrPNC7xvmgFHielH54Bv3n5Ef5AbibfV8cY3cwahb+uqMXKbJc8xs
-	 MBesUBsVjrk19sNrshyteEsULSDwXogCiKlGn1suKr8Dq284YQeKcEMkt2QJFnYYLIq7u
-	 NRExo2Lzx7m8JNzBDxivX6BOSZwuQGnZZs0774n00pczhq+Y6V8LYfzOpZEJ/anUeZtrE
-	 t9vc3SEe5Xx6UdP4x4HvAMc8WQ8SSRoF9vooa+rHcaHNzrg8uJHuilDmUqDbzX8IB7Xk3
-	 QimG7YAklUPjX9rB4EEMflmQU69+hBi0FjLWL0YFDC/+6rWba3uBNKRZ00ddhVcWhdQ==
+	bh=83+ol3+b9xLlcWM3WiNVkblMB1pM+p8WpRBplfGze1Y=;
+	b=48b5in0BhVEMF/wNWYiQZwpYeVWLQddfKLN3GA1LzSM74z5RxwirvsmdofkhM15gRUM9
+	 4OTQYm+EN4Qcc+itM32MyVycuARr2nj1uhipdQZNSlMOFNBuPQQrJaYODr7rGS59oiyL+
+	 KhU3CdNy9eAKiAE1IDBWAXBH83RAJ5MH3nHyloJ4CRpUPWpRoHrwCT69vYb7v/7T8bFWD
+	 x/33NBZuVCAX8/vg9ze8GsaXP4Bz7fjGCwWdCgng/pZyVgPhXEn1CbevRvRYK+PRQDSTu
+	 27nchUH8zjQ2jzHIMp9+BG6Bg4jM/cZedeMaPnB+vauXnCXnnie/JArdIrjZ0qTzrEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=API5LFZp;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OPyoPhIq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E58F606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E43E606A327
 	for <bridge@lists.linux.dev>; Tue,  1 Dec 2026 11:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E58F606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E43E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=API5LFZp
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OPyoPhIq
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4EB9D200883;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 52615200EA6;
 	Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126388;
@@ -43,39 +43,39 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=API5LFZpz5leKaU8Ckf5S1xnx0Q32xhF0zsT0CB/s7TH9ugMRh2KD8lHJJNHe0HaCGY+iT
-	PY6kRkZe2akRH98mcXRgMEt51/mz5ny8j5TURiuIB8/uYjzlgX9sRl2NHVpIA0w+4zP1Pl
-	3pNLgKiE9tFZ4H7Uw7oR6BGScXt7femRG6cXPQn4Ndn+w8HQzABInm3LYKPaWjmMRPKeUj
-	HzJkBTd7VEOFfAKXSdOMfJcOxEdEl2uHp5r8obU/1GbG7VgP6lkP4NqD+PMK6okFY7sBgO
-	6eyu5sqeF8sa/ptZfgcg7HgdQt+cWVf47MmpF3auwVDhrrt0/Q0kxOIYNmIcvg==
+	bh=83+ol3+b9xLlcWM3WiNVkblMB1pM+p8WpRBplfGze1Y=;
+	b=OPyoPhIqXg/75DFpFFoafI+z7u8FQX9MQWEkd8lbncubXmoNfv3V29mNtwEN4diifCJA+O
+	I0jMo41RlvyfRY+4R05pYM2fOfefntZvX22Qd/Q9vTYJaOHx19RiGujzAUnpgQOtiVutK/
+	a+11kJ8xtekOjNjnUl2n8vrarbMg3Av+gMHnQ2HMV3YLjSkVPqiAlVEZdrXVmVAV9AreE6
+	m2zzZ96w9ZnUYvSc0ITjWI4nYLqx8n0edNxP2+H3WT/AkpuBfPhZXd8QicV9cR8LykH512
+	RvlGEv0Xo0Qa33qJ9ZyA97nq5jn4IkZx19ZvM+yiPTs+Rz2kCzuOgZfTJzyxGg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126388;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=YnpTnp/JRExooErEopL9wk3e6VK0EHKKNwkjNsuAfRb3XMQpKVTCQuOo4Gh2gZfkx0QN8d
-	lpg4tPj8zGbTyGJqYRRttEJ5G66nWdrofdg+hHhnwcu+1GnOvXEDoqcsAIkD+DYFAdN1+e
-	DTb7lg1Y4Z7w+7eAsLTfc4XKpPRqAf7Vs5nyaPNptOpDVWkmslbitJBLKFyAEVRg8vvi3t
-	ZGsn6MwAMp/L8AqpUmH2oxAeAg4flqjUV8o+CAMKTQpXF9Hghc1uJXd16U4DMzDAMBTBgP
-	c9aBWRNyvDVjfAe7/KdNjuDEY75TY6yxLjt59tlbIEkuLBLnRoaeAU8Q+5F4hA==
+	bh=83+ol3+b9xLlcWM3WiNVkblMB1pM+p8WpRBplfGze1Y=;
+	b=Qds0ZjQkYetDvAZDT0yvraTrrFWjK6M/RAMRv2z0Rbvmn9+baAmXWkVIWL5cdfPi8vqy8D
+	uzxyeOQ+7AaQdvwrbsRD8uRIcmEGsXCHOaRpp3XqCvMDUqfQrnw0ahYgWR9gHFlaNDeCzc
+	4UE5kh2IKmo4IluIczc9TBNIETMONYeXmEvyG/9JNLfrTv5vUWDFTnFDMvPqUoaVNKMhPq
+	/8L+ea2iII//eZe76yzIxwVLaTj0qkvnWEq2zZM6U7ye9cNHuFlm0SLD+PPxovRQSuD3gP
+	BcVp7UWBoldoZ9VfUmLTAYQfUSEKOwb7i+0SlJo11YDDGIjv0Xc2Nbz8XjfE3A==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126388; a=rsa-sha256;
 	cv=none;
-	b=bD0q2DeEWFiis3m1Ahlh5CWiuNb8u1vcnB6KCPhzfZaGJO6pbiCA9IqQzCZyolDdMxCHJ1
-	JCAXeOO3miHQ1E/mQ9XlynAj/PRgJtxZ/C9kcb/mYZbgo0CMEIEKGufRY9deOO1hAWy7ix
-	C3VGse9M7NoXamgEENqv41iSudccWoV5LBbmN/wgr2w99V0HE+363uN9RVhZFmxZg6hWBU
-	YNdyBt6tA9ngMnZ11JbBYZwFq6mtgUbpnzXKRVHr4iMhARGuDlTh5lWeuWRwVg6C6Dm5n0
-	I4BkNlMfTu+gLY1WgV0tf3bnUtSq/ei16I+BfpLQB+UBC0YEtYMlev498PrGCw==
+	b=Y02VqkVAOiJo3WxCK/VNbOZ1FCnDAy3/ZDFKzYLBIp9stQyhAVO3fPiNLsNUsvSdriVzYB
+	khBulILQOpp75oXsVhO0JyqAVMma2VZ4c5DtybbjTf0akSp0UCbgR8UGfPx6m+i5PTGMfX
+	pv66btpSuxyLRa3aP/RIEfJGE4zg2zbxTY/fSY5a6hbnHtdK60tgcLtEyIzOnoUs4leUh7
+	ouUDP62Bf4Dk1GAu3yqj/E9d+yyioO6icvB8x91+8LrL9rcFQ8wW6nXFVmEfK8wI556CNP
+	RYVCbjIeG5DwgPrvGlNpx3pH7mmvgVSrEltVnPEl9ieO7Rb26FoRRyPgWgGRug==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 35AF838045F; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
+	id 372A9380AC7; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 12:59:44 +0100
-Subject: [PATCH net-next v2 1/7] net: dsa: add
+Date: Tue, 01 Dec 2026 12:59:45 +0100
+Subject: [PATCH net-next v2 2/7] net: dsa: tag_mxl862xx: use
  dsa_link_local_offload_fwd_mark()
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ksz-stp-link-local-v2-1-5dd1201d67c6@pengutronix.de>
+Message-Id: <20261201-ksz-stp-link-local-v2-2-5dd1201d67c6@pengutronix.de>
 References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 To: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
@@ -103,61 +103,31 @@ Cc: Simon Horman <horms@kernel.org>,
  Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-Add a helper that marks a received frame like
-dsa_default_offload_fwd_mark(), except for link-local frames that the
-switch traps to the CPU.
+Use the common helper instead of the open-coded check. No change in
+behaviour.
 
-Some switches trap all link-local groups (01:80:C2:00:00:00 to :0F),
-others only some of them. The tagger must not mark a trapped frame, so
-that the bridge decides whether to forward it. tag_mxl862xx.c
-open-codes this check for all groups; tag_ksz.c needs it for a set of
-groups that depends on the switch.
-
-Suggested-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
 Changes in v2:
 - New in v2 (Andrew).
 ---
- net/dsa/tag.h | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ net/dsa/tag_mxl862xx.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/dsa/tag.h b/net/dsa/tag.h
-index cf52283fe9df47685a2c8b605f42727691439830..d3a55438fc7a78b689f1a68c6dd9a7c22a3cbea4 100644
---- a/net/dsa/tag.h
-+++ b/net/dsa/tag.h
-@@ -241,6 +241,31 @@ static inline void dsa_default_offload_fwd_mark(struct sk_buff *skb)
- 	skb->offload_fwd_mark = !!(dp->bridge);
- }
+diff --git a/net/dsa/tag_mxl862xx.c b/net/dsa/tag_mxl862xx.c
+index 87b80ddf094632fd2842be9ef63daa277fd5596c..163b160ef19d7448eaefa601b267b5f0dddf1fe9 100644
+--- a/net/dsa/tag_mxl862xx.c
++++ b/net/dsa/tag_mxl862xx.c
+@@ -89,8 +89,7 @@ static struct sk_buff *mxl862_tag_rcv(struct sk_buff *skb,
+ 		return NULL;
+ 	}
  
-+/* All link-local groups, 01:80:C2:00:00:00 to :0F */
-+#define DSA_LINK_LOCAL_ALL	GENMASK(15, 0)
-+
-+/**
-+ * dsa_link_local_offload_fwd_mark - mark a frame unless the switch trapped it
-+ * @skb: received frame
-+ * @trapped: link-local groups that the switch traps to the CPU, bit N for
-+ *	     01:80:C2:00:00:0N
-+ *
-+ * Like dsa_default_offload_fwd_mark(), but leave frames to the groups in
-+ * @trapped unmarked. The switch did not forward them, so the bridge decides.
-+ */
-+static inline void dsa_link_local_offload_fwd_mark(struct sk_buff *skb,
-+						   u16 trapped)
-+{
-+	const u8 *addr = eth_hdr(skb)->h_dest;
-+
-+	/* is_link_local_ether_addr() limits addr[5] to 0x00..0x0f */
-+	if (unlikely(is_link_local_ether_addr(addr)) &&
-+	    (trapped & BIT(addr[5])))
-+		return;
-+
-+	dsa_default_offload_fwd_mark(skb);
-+}
-+
- /* Helper for removing DSA header tags from packets in the RX path.
-  * Must not be called before skb_pull(len).
-  *                                                                 skb->data
+-	if (likely(!is_link_local_ether_addr(eth_hdr(skb)->h_dest)))
+-		dsa_default_offload_fwd_mark(skb);
++	dsa_link_local_offload_fwd_mark(skb, DSA_LINK_LOCAL_ALL);
+ 
+ 	/* remove the MxL862xx special tag between the MAC addresses and the
+ 	 * current ethertype field.
 
 -- 
 2.47.3
