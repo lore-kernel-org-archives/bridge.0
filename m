@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130630;
-	b=V4lmleEnQJCDOZ2+mRBgkvfX5YGLz9DfQYHrHtjDu6YOz4yiyqbhqc7uy5k3sdgw6Nms
-	 AmSiI7w3N4/FRZp7M6S7UxUOAhq3YEVaW//P40vGNev7NiYTqNpiUncWYSZKtGr+i52H8
-	 YiH7GLXFV3soTWIQ0Mqn1MSrPosPl1mgie7mg2qkoEjb5y+s0ZlNdrqRsFbrnw/vzxPcn
-	 hnd+O/bWIlIfUTBvKZMyZX13g7yp0JL86ISP6566PWFbwAGN2mKINLrHlKDVV6gF1hCeC
-	 dXQR5d6IEMB+dVm6SW5rBsjQLIiXKeqfuKxUaVhkr/FdabF0njyZDk725I9P6Y6/D4w==
+	t=1796130632;
+	b=xuigKohzzA1wqsr+a3C17eRr//G4Nbxt+N3tncMZn/+h08OJ1BAeIh/sdX6VxjOfR8TB
+	 wAJMzRZWLXRM7LPtFhYIo6SZp1FOLwAsWZkY659YMvSa33RhHFG5UodBO8BkrFn6YZ82f
+	 QsmUNX98UzXkZL0BXKVlUjxXlKOsfG3qbeJdq6yGQcjwGqf8BnmDkU033AE0qa6tNttBV
+	 6kn57+C7Xqkp7/GMgZBtce9SZn4MifSn1Hi9xOQWM/HrSysitjI5kSfz/ZBB7fmFMPLLY
+	 9VlVrH9y4/1f2YDktXwLYzZXl6eD2D6fmXu6hAD13tqe4Ae2h4k7MaS8jpR7ssA+iRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130632;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=D7VeqERR7suQ8HYoyXM6BC/yUhu5QT86Hepswf53vkQ=;
-	b=m23CIMKK1MIytqpTqnVtQPriK5MBGLalxUUUeg+S1zNQ5XCa5WKD+BmNAefwFnep5rYV
-	 lItfehJqzZPMehxMuqiEe/IUAx5Ko9UnSKqWrbUo2xJUg+Ln1jFdygUcjtvSTc2TYCr4a
-	 d6Ox2YmWo8w5RQOshjGH3HO9lqx7WpD0wKV+i86uvn6rBVby8ULW8oBC3Wh57fdujx7kM
-	 x62lXXkQvqTsfGg4zkHkFba29UXDQ8NLovmof7nC86zaPpByskzlBQc85ITG+RWG4Fmxy
-	 fYFL7rhXaFRrqlJVefr63JHf02gOcgAL9YABOfRa6KSYIqSieg79JseYuqUb1+mysfQ==
+	bh=mlLuagojTRuKe0cvatsvTZiNpzVvdjZpC5y0IGaj0kA=;
+	b=u8MPxMN1+qJ/BhhjzoZ0RTq2CPOfl26BEiTZ7r881dZ2kOT3cAXYbNuTzb1/ONlAjrEj
+	 R+gQdfJaxQ6UBcwes6Qg3ht+KgJCoyDfnh0ZkPiqE8y8oE8Qhg1KkrM2UAftTt4tNnAdj
+	 The2cccu/tBlrtiNWpOasT88xG+gV0O2wqu6rcJkb+i1S64tXF32Shwrm74JUsxxYKVbO
+	 UurUPMwfQKjCTwcI44lBFbcwADEF3WjTlbFuUIzB9sA7mhRUBFlAA2I0ZsVnv76XC09IS
+	 8EC9P3O/kpmGzTOumfBfjeVQy0QAF0wH1J2VsXqNyawnnP8KsjqtWCoFm62fYi0qqCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knuUvCa+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2on6g43;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B8F606A331;
-	Tue,  1 Dec 2026 13:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCCB606A33F;
+	Tue,  1 Dec 2026 13:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knuUvCa+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4421F0092C;
-	Tue,  1 Dec 2026 13:10:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2on6g43
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5831F00937;
+	Tue,  1 Dec 2026 13:10:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130629;
-	bh=D7VeqERR7suQ8HYoyXM6BC/yUhu5QT86Hepswf53vkQ=;
+	s=k20260515; t=1796130631;
+	bh=mlLuagojTRuKe0cvatsvTZiNpzVvdjZpC5y0IGaj0kA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=knuUvCa+ERnk2rRK3g0RQxxLuEnIBy8MaJiOJfDWGXugs2Jt+kO2sV2dmx2K8ON9R
-	 s6Rp1fsUEFeZ8QtULA1jg83mGfXf/zwdB+ki6fIQ4bYG80IZO0tk+ZXvzQNgeTT3hi
-	 zW2kQ/VpV4IKjs2N0bPE4xpyoaMS7/mHk2cLCof9ADU+qlfgrpe0RQGXS22/fE6FzB
-	 /lA794x4RD3q3vFtGECGM4lZE2U85bZ1qltaAWZ95M4MqLwd/hZulQAUh9UHreSDbI
-	 XWdFsQS59FOtCkJPJh/jfayYCInpHRto0gc1Zk99eYmIh1716OSr2mdp76E76RqQAs
-	 KZD/HN/rEWikw==
-Subject: Re: [PATCH net-next v2 01/13] net: Introduce struct ndo_fdb_parms
+	b=J2on6g43ZFfnJpSs9QbYP70odvwX88w8MIQ7kguVnre8VGg9weIsXNSoOppYNS0Yt
+	 kE6BGWR+A/fkmNTa+qfTCrpOelek8MKN/R1RD4Qg7XvzsUEOcvnPuVXJoeTUhM/dgU
+	 TqxPBwAnfFYDj4vMLCg0QIupwnaXCHf77kIExreVj1yqzWCsQ5L2TnDPxJIEAp0RtM
+	 TYGZKiuIc/hcaUeNjHhFlDubhHsVm+hDQ3tWZx5itKQ/4rPgRajUyJhbdn5Qdfrxk7
+	 qQFm9/YYYGSbA7/vG3NTqO5OLopzmgQ3mwt8LVdQdO/r+CeiWpaGnWcd/bQzGsqjBR
+	 5gZtc2P/QRPfw==
+Subject: Re: [PATCH net-next v2 06/13] net: vxlan: Pass portid through FDB
+ notifications
 From: netdev-bot+sashiko@kernel.org
 To: petrm@nvidia.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -48,10 +49,10 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  andrew+netdev@lunn.ch, razor@blackwall.org, bridge@lists.linux.dev,
  idosch@nvidia.com, aroulin@nvidia.com, mlxsw@nvidia.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Tue, 01 Dec 2026 13:10:28 +0000
-Message-ID: <179613062858.3146.7650139922533019233@kernel.org>
-In-Reply-To: <36a8818d315eaf6de10f97d9f3c691d821664d85.1796041491.git.petrm@nvidia.com>
-References: <36a8818d315eaf6de10f97d9f3c691d821664d85.1796041491.git.petrm@nvidia.com>
+Date: Tue, 01 Dec 2026 13:10:30 +0000
+Message-ID: <179613063063.3146.13945368265097568130@kernel.org>
+In-Reply-To: <af8d0ed64ebffc05ed2d247dafd7a0adc2458f5f.1796041491.git.petrm@nvidia.com>
+References: <af8d0ed64ebffc05ed2d247dafd7a0adc2458f5f.1796041491.git.petrm@nvidia.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,81 +72,84 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The kernel-doc for the new struct ndo_fdb_parms
-  (include/linux/netdevice.h) says the struct holds the 'parameters for…
+- [Low] This concern does not hold up for the reviewed patch, commit
+  "net: vxlan: Pass portid through FDB notifications".
 
 --
 
-net: Introduce struct ndo_fdb_parms
+net: vxlan: Pass portid through FDB notifications
 
-This patch gathers the arguments shared by ndo_fdb_add, ndo_fdb_del and
-ndo_fdb_get (device, address, VLAN ID and, for add, the netlink message
-flags) into a new struct ndo_fdb_parms. A pointer to that struct is now
-passed to the callbacks. rtnetlink and the affected drivers are converted
-to the new prototypes.
+This commit threads a portid argument through the VXLAN FDB notify,
+update, delete, destroy and flush helpers. The value is used as the
+netlink port ID of the RTM_NEWNEIGH / RTM_DELNEIGH notifications.
+vxlan_fdb_add() and vxlan_fdb_delete() pass parms->portid, and all other
+callers pass zero.
 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 694b6d29f6807..0bfd36057d3a4 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -1087,6 +1087,20 @@ struct netdev_net_notifier {
->  	struct notifier_block *nb;
->  };
->
-> +/**
-> + * struct ndo_fdb_parms - parameters for ndo_fdb_{add,del,get}
-> + * @dev: device the FDB entry is added to, deleted from or looked up on
-> + * @addr: MAC address of the FDB entry
-> + * @vid: VLAN ID of the FDB entry, 0 if none
-> + * @flags: netlink message flags (NLM_F_*) of the request
-> + */
+> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+> index c014307a693b9..9df9f7a8cde70 100644
+> --- a/drivers/net/vxlan/vxlan_core.c
+> +++ b/drivers/net/vxlan/vxlan_core.c
+
+[ ... ]
+
+> @@ -1276,7 +1279,7 @@ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+>  			       parms->flags,
+>  			       port, src_vni, vni, ifindex,
+>  			       ndm->ndm_flags | NTF_VXLAN_ADDED_BY_USER,
+> -			       nhid, true, extack);
+> +			       nhid, parms->portid, true, extack);
+>  	spin_unlock_bh(&vxlan->hash_lock);
+>  
+>  	if (!err)
+
+[ ... ]
+
+> @@ -1337,7 +1340,7 @@ static int vxlan_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+>  
+>  	spin_lock_bh(&vxlan->hash_lock);
+>  	err = __vxlan_fdb_delete(vxlan, parms->addr, ip, port, src_vni, vni,
+> -				 ifindex, true);
+> +				 ifindex, parms->portid, true);
+>  	spin_unlock_bh(&vxlan->hash_lock);
+>  
+>  	if (!err)
 
 [Severity: Low]
-Does the @flags description match how the struct is filled in for del and
-get?
+This isn't a bug, just a note on parms->portid. At this commit,
+rtnl_fdb_add() and rtnl_fdb_del() in net/core/rtnetlink.c don't fill in
+.portid:
 
-The kernel-doc says the struct carries the parameters for all three
-callbacks. It describes @flags as the NLM_F_* flags of the request,
-without limiting that to add. Only rtnl_fdb_add() sets the field:
-
+net/core/rtnetlink.c:rtnl_fdb_add() {
+    ...
 	parms = (struct ndo_fdb_parms) {
 		.dev = dev,
 		.addr = addr,
 		.vid = vid,
 		.flags = nlh->nlmsg_flags,
 	};
+    ...
+}
 
-rtnl_fdb_del() and rtnl_fdb_get() in net/core/rtnetlink.c leave .flags
-out:
+As a result, vxlan_fdb_add() and vxlan_fdb_delete() always read 0 here,
+even though the struct ndo_fdb_parms kernel-doc says "@portid: netlink
+port ID of the requester".
 
-	parms = (struct ndo_fdb_parms) {
-		.dev = dev,
-		.addr = addr,
-		.vid = vid,
-	};
+The commit message already covers this:
 
-As a result, every ndo_fdb_del and ndo_fdb_get implementation sees
-parms->flags == 0, whatever flags the request carried. In rtnl_fdb_del()
-that includes NLM_F_BULK, which the function itself reads from
-nlh->nlmsg_flags.
+  "As rtnl_fdb_add() and rtnl_fdb_del() do not yet fill in the port ID in
+  struct ndo_fdb_parms, all notifications are still sent with zero."
 
-No in-tree ndo_fdb_del or ndo_fdb_get implementation reads parms->flags
-today. All current users (i40e, ice, macvlan, vxlan_fdb_add(),
-br_fdb_add(), ndo_dflt_fdb_add()) are on the add path, so this has no
-runtime effect. Later in the series, the del and get initializers gain
-.portid but still not .flags, and the kernel-doc stays the same.
+The later patch "net: rtnetlink: Report port ID in bridge and VXLAN FDB
+notifications" sets .portid in both functions, so nothing visible changes
+at this commit.
 
-Could either .flags = nlh->nlmsg_flags be set in rtnl_fdb_del() and
-rtnl_fdb_get(), or @flags be documented as valid only for ndo_fdb_add?
+Separately, rtnl_fdb_del() also never sets .flags, and it still doesn't at
+the end of the series. No ndo_fdb_del implementation reads parms->flags,
+and the compound literal zeroes the field. That wording goes back to the
+patch that added struct ndo_fdb_parms, not this one.
 
-> +struct ndo_fdb_parms {
-> +	struct net_device	*dev;
-> +	const unsigned char	*addr;
-> +	u16			vid;
-> +	u16			flags;
-> +};
-
-[ ... ]
+Would it make sense to adjust the kernel-doc so it doesn't suggest that
+flags is filled in for deletes?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796041491.git.petrm%40nvidia.com
