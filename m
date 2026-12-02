@@ -1,85 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204034;
-	b=2Vvx4izBHEgyvBWoiPNypSXFlz4nRV+ncDUg5OnowrTXEpnsmMCNIvnfDntcweXBJcUm
-	 8+XoZfj8RWsvs+0yuOwrwSxCp8/xC+gKfqvo6j9isvNylAvcZY5K5YH75/pTk82wtkrYW
-	 MhRchL6W18eNLvO0Og2Jb6zs8xHj3Cz22IJPOCUDI1duO0JPHzuaSXQFo3qImt0U5wN3y
-	 XV9M35Jr5aFPhfcJXwOVvHM2Fz00wQNlD+FEN2RX8HlEp+lYbYm9vhHYFysKs+XMPYW2u
-	 8C68ux7VpltsUQKoY3RtYxAJPpJ4nXFOyC4tmvk1h7uBFGKueiKSruqN4/4CghJxSrQ==
+	t=1796215126;
+	b=VpItYB/X/qkh8hDEwL5wbPe5vrtxinbutHN9cPeyA5v7cibCeN6sTaXUBkWauX7UnMjG
+	 vZU61Yre628INoEPPrRbt3rnTRuZ3I5HR72gp0RLTWpWGCT7QEUSWhy+Eu9Ln7irjyZR5
+	 ovkTSXCUzpUtlm+KRGgBRdb4R73Vq5z4sLlSeYGNY2JQXhc2k+pYwHFvt/WQ5UPkh7rZT
+	 Y8DYBiDb3uimtzWN7s5mQmIfVXsUlq1NKkzCYJr8l4qTzpjSxAtnpuRQPwfLHk38/by7B
+	 Ort+FaK1sx8ZDE20Aes2Iu3o1IAYh4jG8EMdBUEbmDscPu5RXHG2NRVW4ljRrRVadEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-	b=jwimbIUKhpA2QSSP7EJGAjjJS1XQQ+a9yH2BBnYgDHOSfD9lo8h9Vy5/Y9vDk1SSPXA4
-	 3EAllZWBYTieeR/8oHVa6MkPci7lsEwWkAudxSF3LgRoB66sQfGqnCr80nnbYsXYbqa9D
-	 t1fMmnSNa4F0vDARBy3WragX7F4mNp3eEIyW65iBld24VQ8rOyW1qGN5s9JKgXl84vGOJ
-	 z1qX/9a8d5NtC+QtS1fbnHKUVrGccdq2VzUTIYa/+5Dztf+fsSQPqdSGVQRY0xVAPf18i
-	 2SwUHF7t2HNw0MRIxnkJAot6A+e6j1ZizMf3geTCNvsA6ebgMKcaG5tA6kIK9ylgWTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215126;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BoA1NPSxzEzvWbaxZOJfuxjSg+1fvOq11oOHqnIBahE=;
+	b=XWzh8/6RP7iKqjm7UM1/u92JSl9TMj3qa9LXgD/rTz1T8c6IAql2vOVQgQV9tguGED/J
+	 Kbf8tr+NFNwIJSglcnJcWV4wDh1X2s48ww2ELoAbKfOn0m7rYk6bq4w/BHnBGAqQ6IOij
+	 eOKBRQngLyp4NuNsv9KS0IEfGNrYGdKxT4PsjxHbf9QMTUf30/r70MBELw6t7JU9WjeGS
+	 i8VAUdvyoZyjpSsODuX+9RiLuwLqt8mIEOKuBgmFidIcmm4Tw/SB78/cIEQU+aLnrARS+
+	 Bx8O6nORiVQ6yA0dqJxY22F1kycHkeU0phOdZBQ0OjTbILjc8tHE8t4EHQHfKUHeu4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=b+hFyMok;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yHNTmNRj;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2616606A693
-	for <bridge@lists.linux.dev>; Wed,  2 Dec 2026 09:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2616606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888D9606A33C
+	for <bridge@lists.linux.dev>; Wed,  2 Dec 2026 12:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 888D9606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=b+hFyMok
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb606491faso65830265e9.3
-        for <bridge@lists.linux.dev>; Wed, 02 Dec 2026 01:33:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796204032; x=1796808832; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-        b=b+hFyMokgcGulVAimep3/82sLTuh6ShLXnuLJoz7O/yXms1GDJqN5Aob3vgyF+PP8F
-         MbyDDqMVN0Fl1CvJhuksgCQzRBHQU4ybLPSBCEOJ5hXpbXebRhY+p+3buZeccCcsaFrN
-         GkrnGaysV5Hpe8pe0+BQU5CCFDovE764FtWcYzXMKqsDU2qZYwM0Owp0mrgr+w8spMqM
-         h+KUdzrBkAZynrYSkfdUOxYmX3DceNcrGu40fWwqtA3SKnU1+B8LEBeaA/rVHHc2woTY
-         /Os4pjK5S8VOwhngtEBEF5Ts3l88YtEwBjoWQyc4sj6c1VGCk2crc1zj9CWjpjR/+MF8
-         H3Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204032; x=1796808832;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-        b=tpdz/FLnsYbfyP+9rpPKCj1LjuZALnZprjCZ6GXgjMge1tzZlcg53Oi36FDabQFP/N
-         j2sb+I/T124UWx2zjjJtait/mrMh6wyJFDXbMDDhsD0GCLndOJ3OKXLEuxb/ku7VMkQG
-         P0EgiCCwiPnoz/E12lkGjABRukE/+U3O1RXXp6A5Kfu+dWL1BDgLF7t+DmP77CKpBy9e
-         s4/PxFG73okX/dOPZ+don38qWg02k3R0MGblvnz55KxgLj/GkGihLH2RZbWXPxdRDucc
-         1Bzm+oc/1rp8jBlGgrGrS2HRQNVM/S3DOVzI6K0N65I2qkED3dy1nTu+H9jtWsUOMkMS
-         GC0w==
-X-Gm-Message-State: APuU4Z/7NaJTSQ8E46IElOf+bKRbyMhJZPlcb5WUrfMi2SdwCa3n/e4+
-	T4NzS7rut99lEQf6MTAViGnZoBHpHxHnN6osBQpP4RF2yIorB8qQ73WYIPCKvzlJi/c=
-X-Gm-Gg: AZFdTZcHXodFineNdQMD/vpYdlaAytEv2gGi9FNbDlh2CqnTmWLdSKGX7BoCZirl4lo
-	Xt6l0JjuXFUBCDkX/Lj/lQaEK3shTBSu3Z7tXVJk82r/A9O1PqUkhU4xssvAIsSMPJPhPQN0Um/
-	AKEnDIF8jywGPRKGxFQQOgf+7b5TSVvhfNZI6XRpfqxtKJBGYrNBhibLUe6qw9++sJJYHVG1wvd
-	t5j4BETw9J+B07D8fFaXoNJvQ3eGtf+UMuJ78spm6u0NI3TAEpGfUK8mPrgf21+wQjDkqwwUjTR
-	HpOVdAr8umuQx3mFy/9c42rKkoeaUhX4oE/9o7dx0Hrh/7K4hgAs0arYUhwDspi8ku5MFzAxEYY
-	qelj/d2tO/JV0WsCETe72gBySwhaUax+cxQHRg3MPhBAe+OM3N1P/dda3CKNlXSIgDNDDOxU5LX
-	W64ojECkDAisCFhTmATxomzB1ETDRtmaXLkFIKHxOsoeJolx6Gg4BwROj6b3DrTndFK70ZhUN6S
-	o/zv4XrFrsqGgVRPcFRBeD8Jxb9EejbTHMV7LUcVBUWeJBK6eYs6gZdiWLNp0crIEMtckNC/fNd
-	wzqtB3URIa9Vi/EVZRxp/D48uHa7r68plEZ27CaVsngQOoFJKiIYI6km1A==
-X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr824688675e9.22.1796204031948;
-        Wed, 02 Dec 2026 01:33:51 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm2001386595e9.4.2026.12.02.01.33.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:33:51 -0800 (PST)
-Message-ID: <5419219c-f8f0-47b6-86ef-403691400eec@blackwall.org>
-Date: Wed, 2 Dec 2026 11:33:50 +0200
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yHNTmNRj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796215118; x=1827751118;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nm6XFW0o1F+F2RL+blbMm0lZzDU/+FENlOatk161uKU=;
+  b=yHNTmNRjEHO66dzCvgPBb/Tm0tCQ8vivwRWZXmmSao9fV7j8xSm+q7gf
+   SSix2kz9fwcneetcnGVt9/YYYxDOG3t0p5yeD4qfJEY5/kzUuq7tIVeIU
+   afA0VQREOjCm4BQ9/+Nj79WSKmBVKka1reysbuBXuiRjAIb6+HXFCfwZE
+   PH201WQnYKP/UiByrjk/NpEbEAGnaemrmTlC294cCDsqnD0xwdoPoTK07
+   LcYNVTNgi6+mFxt5vNotIaHus5N6lzDNpUDZVZm/RYpXKtMk9dyDGRrPG
+   hvyuC08Pi2WrUcLrSlgw9oru/l6xGUIrJdWo+mGY7eeipnCjSxCA4Utwx
+   g==;
+X-CSE-ConnectionGUID: t5Aj7KsgS8aqt1qF0ApZoQ==
+X-CSE-MsgGUID: JpG1EVZjRmi8a28iO65/Ng==
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="66363257"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 05:38:31 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 2 Dec 2026 05:38:31 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 05:38:28 -0700
+Date: Wed, 2 Dec 2026 13:38:28 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Koral Ilgun <koralilgun@gmail.com>
+CC: Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel
+	<idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, Vladimir Oltean <vladimir.oltean@nxp.com>, Ioana Ciornei
+	<ioana.ciornei@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+	<bridge@lists.linux.dev>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net] net: bridge: switchdev: clear the hwdom of a port
+ that stops the offload
+Message-ID: <20261202123828.3dcba7xv7hah56yz@DEN-DL-M70577.microsemi.net>
+References: <20261124011639.990261-1-koralilgun@gmail.com>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -89,400 +84,243 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 3/6] net: flow_offload: allow drivers to
- validate and invalidate cached paths
-Content-Language: en-US, bg
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev, coreteam@netfilter.org, davem@davemloft.net,
- edumazet@kernel.org, fw@strlen.de, horms@kernel.org, idosch@nvidia.com,
- kuba@kernel.org, netfilter-devel@vger.kernel.org, pabeni@redhat.com,
- pablo@netfilter.org, phil@nwl.cc, willemb@google.com
-References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
- <20261201182227.3990791-4-florian.fainelli@broadcom.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261201182227.3990791-4-florian.fainelli@broadcom.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261124011639.990261-1-koralilgun@gmail.com>
 
-On 01/12/2026 20:22, Florian Fainelli wrote:
-> A classifier can lack the mark, DSCP and output-interface context used
-> to select its forwarding path. Provide optional owner validation and
-> invalidation callbacks so an accelerator can validate the actual cached
-> routes and Ethernet peers instead of treating a partial FIB lookup as
-> proof that a software path is stale.
+Hi Koral,
+
+> From: Koral Ilgun <koral.ilgun@adtran.com>
 > 
-> Retain direct-path dst references for validating hardware consumers.
-> Mark references held only for that purpose so packet lookup and GC keep
-> their existing route-validation policy. Validate without creating a
-> neighbour, and report missing or unsupported context as unavailable. For
-> untagged bridge paths, resolve the bridge neighbour through the FDB and
-> compare the physical transmit port. Return the reverse cached peer MAC
-> when requested, so ingress guards use the owner's authoritative peer.
-> Allow the bridge STP accessor under either RTNL or RCU for flow workers.
+> A switchdev driver can stop the offload of a bridge port while the port
+> stays in the bridge. DSA does this when the last switch port leaves a
+> LAG that stays a bridge port. nbp_switchdev_del() then keeps the hwdom
+> of the port, and nbp_switchdev_hwdom_put() finds the port itself in the
+> port list, so the hwdom also stays busy. If the other ports with that
+> hwdom leave the bridge before the port, nothing releases the hwdom.
+> dsa_port_change_conduit() leaves a port in the same state when its new
+> offload fails.
 > 
-> Notify forwarding caches before FDB movement or deletion and after
-> publication, including administrative dynamic entries hidden from
-> switchdev. Track a generation per network namespace for flows traversing
-> a bridge, sampled before path construction. Reject stale construction,
-> packet lookup, GC and hardware admission. This also retires software-
-> only and hardware-capacity fallback owners after a client moves, without
-> walking flowtables while bridge learning holds its locks. Non-bridge
-> flows keep their existing semantics.
+> After BR_HWDOM_MAX - 1 such leaks, nbp_switchdev_hwdom_set() returns
+> -EBUSY for a port that needs a new hwdom, so the first port of a switch
+> cannot join the bridge. While the stale hwdom stays,
+> nbp_switchdev_allowed_egress() also refuses the port for each frame that
+> another port of the switch forwarded in hardware, although the switch no
+> longer forwards to the port.
 > 
-> Invalidation marks the owning connection for teardown. Owners retain the
-> cookie through an RCU grace period after DESTROY; drivers stop calling
-> back when their rules are destroyed. Conntrack ownership remains held
-> until asynchronous deletion has completed.
+> Clear the hwdom when the last offload of the port stops. Make
+> nbp_switchdev_hwdom_set() skip a port without a hwdom, so that a port
+> does not take hwdom 0 from itself or from another port that stopped the
+> offload. The skip also fixes a LAG that is already a bridge port when
+> its first switch port joins: nbp_switchdev_hwdom_set() can find the LAG
+> itself in the list and give it hwdom 0. The bridge then refuses each port
+> without a hwdom for a frame from the LAG with offload_fwd_mark, and a
+> later port of the same switch copies hwdom 0.
 > 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> During a LAG leave, the LAG now has no hwdom from
+> dsa_port_pre_lag_leave() until dsa_port_lag_leave(), while the switch
+> still forwards to the leaving port. A frame that the switch already
+> forwarded can then also go out through the LAG. The window lasts for
+> one RTNL operation.
+> 
+> The forwarding path reads the hwdom under RCU only, and
+> nbp_switchdev_del() clears the hwdom before BR_TX_FWD_OFFLOAD. A reader
+> can now see the flag with hwdom 0, and would then mark the frame for TX
+> forwarding offload to a port that stopped the offload, or set bit 0 of
+> fwd_hwdoms. Replace nbp_switchdev_can_offload_tx_fwd() with
+> nbp_switchdev_tx_fwd_hwdom(), which reads the hwdom once and returns 0
+> for a port without one, so that each caller uses the value of one read.
+> 
+> The fault was first seen on a downstream kernel. An out-of-tree DSA
+> feature there stops the offload of an isolated bridge port while the
+> port stays in the bridge, and frames to that port were lost. Mainline
+> has no such feature. An AI code review agent then read the mainline
+> source and found that the LAG case above reaches the same state.
+> 
+> Only the hwdom leak was reproduced on mainline. The egress refusal, the
+> self match in nbp_switchdev_hwdom_set() and the reader race come from a
+> read of the source.
+> 
+> The leak was reproduced in a VM on dsa_loop, with a local change that
+> adds empty port_lag_join and port_lag_leave ops to dsa_loop:
+> 
+>   ip link add br0 type bridge
+>   for i in $(seq 70); do
+>     ip link add bond1 type bond mode balance-xor
+>     ip link set bond1 master br0
+>     ip link set lan2 master br0 || break
+>     ip link set lan1 down; ip link set lan1 master bond1
+>     ip link set lan2 nomaster; ip link set lan1 nomaster
+>     ip link del bond1
+>   done
+> 
+> Without the fix, the join of lan2 fails with EBUSY in round 64. With
+> the fix, all 70 rounds pass. No kernel selftest ran, and no frame
+> went through the bridge in the test.
+> 
+> This patch was prepared with Claude Code (Anthropic). It wrote the
+> code change, this changelog and the reproducer, and ran the tests in
+> the VM, under my direction; a separate model instance reviewed the
+> patch. I reviewed the result and checked the test output.
+> 
+> Fixes: 2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports are offloaded")
+> Signed-off-by: Koral Ilgun <koral.ilgun@adtran.com>
 > ---
-> Changes in v2:
->    - Validate the owner's cached route and neighbour without allocating
->      entries; missing context is unavailable validation rather than proof of
->      a stale software path.
->    - Resolve untagged bridge neighbours through the FDB and return the
->      authoritative reverse peer MAC for ingress guards. Permit the bridge
->      STP accessor under RCU as well as RTNL.
->    - Notify forwarding caches around FDB mutation and publication. Track a
->      per-network-namespace generation for bridge paths so software-only and
->      capacity-fallback owners also retire on moves, deletion and aging.
->      Preserve non-bridge cache semantics.
+> Test: net/main 5677cf0e039b plus the dsa_loop change named above,
+> x86_64 in QEMU (TCG), dsa_loop with tag protocol none. Without the fix
+> the join fails in round 64; with the fix all 70 rounds pass, with no
+> WARNING or BUG in the log. W=1 builds of net/bridge/ with
+> allmodconfig, allyesconfig and an x86_64_defconfig-based config, and
+> sparse (C=2), show no new warnings. net/bridge and net/dsa did not
+> change between the tested base and 639a75a3539f.
 > 
->   include/net/flow_offload.h            |  14 +++
->   include/net/netevent.h                |   1 +
->   include/net/netfilter/nf_flow_table.h |  13 ++-
->   include/net/netns/flow_table.h        |   3 +
->   net/bridge/br_fdb.c                   |  26 ++++-
->   net/bridge/br_stp.c                   |   7 +-
->   net/netfilter/nf_flow_table_core.c    |  57 ++++++++++-
->   net/netfilter/nf_flow_table_offload.c | 139 ++++++++++++++++++++++++++
->   net/netfilter/nf_flow_table_path.c    |   8 ++
->   net/netfilter/nft_flow_offload.c      |   6 +-
->   10 files changed, 257 insertions(+), 17 deletions(-)
+> Not tested: a frame through the bridge, so also the egress refusal,
+> the TX forwarding offload path (mv88e6xxx, tag_8021q) and the LAG
+> leave window; dsa_port_change_conduit(); other drivers that call
+> switchdev_bridge_port_unoffload() (mlxsw, ocelot, lan966x, prestera,
+> dpaa2-switch, sparx5, rocker, am65-cpsw-nuss, cpsw_new); team; the
+> kernel selftests; lockdep, KASAN and KCSAN.
 > 
-
-
-In general I'm not a fan of sprinkling a new notification around the bridge,
-I've left a few comments and a potential alternative that is more contained, but
-at the very least if a new notification mechanism is at all needed (which I'm yet
-not convinced of) I think the scope should be per-bridge instead of netns-global.
-As it stands any FDB change in the netns (learning, aging) invalidates
-all bridged flows, including software only flowtables.
-
-More below.
-
-> diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-> index 70a02ee143080..ab5c0677debb4 100644
-> --- a/include/net/flow_offload.h
-> +++ b/include/net/flow_offload.h
-> @@ -697,6 +697,20 @@ struct flow_cls_offload {
->   	bool use_act_stats;
->   	unsigned long cookie;
->   	struct flow_rule *rule;
-> +	/* Optional owner notification when a rule no longer represents the path.
-> +	 * Call under RCU; the owner retains the cookie and callback until a
-> +	 * grace period after DESTROY. Drivers must stop new calls at DESTROY.
-> +	 * The callback must not sleep or call back into the offload driver.
-> +	 */
-> +	void (*invalidate)(unsigned long cookie);
-> +	/* Optional cached-path validation, called under RCU during REPLACE.
-> +	 * Return 0 for a valid path, -ESTALE for a demonstrably stale path,
-> +	 * or -EOPNOTSUPP when validation is unavailable. Do not sleep or
-> +	 * call back into the driver. The callback does not invalidate its owner.
-> +	 * If ingress_mac is non-NULL, also return the peer MAC from the cached
-> +	 * reverse Ethernet path, or -EOPNOTSUPP if it is unavailable.
-> +	 */
-> +	int (*validate)(unsigned long cookie, u8 *ingress_mac);
->   	struct flow_stats stats;
->   	u32 classid;
->   };
-> diff --git a/include/net/netevent.h b/include/net/netevent.h
-> index 1be3757a8b7f0..68258accc9eab 100644
-> --- a/include/net/netevent.h
-> +++ b/include/net/netevent.h
-> @@ -30,6 +30,7 @@ enum netevent_notif_type {
->   	NETEVENT_IPV4_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->   	NETEVENT_IPV6_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->   	NETEVENT_IPV4_FWD_UPDATE_PRIORITY_UPDATE, /* arg is struct net ptr */
-> +	NETEVENT_BRIDGE_FDB_UPDATE, /* arg is the bridge net_device ptr */
->   };
-
-The netevent chain is global and shared by all event types so each fdb
-change now walks every registered netevent listener (mlx5 representors,
-mlxsw, cxgb4, rdma cm and so on) from the learning path in softirq and
-under br->hash_lock. The event carries no information about the entry,
-so it is only usable as a gen bump for this one consumer.
-
-Could the bridge keep the generation itself or could the flowtable
-revalidate the bridge hop per flow instead of adding a global event?
-
-nf_flow_offload_bridge_path added later in this patch already resolves
-the current FDB port through dev_fill_forward_path under RCU and
-compares it with tuple->out.ifidx. Could that same per flow check be run
-from nf_flow_offload_gc_step for NF_FLOW_BRIDGE flows? That would only
-retire the flows whose entry actually moved or disappeared, needs no
-bridge changes and the staleness window would be the GC interval which
-hardware flows already have with this patch.
-
-
-In case the event stays could it at least be gated by a static key that the
-flowtable enables only while a flowtable exists so systems without
-flowtables do not pay for it?
-
->   
->   int register_netevent_notifier(struct notifier_block *nb);
-> diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-> index 5b22d31cb1407..c9dcd9bc8d3d3 100644
-> --- a/include/net/netfilter/nf_flow_table.h
-> +++ b/include/net/netfilter/nf_flow_table.h
-> @@ -154,7 +154,8 @@ struct flow_offload_tuple {
->   					encap_num:2,
->   					needs_gso_segment:1,
->   					tun_num:2,
-> -					in_vlan_ingress:2;
-> +					in_vlan_ingress:2,
-> +					dst_validation_only:1;
->   	u16				mtu;
->   	u32				dst_cookie;
->   	struct dst_entry		*dst_cache;
-> @@ -190,6 +191,7 @@ enum nf_flow_flags {
->   	NF_FLOW_HW_DEAD,
->   	NF_FLOW_HW_BIDIRECTIONAL,
->   	NF_FLOW_HW_ESTABLISHED,
-> +	NF_FLOW_BRIDGE,
->   };
->   
->   enum flow_offload_type {
-> @@ -203,6 +205,7 @@ struct flow_offload {
->   	unsigned long				flags;
->   	u16					type;
->   	u32					timeout;
-> +	u32					bridge_genid;
->   	struct rcu_head				rcu_head;
->   };
->   
-> @@ -210,6 +213,7 @@ struct flow_offload {
->   #define nf_flowtable_time_stamp	(u32)jiffies
->   
->   unsigned long flow_offload_get_timeout(struct flow_offload *flow);
-> +bool nf_flow_bridge_stale(const struct flow_offload *flow);
->   
->   static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
->   {
-> @@ -217,6 +221,8 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
->   }
->   
->   struct nf_flow_route {
-> +	u32 bridge_genid;
-> +	bool uses_bridge;
->   	struct {
->   		struct dst_entry		*dst;
->   		struct {
-> @@ -305,7 +311,7 @@ nf_flow_table_offload_del_cb(struct nf_flowtable *flow_table,
->   }
->   
->   void flow_offload_route_init(struct flow_offload *flow,
-> -			     struct nf_flow_route *route);
-> +			     struct nf_flow_route *route, bool keep_dst);
->   
->   int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow);
->   void flow_offload_refresh(struct nf_flowtable *flow_table,
-> @@ -313,7 +319,8 @@ void flow_offload_refresh(struct nf_flowtable *flow_table,
->   
->   static inline bool nf_flow_dst_check(struct flow_offload_tuple *tuple)
->   {
-> -	if (!tuple->dst_cache)
-> +	/* A driver-only reference must not change direct-path/GC semantics. */
-> +	if (!tuple->dst_cache || tuple->dst_validation_only)
->   		return true;
->   
->   	return dst_check(tuple->dst_cache, tuple->dst_cookie);
-> diff --git a/include/net/netns/flow_table.h b/include/net/netns/flow_table.h
-> index 1c5fc657e2675..b286b23116ac1 100644
-> --- a/include/net/netns/flow_table.h
-> +++ b/include/net/netns/flow_table.h
-> @@ -2,6 +2,8 @@
->   #ifndef __NETNS_FLOW_TABLE_H
->   #define __NETNS_FLOW_TABLE_H
->   
-> +#include <linux/atomic.h>
-> +
->   struct nf_flow_table_stat {
->   	unsigned int count_wq_add;
->   	unsigned int count_wq_del;
-> @@ -10,5 +12,6 @@ struct nf_flow_table_stat {
->   
->   struct netns_ft {
->   	struct nf_flow_table_stat __percpu *stat;
-> +	atomic_t bridge_genid;
->   };
->   #endif
-> diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
-> index b601245ad9239..922c34fdfecd4 100644
-> --- a/net/bridge/br_fdb.c
-> +++ b/net/bridge/br_fdb.c
-> @@ -20,6 +20,7 @@
->   #include <linux/atomic.h>
->   #include <linux/unaligned.h>
->   #include <linux/if_vlan.h>
-> +#include <net/netevent.h>
->   #include <net/switchdev.h>
->   #include <trace/events/bridge.h>
->   #include "br_private.h"
-> @@ -174,6 +175,15 @@ static inline size_t fdb_nlmsg_size(void)
->   		+ nla_total_size(sizeof(u8)); /* NFEA_ACTIVITY_NOTIFY */
->   }
->   
-> +/* Forwarding caches must also observe FDB changes which are intentionally
-> + * hidden from switchdev, such as software-only administrative entries.
-> + * Notify before changing an existing destination and after publication.
+> nbp_switchdev_frame_mark() and nbp_switchdev_allowed_egress() keep
+> plain reads of p->hwdom: each mix of the old and the new hwdom gives
+> the result of one of the two states.
+> 
+> Stable: the patch does not apply before v7.2, because of f76ae12b6ba3
+> ("net: bridge: use atomic ops to read/change p->flags (III)"). Older
+> trees need a backport of the first hunk.
+> 
+>  net/bridge/br_switchdev.c | 56 ++++++++++++++++++++++++++++-----------
+>  1 file changed, 40 insertions(+), 16 deletions(-)
+> 
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 10f3aea6a1f8..7b368fa82f76 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -11,17 +11,33 @@
+>  
+>  static struct static_key_false br_switchdev_tx_fwd_offload;
+>  
+> -static bool nbp_switchdev_can_offload_tx_fwd(const struct net_bridge_port *p,
+> -					     const struct sk_buff *skb)
+> +/*
+> + * Returns the hwdom of the egress port if the frame can use TX forwarding
+> + * offload to it, or 0.
 > + */
-> +static void fdb_notify_cache(struct net_bridge *br)
-> +{
-> +	call_netevent_notifiers(NETEVENT_BRIDGE_FDB_UPDATE, br->dev);
-> +}
+> +static int nbp_switchdev_tx_fwd_hwdom(const struct net_bridge_port *p,
+> +				      const struct sk_buff *skb)
+>  {
+> +	int hwdom;
 > +
->   static void fdb_notify(struct net_bridge *br,
->   		       const struct net_bridge_fdb_entry *fdb, int type,
->   		       bool swdev_notify)
-> @@ -182,6 +192,7 @@ static void fdb_notify(struct net_bridge *br,
->   	struct sk_buff *skb;
->   	int err = -ENOBUFS;
->   
-> +	fdb_notify_cache(br);
->   	if (swdev_notify)
->   		br_switchdev_fdb_notify(br, fdb, type);
->   
-> @@ -315,6 +326,7 @@ static void fdb_del_hw_addr(struct net_bridge *br, const unsigned char *addr)
->   static void fdb_delete(struct net_bridge *br, struct net_bridge_fdb_entry *f,
->   		       bool swdev_notify)
->   {
-> +	fdb_notify_cache(br);
->   	trace_fdb_delete(br, f, br_fdb_dst_port(f));
+>  	if (!static_branch_unlikely(&br_switchdev_tx_fwd_offload))
+> -		return false;
+> +		return 0;
+>  
+>  	if (br_multicast_igmp_type(skb))
+> -		return false;
+> +		return 0;
+> +
+> +	if (!test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags))
+> +		return 0;
+> +
+> +	/*
+> +	 * nbp_switchdev_del() clears the hwdom before the flag, while the
+> +	 * port can stay in the bridge.
+> +	 */
+> +	hwdom = READ_ONCE(p->hwdom);
+> +	if (hwdom == BR_INPUT_SKB_CB(skb)->src_hwdom)
+> +		return 0;
+>  
+> -	return test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags) &&
+> -	       (p->hwdom != BR_INPUT_SKB_CB(skb)->src_hwdom);
+> +	return hwdom;
+>  }
+>  
+>  bool br_switchdev_frame_uses_tx_fwd_offload(struct sk_buff *skb)
+> @@ -41,7 +57,7 @@ void br_switchdev_frame_set_offload_fwd_mark(struct sk_buff *skb)
+>  void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
+>  					     struct sk_buff *skb)
+>  {
+> -	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
+> +	if (nbp_switchdev_tx_fwd_hwdom(p, skb))
+>  		BR_INPUT_SKB_CB(skb)->tx_fwd_offload = true;
+>  }
+>  
+> @@ -53,8 +69,10 @@ void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
+>  void nbp_switchdev_frame_mark_tx_fwd_to_hwdom(const struct net_bridge_port *p,
+>  					      struct sk_buff *skb)
+>  {
+> -	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
+> -		set_bit(p->hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
+> +	int hwdom = nbp_switchdev_tx_fwd_hwdom(p, skb);
+> +
+> +	if (hwdom)
+> +		set_bit(hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
+>  }
+>  
+>  void nbp_switchdev_frame_mark(const struct net_bridge_port *p,
+> @@ -221,10 +239,14 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
+>  	struct net_bridge_port *p;
+>  	int hwdom;
+>  
+> -	/* joining is yet to be added to the port list. */
+> +	/*
+> +	 * joining can already be in the port list, and so can another port
+> +	 * that stopped the offload but stays a member. Both have no hwdom.
+> +	 */
+>  	list_for_each_entry(p, &br->port_list, list) {
+> -		if (netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
+> -			joining->hwdom = p->hwdom;
+> +		if (p->hwdom &&
+> +		    netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
+> +			WRITE_ONCE(joining->hwdom, p->hwdom);
+>  			return 0;
+>  		}
+>  	}
+> @@ -234,7 +256,7 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
+>  		return -EBUSY;
+>  
+>  	set_bit(hwdom, &br->busy_hwdoms);
+> -	joining->hwdom = hwdom;
+> +	WRITE_ONCE(joining->hwdom, hwdom);
+>  	return 0;
+>  }
+>  
+> @@ -243,9 +265,9 @@ static void nbp_switchdev_hwdom_put(struct net_bridge_port *leaving)
+>  	struct net_bridge *br = leaving->br;
+>  	struct net_bridge_port *p;
+>  
+> -	/* leaving is no longer in the port list. */
+> +	/* leaving is still in the port list if it stays a member. */
+>  	list_for_each_entry(p, &br->port_list, list) {
+> -		if (p->hwdom == leaving->hwdom)
+> +		if (p != leaving && p->hwdom == leaving->hwdom)
+>  			return;
+>  	}
+>  
+> @@ -304,8 +326,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
+>  	if (p->offload_count)
+>  		return;
+>  
+> -	if (p->hwdom)
+> +	if (p->hwdom) {
+>  		nbp_switchdev_hwdom_put(p);
+> +		WRITE_ONCE(p->hwdom, 0);
+> +	}
+>  
+>  	if (test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags)) {
+>  		clear_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
+> 
+> base-commit: 639a75a3539f621e4437ffeec7ab51bf8a1fb170
+> -- 
+> 2.43.0
+>
 
-fdb_delete already ends with fdb_notify(br, f, RTM_DELNEIGH),
-which now also calls fdb_notify_cache so each deletion bumps the
-generation twice.
+This fix caught my attention as I am preparing a LAG series for
+sparx5/lan969x. The issue reproduces on lan969x and is gone with the
+fix.
 
->   
->   	if (test_bit(BR_FDB_STATIC, &f->flags))
-> @@ -350,8 +362,10 @@ static void fdb_delete_local(struct net_bridge *br,
->   		vg = nbp_vlan_group(op);
->   		if (op != p && ether_addr_equal(op->dev->dev_addr, addr) &&
->   		    (!vid || br_vlan_find(vg, vid))) {
-> +			fdb_notify_cache(br);
->   			br_fdb_dst_write(f, br_port_to_dst(op));
->   			clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
-> +			fdb_notify_cache(br);
->   			return;
->   		}
->   	}
-> @@ -361,8 +375,10 @@ static void fdb_delete_local(struct net_bridge *br,
->   	/* Maybe bridge device has same hw addr? */
->   	if (p && ether_addr_equal(br->dev->dev_addr, addr) &&
->   	    (!vid || (v && br_vlan_should_use(v)))) {
-> +		fdb_notify_cache(br);
->   		br_fdb_dst_write(f, br_port_to_dst(NULL));
->   		clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
-> +		fdb_notify_cache(br);
->   		return;
->   	}
->   
-> @@ -409,6 +425,7 @@ static struct net_bridge_fdb_entry *fdb_create(struct net_bridge *br,
->   		return NULL;
->   
->   	memcpy(fdb->key.addr.addr, addr, ETH_ALEN);
-> +	fdb_notify_cache(br);
->   	br_fdb_dst_write(fdb, dst);
+Sashiko flagged a few issues. One of them is a new bug that lan966x can
+hit, but it would take real effort to trigger. Still, it looks like a
+cheap fix.
 
-The entry isn't published yet at this point so nothing can have
-resolved a path through it. Is this notification needed at all?
-All callers of fdb_create follow it with fdb_notify which bumps
-the generation again.
-
->   	fdb->key.vlan_id = vid;
->   	fdb->flags = flags;
-> @@ -1030,6 +1047,7 @@ static void __fdb_update(struct net_bridge *br,
->   		      !test_bit(BR_FDB_STICKY, &fdb->flags)))) {
->   		if (source != old_port) {
->   			br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
-> +			fdb_notify_cache(br);
->   			br_fdb_dst_write(fdb, dst);
->   			fdb_modified = true;
->   			/* take over HW learned entry */
-> @@ -1194,7 +1212,7 @@ static bool fdb_handle_notify(struct net_bridge_fdb_entry *fdb, u8 notify)
->   	return modified;
->   }
->   
-> -static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
-> +static bool fdb_update_dst(struct net_bridge *br, struct net_bridge_fdb_entry *fdb,
->   			   struct net_bridge_dst old_dst,
->   			   struct net_bridge_dst dst)
->   {
-> @@ -1205,7 +1223,7 @@ static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
->   		br_fdb_dst_replace(fdb, old_dst, dst);
->   		return false;
->   	}
-> -
-> +	fdb_notify_cache(br);
->   	br_fdb_dst_write(fdb, dst);
->   	return true;
->   }
-> @@ -1263,7 +1281,7 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
->   			return -EEXIST;
->   
->   		old_dst = br_fdb_dst_read(fdb);
-> -		modified = fdb_update_dst(fdb, old_dst, dst);
-> +		modified = fdb_update_dst(br, fdb, old_dst, dst);
->   
->   		set_bit(BR_FDB_ADDED_BY_USER, &fdb->flags);
->   		if (test_and_clear_bit(BR_FDB_DYNAMIC_LEARNED, &fdb->flags))
-> @@ -1644,7 +1662,7 @@ int br_fdb_external_learn_add(struct net_bridge *br, struct net_bridge_port *p,
->   
->   		WRITE_ONCE(fdb->updated, jiffies);
->   
-> -		modified = fdb_update_dst(fdb, old_dst, dst);
-> +		modified = fdb_update_dst(br, fdb, old_dst, dst);
->   
->   		if (test_and_set_bit(BR_FDB_ADDED_BY_EXT_LEARN, &fdb->flags)) {
->   			/* Refresh entry */
-> diff --git a/net/bridge/br_stp.c b/net/bridge/br_stp.c
-> index c7e7e924f1557..5717bf33c2667 100644
-> --- a/net/bridge/br_stp.c
-> +++ b/net/bridge/br_stp.c
-> @@ -70,17 +70,16 @@ void br_set_state(struct net_bridge_port *p, unsigned int state)
->   	}
->   }
->   
-> +/* Caller holds RTNL or RCU. */
->   u8 br_port_get_stp_state(const struct net_device *dev)
->   {
->   	struct net_bridge_port *p;
->   
-> -	ASSERT_RTNL();
-> -
-> -	p = br_port_get_rtnl(dev);
-> +	p = br_port_get_rtnl_rcu(dev);
->   	if (!p)
->   		return BR_STATE_DISABLED;
->   
-> -	return p->state;
-> +	return READ_ONCE(p->state);
->   }
-
-Nothing in this patch calls br_port_get_stp_state under rcu. Could
-this go into the patch that adds the RCU user, or a separate bridge
-patch?
-
-Also br_set_state still writes the state with a plain store instead of
-WRITE_ONCE.
-
-
-The patch changes the bridge, netevent, the flow_offload API and the netfilter
-flowtable at once. Could it be split so the bridge and netevent parts can be
-reviewed on their own?
-
-Cheers,
-  Nik
-
+/Daniel
