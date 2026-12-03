@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257496;
-	b=XYqmKQaGjE6NnUPIJ8bRKRdT1loINbgtoCmWcLsRb7FID8/eOC0T6hu5XWQhD4OE8Hsy
-	 WVywFs53EGXou5i0E+hy9veWpPiGB0ElgYSBb55Jld5/pYWjtgQuBWMA9p2jracT3aX3a
-	 lNT/yw/uGr/sjaiHW7Lu0oMOp8dfPUr6K3vHbpiBkvD85rO4s5ZEQxIPqZoDHmmfBCeqx
-	 beIheKux/lK66SyPZxxLf3+eiTE8DsLovyU5nqbxX1cW2HrlNP+pP7qoNWIWOgNAsXEml
-	 UcmQ4mQuROIKznIf9tXsEoaBxlsYE+Ah91vYoBEawX66o5bf3rdzDgbJfaahuiLJBxA==
+	t=1796257497;
+	b=Zk/46p9TP/oX9XZrnOkExmwi+TL0ZNcamOc1M9cI8Bs2oDvvIhGUQDl7bhy2xFR8AaDw
+	 SkW5nZuB9kF2QWl3mvhvt4WkZGM3A3Iy9FCZwgAbNezawN9UzeD1LIFbVZgz6oq5cYy8U
+	 tP2ewN4xGEsVQIobvzc14JVomIivpR+a8HEbi1OeEtzJonWxiboVlkCY1qRFW+uzTEIKs
+	 RNRADruZHQ4hWyAUuSSlLIm3/9KtcXKDVt6wVXLuvl2ilyInYsvkP17WYMcCaSPo4myjO
+	 rxjOYmC1bbpwHUR4OEleQeCBVs6xC+6VBIWgf43wqeHX2AZNH9Dpwn4am8M3D3NkuBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kUJE+zIwo1aVwM4gGxZ7uEY+qw3Q6gQolqTqi4blyp4=;
-	b=Yu5PF9LlFPZHhBY/T04tZbCxwhM4V9K79Wopoh51NocTARFjlBPlbyqTgZ9aQ+BYbg4y
-	 ih0wmEUwV3g4HxWH2WCFyEV7uDcPxUMnv3cZSRB4K6KfUSfWzqDHAJbUcCNhURPr3X3c+
-	 ZzOJeuHI9whCod5UdkzggKZUjzVkr8lPg31CIdE4d1dN39vXSC7SdH7jPihPueM+L2XSx
-	 wGO9kNWRBELcfEo/AuzRrJm5DedgWupS6bJs1y8P6KXYsd20WdQLaNDjKOcauwhDV1npm
-	 jwNXM/Y/OSwR9kRdJ7ZwaFPoarfBrEVFVvpiPGfKx20H9HWs9HLmkIE3q2W5A4GS8aw==
+	bh=jOrp88fGgTT16PcLGopftyZMgp5nwe8TpoWbDiiIgRY=;
+	b=pqtBpVpM9xxM/Xu2XoRcpQ01vqXYu8O1G4E4Eb//uXWnTBkhERBEq7kqLxT5QiwbxZ+M
+	 bqK+BNMW8FtF9mHiSCeVMFhYdLr2jAFliM1oKEAC0JWsFAU43OMefveNZwGoEqAdIUm4o
+	 8jXp303xYrsySC0Rc1uW32Es/BIg3jp8cA9PTbxuSia6+iuhT5sngj0twqmI+KiopUFY5
+	 QxAdGYDTPlRidbnR3ZNc2Z61xj/DD3qyMNDc0Y6y+EQHOTG3Bcj8BVK2xCK3a2DDWQ8FC
+	 2bG6aBuJp1qgkykRqNavzQpRq4cdSSPY6jGOG0b0ULK380/8svxmzy0HUAWvIU1RFmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Do2Es2Kb;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHwXD4TC;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B193A606A336
-	for <bridge@lists.linux.dev>; Thu,  3 Dec 2026 00:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B193A606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C04E606A332
+	for <bridge@lists.linux.dev>; Thu,  3 Dec 2026 00:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C04E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Do2Es2Kb
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so7333222c88.1
-        for <bridge@lists.linux.dev>; Wed, 02 Dec 2026 16:24:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHwXD4TC
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so7333274c88.1
+        for <bridge@lists.linux.dev>; Wed, 02 Dec 2026 16:24:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796257495; x=1796862295; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796257496; x=1796862296; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kUJE+zIwo1aVwM4gGxZ7uEY+qw3Q6gQolqTqi4blyp4=;
-        b=Do2Es2KbVh5PabZ/Xb4SJPGJXOqmLgtdia3Z3KPTYi9hPBzMSCRmb+L7sBX2eeuahc
-         j4FMoGSvkS99AtodnigsUsBaj16UEm47tHsqWV+tZnZVBu9H6AT2wcZGAE0wRoR0fNJb
-         uBPB6tMUNqnbfBcwIiQtmjvMAl9u7BFJPC/xpMbfqED3X2zt3P7vMgDRcA1J769SBbja
-         Vs6XKiYv1VqD9AzgMZxxqs1e/fBwme8F9OIeAydNnh6W7tZE8iDGp3YFMJknG6iLIz5Y
-         MHXqr2iwADk4lQhEUXFWL31jV5DtOiq7eJWT5tzUdtXCxgdnzm5CpH4oFq+WjsOVp39Y
-         POOA==
+        bh=jOrp88fGgTT16PcLGopftyZMgp5nwe8TpoWbDiiIgRY=;
+        b=YHwXD4TCCuE5yfQlm1c5Cxb6fhx3DhQwkhUZGuxlzTCEP6ZCVjy4ARfAoV8+h4sh34
+         O/7mfeFiZD6hIziX8+aqCGRatNHmZ1Zo/DbrSkIyog2KukqY8cxbeCLRTeykPs3to7VG
+         trIJl4bjxohIKvHbEmnwXK1hjjG90jbnpZyanTQQMjImiDIVOzwwjkwikcjAeM8cDYsp
+         QRJEYPlSReFlxWsZMDJIbFONQyUXqs6O2keDavmV8ERGJMg7F1BnHOTMLAkUWLdJjD4c
+         coLI5Jy0ZYWsISHllGAg/IU7k6ObQGygL4XJOlrT22g/ZscQC09FLzyccIQK8BZKMPo5
+         zfmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257495; x=1796862295;
+        d=1e100.net; s=20260707; t=1796257496; x=1796862296;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kUJE+zIwo1aVwM4gGxZ7uEY+qw3Q6gQolqTqi4blyp4=;
-        b=KFvvKK7ycJ9k4qNdQLK94u3HU0LWfU+tZn/Z5lAXAA8Epo/6vWrxz5+mYM0iEt+hxa
-         LsYkI/ryJMuZiwuf2Zr+wF41x4hXI/rs4h3fyikGX8ZUrmGOsIjr77lA0CoyNhlF8Ghy
-         32FkMfaHkCg90hapKetnoOK5zt/1X53e/s4RCcnRVd0HevoUikj/7qZv0A2u2ys6+mMz
-         PV3YCASJGXpGJrspJydMucQ6Di9QFrJl34qaWhFYqdi5Xm/Xs/dVQeNeJXEqxOjtl+Cz
-         x1EJcVk2XxmZ4tPa8pxWyWg/2Wn42JULiYt6BjXshv0BVTQ5Z0mm5OzbTDIG9WQ018M0
-         4PVg==
-X-Forwarded-Encrypted: i=1; AL+hErE6AJP2iGRtj3ai9OroI+kAHQDbs0bV3FoZE2lzDWLBE6eCS8rql0AuhGv58Bkl6fiPN+M0mA4=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+pGeivJhRndpl4+hU8tuq+Ew5Wd2CWGpqRNFxNX7/yoolPDV94
-	e0WExkm2tFtW85+35XpeLjVJxqxNE2HhxG3/8m+W0n+89SraWT01G8k40Mou4vKjwhY=
-X-Gm-Gg: AZFdTZcq/9NP+qU13BOAG0D/7n6kCja1e6ud4wuRxIe3zzFT80uCyJjtkRwCqA1LNS6
-	3fHv9o7m4Hm1CAZQGSHsGo+QAekHAjiSoiuUcKeHwL8q+QJDcU/acYIWAtm2KZqtXG9KNsvq9ov
-	8B57fuz11uv744NHZJFto04NuxJNEiPVgpS6lMx8joPQZSjD0Z+t7q2Dy6ct6ujO9UvkHLIAFty
-	W8QkEAhJBqUOCn/p2TlQoAmbeAyZk25V3GCvmj9yyLX1l9bKa3NGV1sOEXjfw5rxDm7OTPKMdMG
-	gsdoRTNJK9a9eCH62PkNJeGZn+Z5xANFS4ekQWH0RheKnrmDJmP9IRD91vmc9gCUr3JcEfh9gjK
-	yUbtc7AWNxT/gLOjXfGO5EvMzjpheblF3ooJT55moxIpwKxWNMQWhiNVfjOeGK40NBugvFpOCKD
-	ub+DkBdAPDYQ07vNPr1Uachrl1zZO2FcPSIbJgSUXSbBw+Xn7vWIYrPuGxbSxIJbsXFXOUFJy15
-	e0icgSbt5qoInyTxFfp8mJ/UcwkCbpFei5Cs5P1qD5d/TE6nInZ2MyEWbMWjpqGtZaV6X4y6Epj
-	d+b6yWKjj4DJ4g5h3uQ7ExHXbl/vs7DdnHuhvWEimM/OCrYrktp4XOQw1ze/12Q2w6KlaYeY2e7
-	I
-X-Received: by 2002:a05:7022:ea46:20b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b556918196mr39558831c88.39.1796257494694;
-        Wed, 02 Dec 2026 16:24:54 -0800 (PST)
+        bh=jOrp88fGgTT16PcLGopftyZMgp5nwe8TpoWbDiiIgRY=;
+        b=DVVRm1S0GWG7EyjTNPTyX5z62wl6ZpehSvwQL9qopm0JH0eGihKh0KiqPZSxOAIJEz
+         I/k/QihXUBPEjFhA8+51zZNI6EmtJCKaW8GXQc9G7b4NbMX8qie77Ozgwc4XeiNDt/Hu
+         7M5BZNVdxrutQaayoPl3eTy/VEmIJ4TR0VyupmR7fCPeVEdoaallCXmYiaFvCMmuemIv
+         eDwAPY1HS6s79r/LfQ9j25nqEdEzW44TKy1XxUlB1HYzdeythuWThE+6w1L2IRos6xyh
+         8xQdNrhLru5oPQ55bdqZx1Az+yqEwNdWNJXPVolROu/1ol+vm/kV1bDKtHWafHnLsBzj
+         PiMg==
+X-Forwarded-Encrypted: i=1; AL+hErHX8D36ujpJDvmNR7usRPMMMQqjmasQ7epTp8fGW7PF3EQHf8BZJxHrPWfWCN8qW/mnN9DQgWQ=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8N0dUU0+W0lUvSFd0G7viceXSWUCK1tP1S8sscxBE2rrmBaID1
+	UwDddE7KU4IWbTpMSx++Gr5wga0+25R/hQqVZYk1UEhlxpB/QUPc1dQ/
+X-Gm-Gg: AZFdTZehP0JSPhKmJjEYebar7F3Qg1AK2e6r3yv2gABmIXKvFMHKjCOvWxUANe+YJCr
+	IinM3Ayy0WP5BuxtFp9VA2kMXjwTqxzSr4F1li0FUP0M0s+lh9oTWA99gJF8lFXlmeIQ/jnR76P
+	Zcg0qvNmgWRQNs2QAKhLoL6YHnAGu5ay+gFJwYLc8Np2XAOH7rQN8eQz8slggNTa59UXGmuMY6Q
+	CiptfZPiY/8UcGCyB66w7onzIHpgCVW3d8/pdoCTKIV/WcVejH5jm+IKp5JmBshT/RU59PEwJ7h
+	JkmyiAv3CdGExq6t80YyS0H9EY5d1nbg0+hbunn+m1xW8YQfysfSp5NhkY5WfzwzaAHbjmFXINQ
+	2g+p0QSryMiuyv4zfOwPQ6hi5TZoIADuBcwtv3UTUhto7z+ZyhTHLVVRC7J0OQoyME0q8DFrBj0
+	5/oVE2GTBYtu2ZIEK+HzGY7hpBbtsk4ljb7Q5Rq9BL/VMf2kJ6M06YNRokXuUAcPmnuuQbmTuUA
+	ZuoOpZxL31AfSkvbAkTYLkkhlI6x2yYy57eBr56AkfGVBQsK/pXsweS+Yje/DzrYYTvTvf6UdyA
+	eWBZxE9aIzsSh6BquY+DmSvBTt5tFeEKQWPs/AcxWD1JDhRVldet9n5jB4opBvA5dWAAFVjGJxy
+	e
+X-Received: by 2002:a05:7022:ea8d:b0:1a7:216d:157c with SMTP id a92af1059eb24-1b556902db6mr39452731c88.34.1796257495998;
+        Wed, 02 Dec 2026 16:24:55 -0800 (PST)
 Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm152631634c88.14.2026.12.02.16.24.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm152631634c88.14.2026.12.02.16.24.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:24:54 -0800 (PST)
+        Wed, 02 Dec 2026 16:24:55 -0800 (PST)
 From: Koral Ilgun <koralilgun@gmail.com>
 To: Nikolay Aleksandrov <razor@blackwall.org>,
 	Ido Schimmel <idosch@nvidia.com>,
@@ -96,9 +96,9 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	bridge@lists.linux.dev,
 	netdev@vger.kernel.org,
 	Koral Ilgun <koral.ilgun@adtran.com>
-Subject: [PATCH net v2 1/2] net: bridge: switchdev: count an offload only after its hwdom is set
-Date: Wed,  2 Dec 2026 16:24:50 -0800
-Message-ID: <20261203002451.517879-2-koralilgun@gmail.com>
+Subject: [PATCH net v2 2/2] net: bridge: switchdev: clear the hwdom of a port that stops the offload
+Date: Wed,  2 Dec 2026 16:24:51 -0800
+Message-ID: <20261203002451.517879-3-koralilgun@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203002451.517879-1-koralilgun@gmail.com>
 References: <20261203002451.517879-1-koralilgun@gmail.com>
@@ -115,59 +115,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Koral Ilgun <koral.ilgun@adtran.com>
 
-nbp_switchdev_add() sets offload_count to 1 before it calls
-nbp_switchdev_hwdom_set(), and keeps the count when that call fails
-with -EBUSY. br_switchdev_port_offload() then returns the error
-without nbp_switchdev_del(), so the port keeps a count for an offload
-that did not happen. A later offload from the same switch takes the
-offload_count branch, increments the count and returns 0, and the port
-never gets a hwdom. An offload from another switch is refused.
+A switchdev driver can stop the offload of a bridge port while the port
+stays in the bridge. DSA does this when the last switch port leaves a
+LAG that stays a bridge port. nbp_switchdev_del() then keeps the hwdom
+of the port, and nbp_switchdev_hwdom_put() finds the port itself in the
+port list, so the hwdom also stays busy. If the other ports with that
+hwdom leave the bridge before the port, nothing releases the hwdom.
+dsa_port_change_conduit() leaves a port in the same state when its new
+offload fails. mlxsw does the same to a VXLAN bridge port when the
+last mlxsw port leaves the bridge.
 
-On the current tree, only a port that br_add_if() is about to add can
-get -EBUSY. br_add_if() frees that port when the driver passes the
-error on. rocker only logs the error, so its port stays in the bridge
-with the count, and its unoffload at the leave balances the count. With
-this patch, that unoffload hits the WARN_ON() in nbp_switchdev_del().
+After BR_HWDOM_MAX - 1 such leaks, nbp_switchdev_hwdom_set() returns
+-EBUSY for a port that needs a new hwdom, so the first port of a switch
+cannot join the bridge. While the stale hwdom stays,
+nbp_switchdev_allowed_egress() also refuses the port for each frame that
+another port of the switch forwarded in hardware, although the switch no
+longer forwards to the port.
 
-A port that is already in the port list matches itself in
-nbp_switchdev_hwdom_set(). The next patch makes that function skip a
-port without a hwdom. Then a port that stays in the bridge can get
--EBUSY when all hwdoms are busy: a LAG that is already a bridge port
-when its first switch port joins, or a VXLAN bridge port that
-mlxsw_sp_bridge_vxlan_join() offloads.
+Clear the hwdom when the last offload of the port stops. Make
+nbp_switchdev_hwdom_set() skip a port without a hwdom, so that a port
+does not take hwdom 0 from itself or from another port that stopped the
+offload. The skip also fixes a LAG that is already a bridge port when
+its first switch port joins: nbp_switchdev_hwdom_set() can find the LAG
+itself in the list and give it hwdom 0. The bridge then refuses each port
+without a hwdom for a frame from the LAG with offload_fwd_mark, and a
+later port of the same switch copies hwdom 0. With the skip, such a
+port can get -EBUSY when all hwdoms are busy; the previous patch keeps
+offload_count right for that case.
 
-Set offload_count only after nbp_switchdev_hwdom_set() succeeds.
-nbp_switchdev_hwdom_set() compares the ppid, so the ppid is still set
-before the call. The ppid stays set after the error. The next offload
-overwrites it, and with the next patch nbp_switchdev_hwdom_set() skips
-a port without a hwdom, so nothing reads it.
+During a LAG leave, the LAG now has no hwdom from
+dsa_port_pre_lag_leave() until dsa_port_lag_leave(), while the switch
+still forwards between the trunk and its other ports. A frame that the
+switch already forwarded can then also go out through the LAG. A frame
+from the trunk that the tagger marks with offload_fwd_mark, as tag_dsa
+does, gets no src_hwdom: the bridge refuses it toward each port without
+a hwdom, and the other ports of the switch get a software copy of it.
+dsa_port_change_conduit() opens the same window for a port between
+dsa_port_pre_bridge_leave() and dsa_port_bridge_leave(). The window
+lasts for one RTNL operation.
 
-An AI coding agent found the fault in a read of the source while it
-prepared the next patch. An AI code review agent then found that the
-first version of that patch on the list makes the fault reachable for
-a port that stays in the bridge. The refusal of a second switch, the
-mlxsw case and the rocker case come from a read of the source.
+The forwarding path reads the hwdom under RCU only, and
+nbp_switchdev_del() clears the hwdom before BR_TX_FWD_OFFLOAD. A reader
+can now see the flag with hwdom 0, and would then mark the frame for TX
+forwarding offload to a port that stopped the offload, or set bit 0 of
+fwd_hwdoms. Replace nbp_switchdev_can_offload_tx_fwd() with
+nbp_switchdev_tx_fwd_hwdom(), which reads the hwdom once and returns 0
+for a port without one, so that each caller uses the value of one read.
+nbp_switchdev_frame_mark() and nbp_switchdev_allowed_egress() also read
+the hwdom once, with READ_ONCE().
 
-Tested in a VM on dsa_loop with two local changes that do not go
-upstream: empty port_lag_join and port_lag_leave ops in dsa_loop, and a
-knob that makes nbp_switchdev_hwdom_set() return -EBUSY as if all
-hwdoms were busy. With the knob on, lan1 joins a bond that is already a
-bridge port, twice:
+The fault was first seen on a downstream kernel. An out-of-tree DSA
+feature there stops the offload of an isolated bridge port while the
+port stays in the bridge, and frames to that port were lost. Mainline
+has no such feature. An AI code review agent then read the mainline
+source and found that the LAG case above reaches the same state.
+
+The hwdom leak and the self match were reproduced on mainline with
+DSA. The egress refusals, the reader race, the mlxsw cases, the state
+that dsa_port_change_conduit() leaves after a failed new offload, and
+both directions of the LAG leave window and of the
+dsa_port_change_conduit() window come from a read of the source.
+
+The leak was reproduced in a VM on dsa_loop, with a local change that
+adds empty port_lag_join and port_lag_leave ops to dsa_loop:
 
   ip link add br0 type bridge
-  ip link add bond1 type bond mode balance-xor
-  ip link set bond1 master br0
-  ip link set lan1 down
-  ip link set lan1 master bond1
+  for i in $(seq 70); do
+    ip link add bond1 type bond mode balance-xor
+    ip link set bond1 master br0
+    ip link set lan2 master br0 || break
+    ip link set lan1 down; ip link set lan1 master bond1
+    ip link set lan2 nomaster; ip link set lan1 nomaster
+    ip link del bond1
+  done
 
-With the next patch alone, the first join fails with EBUSY and the bond
-keeps offload_count 1. The second join succeeds with hwdom 0, and the
-bond keeps hwdom 0 after the knob is off. With this patch below the
-next one, both joins fail with EBUSY and the count stays 0; with the
-knob off, the bond gets hwdom 1. A local trace printed the count and
-the hwdom. On the current tree, with or without this patch, the self
-match gives the bond hwdom 0 and the knob changes nothing. No kernel
-selftest ran.
+Without the fix, the join of lan2 fails with EBUSY in round 64. With
+the fix, all 70 rounds pass. In the same VM, a bond that is a bridge
+port before lan1 joins it gets hwdom 0 without the fix, and lan2 then
+copies hwdom 0; with the fix, both get hwdom 1. A local trace printed
+the hwdom. With the fix, a ping between two veth ports of a bridge that
+also holds an offloaded dsa_loop port passes 20 of 20. No kernel
+selftest ran, and no frame with offload_fwd_mark went through the
+bridge.
 
 This patch was prepared with Claude Code (Anthropic). It wrote the
 code change, this changelog and the reproducer, and ran the tests in
@@ -177,28 +206,149 @@ patch. I reviewed the result and checked the test output.
 Fixes: 2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports are offloaded")
 Signed-off-by: Koral Ilgun <koral.ilgun@adtran.com>
 ---
- net/bridge/br_switchdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/bridge/br_switchdev.c | 67 +++++++++++++++++++++++++++------------
+ 1 file changed, 47 insertions(+), 20 deletions(-)
 
 diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 10f3aea6a1f8..8de12d56452d 100644
+index 8de12d56452d..52b51b8753f4 100644
 --- a/net/bridge/br_switchdev.c
 +++ b/net/bridge/br_switchdev.c
-@@ -280,12 +280,13 @@ static int nbp_switchdev_add(struct net_bridge_port *p,
+@@ -11,17 +11,33 @@
+ 
+ static struct static_key_false br_switchdev_tx_fwd_offload;
+ 
+-static bool nbp_switchdev_can_offload_tx_fwd(const struct net_bridge_port *p,
+-					     const struct sk_buff *skb)
++/*
++ * Returns the hwdom of the egress port if the frame can use TX forwarding
++ * offload to it, or 0.
++ */
++static int nbp_switchdev_tx_fwd_hwdom(const struct net_bridge_port *p,
++				      const struct sk_buff *skb)
+ {
++	int hwdom;
++
+ 	if (!static_branch_unlikely(&br_switchdev_tx_fwd_offload))
+-		return false;
++		return 0;
+ 
+ 	if (br_multicast_igmp_type(skb))
+-		return false;
++		return 0;
++
++	if (!test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags))
++		return 0;
++
++	/*
++	 * nbp_switchdev_del() clears the hwdom before the flag, while the
++	 * port can stay in the bridge.
++	 */
++	hwdom = READ_ONCE(p->hwdom);
++	if (hwdom == BR_INPUT_SKB_CB(skb)->src_hwdom)
++		return 0;
+ 
+-	return test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags) &&
+-	       (p->hwdom != BR_INPUT_SKB_CB(skb)->src_hwdom);
++	return hwdom;
+ }
+ 
+ bool br_switchdev_frame_uses_tx_fwd_offload(struct sk_buff *skb)
+@@ -41,7 +57,7 @@ void br_switchdev_frame_set_offload_fwd_mark(struct sk_buff *skb)
+ void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
+ 					     struct sk_buff *skb)
+ {
+-	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
++	if (nbp_switchdev_tx_fwd_hwdom(p, skb))
+ 		BR_INPUT_SKB_CB(skb)->tx_fwd_offload = true;
+ }
+ 
+@@ -53,24 +69,29 @@ void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
+ void nbp_switchdev_frame_mark_tx_fwd_to_hwdom(const struct net_bridge_port *p,
+ 					      struct sk_buff *skb)
+ {
+-	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
+-		set_bit(p->hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
++	int hwdom = nbp_switchdev_tx_fwd_hwdom(p, skb);
++
++	if (hwdom)
++		set_bit(hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
+ }
+ 
+ void nbp_switchdev_frame_mark(const struct net_bridge_port *p,
+ 			      struct sk_buff *skb)
+ {
+-	if (p->hwdom)
+-		BR_INPUT_SKB_CB(skb)->src_hwdom = p->hwdom;
++	int hwdom = READ_ONCE(p->hwdom);
++
++	if (hwdom)
++		BR_INPUT_SKB_CB(skb)->src_hwdom = hwdom;
+ }
+ 
+ bool nbp_switchdev_allowed_egress(const struct net_bridge_port *p,
+ 				  const struct sk_buff *skb)
+ {
+ 	struct br_input_skb_cb *cb = BR_INPUT_SKB_CB(skb);
++	int hwdom = READ_ONCE(p->hwdom);
+ 
+-	return !test_bit(p->hwdom, &cb->fwd_hwdoms) &&
+-		(!skb->offload_fwd_mark || cb->src_hwdom != p->hwdom);
++	return !test_bit(hwdom, &cb->fwd_hwdoms) &&
++		(!skb->offload_fwd_mark || cb->src_hwdom != hwdom);
+ }
+ 
+ /* Flags that can be offloaded to hardware */
+@@ -221,10 +242,14 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
+ 	struct net_bridge_port *p;
+ 	int hwdom;
+ 
+-	/* joining is yet to be added to the port list. */
++	/*
++	 * joining can already be in the port list, and so can another port
++	 * that stopped the offload but stays a member. Both have no hwdom.
++	 */
+ 	list_for_each_entry(p, &br->port_list, list) {
+-		if (netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
+-			joining->hwdom = p->hwdom;
++		if (p->hwdom &&
++		    netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
++			WRITE_ONCE(joining->hwdom, p->hwdom);
+ 			return 0;
+ 		}
+ 	}
+@@ -234,7 +259,7 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
+ 		return -EBUSY;
+ 
+ 	set_bit(hwdom, &br->busy_hwdoms);
+-	joining->hwdom = hwdom;
++	WRITE_ONCE(joining->hwdom, hwdom);
+ 	return 0;
+ }
+ 
+@@ -243,9 +268,9 @@ static void nbp_switchdev_hwdom_put(struct net_bridge_port *leaving)
+ 	struct net_bridge *br = leaving->br;
+ 	struct net_bridge_port *p;
+ 
+-	/* leaving is no longer in the port list. */
++	/* leaving is still in the port list if it stays a member. */
+ 	list_for_each_entry(p, &br->port_list, list) {
+-		if (p->hwdom == leaving->hwdom)
++		if (p != leaving && p->hwdom == leaving->hwdom)
+ 			return;
  	}
  
- 	p->ppid = ppid;
--	p->offload_count = 1;
+@@ -305,8 +330,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
+ 	if (p->offload_count)
+ 		return;
  
- 	err = nbp_switchdev_hwdom_set(p);
- 	if (err)
- 		return err;
+-	if (p->hwdom)
++	if (p->hwdom) {
+ 		nbp_switchdev_hwdom_put(p);
++		WRITE_ONCE(p->hwdom, 0);
++	}
  
-+	p->offload_count = 1;
-+
- 	if (tx_fwd_offload) {
- 		set_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
- 		static_branch_inc(&br_switchdev_tx_fwd_offload);
+ 	if (test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags)) {
+ 		clear_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
 -- 
 2.43.0
 
