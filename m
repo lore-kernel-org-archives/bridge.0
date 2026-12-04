@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796388300;
-	b=ILYzZ+x1GpKiTwDHHEIW44uY8wwvNKWufCPK1sJ9Q/HsC/YKr5UA7eNGHdvX4anBHIVS
-	 d8FTt2duCweJ1xOfbkZ61EpuipjZXfP+YUz9i7tT6wngvIBgDzLU3shc05P036OOuY25r
-	 E6neuVEVBjMUu5JRM4M+KPDY5W/vJM3jrYeQ8ww5c1IAYkoqKdww62JWc3Htxvzs284DD
-	 47vChtF980bV8hkqYYDHeCdVmhF/162DEmKzwF00gMRLHJ0KK0DnSjR3F1KUzACXmsNSb
-	 2s44CXBT5r1UaoHlQGp+bqPNcZ7CKKR3dHCvShi0SD8iRYCYHuXafHc9RTP5K6CIX7Q==
+	t=1796388311;
+	b=fC3nbDJ6kYX/WsYHFg9dTK31qHAwNu6p33dcxyy3Lpd5EM7a/Nox2AYGQDmKIz2FiVrs
+	 xNvdQcLkeXtrB+3QpwPoOdDgSF+GqiTUWYOgxykDgykAwx+be5HDDS+tk1ZySCWXiYk1T
+	 UkE+coMqjhNnoIJ3MSUNcUohcoqeUEqg3C8dFzG/ADgjq5k9BYhu6bQMtpOa5GrHEJDmD
+	 CMdn4v0OffNkldJjHSvRcyi7Larv3vdGdwDdtEG6Uwvs0AEFnG11B2RmH1ST+f48aIssg
+	 rBSpV+7MX0JOy1uYXlWdaQ+614c2HeyTo6J113yifdRJAS8ycQMP91YI8rod+dYhEBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388311;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2g7MgqOIVZxZ1PsFPFxOzBXFB/vvP3mA1Pkgy9AlyTQ=;
-	b=LB1a8oWc6+sL919ANmw8bUG3u1eWEJ1VsCEMfOZvEF7ed2uuZSlkKjlx7QLB/+d7BVKh
-	 rmdh5B/JlwFRY9tkKBI6zzsPYesOmDCTg98MJI0fWKDex3Ha7531gzOl55ScG5BByVtZz
-	 8aUV4koLZPxlEDvt0ei/QzphYv+yGCeH8CUw6Yv9mQQIxjzHPMQUvboMO/CYLc+UpbFfL
-	 P8PIN4DZKMJqPwZMHenjC2NRjV1eitluXkayWC9UjgNPC/2JOEQhWCuulOYovB/gRCH7X
-	 uBAOyh/no/i9T4O/qNb04JocO3nj+bn5piKNhAaU7XDl67GoUztRePb6xXDir8iIPLQ==
+	bh=NoMbtAlgN1WVYr7KMhtKMHjV+VCp//zg6IT2nMl6rMo=;
+	b=Lea1YDqfrquKA6MI7CWaIZRF/s4DQUqA+gTsDbX9/muJo2WcGmojlSxmPHGHvlyqH248
+	 E0wk8bDATbfPPW1ldxWhlgTLsPMJ595HlZaZQz8vhwcNiRu/y0jAUA5LTH52aR8YoZWaQ
+	 FdpAYX6rIVSRVQusIknXR10mn+gf92/SClrAQ98aolsRAyxhev7KpGwOOCXsWtL7P9jbn
+	 Bt1y44xOXyArVmy8gYX0rL49DiHRVxjr+SWpvo4UHMVwumf1OqCtRIiaU3giw9/WHJP7j
+	 IpJTTvf1jSw/QnJdImmjg+cr7a5wmx+/saV4RqUEJ4QuOkdlxp5gkJ7jrRvi9fetfeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YLWyi5z4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.49
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012049.outbound.protection.outlook.com [40.107.200.49])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ozBfO6Qa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.69
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010069.outbound.protection.outlook.com [52.101.56.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0DE606A336
-	for <bridge@lists.linux.dev>; Fri,  4 Dec 2026 12:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD0DE606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1864D606A333
+	for <bridge@lists.linux.dev>; Fri,  4 Dec 2026 12:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1864D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YLWyi5z4
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ozBfO6Qa
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OrRddBt0cThoOarTIb5wVmGvIY6IgZPl3N3rFUxyiClgU06UgB1fj1ifjuysGYaG3EzEJz2n11lddUra+P5y/QS+JxDPDhxPaZUmuOjkJF+sLP6T/00wESjRJya5CP7dDzg9gwkH7ljp+GzzGrw812OBeWhmSOBUW1/hJ4AAxxcCTlWm/ZDjq3nqTWdvCx+U1/RDBSb1yj7XCXx3zaSKqUcmz/Yw1pNMRxAaRSTOqwUppbFiVqJl1G1+K4qov06SqrvXNgHm/TmClisqOYxcTRgaxI5yOicYHMlLpgnydJOpVtvcMXsQqDlxO8dDKrEe/VjjkzcbPhga79akYHpRWg==
+ b=grQDMevZcMxvO6yxPbo0fJBvdQo4awo28dwSK7RQuT2rNjLLl6jRvsfvSULdH4tVb9wewQHvyFXga/06sTDKbwUEG28MNfr3+vPOE9lemMY1eHUBs0mJIOSpt/48HmVNDa+YWdkJ0z4uNLWLitkGCVzM9dkMxaAgMQZyBnfRYh8IdfmX+vz83QNhxVW7N3ziWGCJVenytrbsyhoK75HF8EMxCluOini6ROIHpkodNLCwE2pccb61FFUAf5Y+JApQYN8LjNK8THM9wGNgWk37INIQARO9h0lDAI9ZD9MXCaVnFb0EAApjpypS8om4/6bj23yTHqmbVaeqDyFvH0NzGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2g7MgqOIVZxZ1PsFPFxOzBXFB/vvP3mA1Pkgy9AlyTQ=;
- b=xnVFMqtsEHZ7IODkTiw7WOHqSr0jeA7+MmRATnQOTv7VXx/YRV8pRqKVRp+ZnXmi2/oMcizOFBpyxngfz4b+HvIvqzsepS4xVH4x7On0QZlq6z6lTdZv3H474YLXYPLQk9JoeMatIx2u6cjAEsIGWxmwnWLrgZ1MPyj0t4Px517BZmKayE6U45U/9+yNmnyvwGPXoNli2JYEcPslHoKMb45NVPsa0zzAm/5igylLEJp6WhoUv8wJ38hDe6JlP5/BnJYQmwZtr402GBdHUdQi500S1qjWqwRaaHQuznp2hZ+Q0uyUDUqaZ8+QoI0w7QQODNu7O4AHab5zM2KtkjNzhw==
+ bh=NoMbtAlgN1WVYr7KMhtKMHjV+VCp//zg6IT2nMl6rMo=;
+ b=ofcOtSc+d05o4+g8RvwTnHzX2j3XHw8e/ai9Gp4CVXvW2+u5kzcuwFOJdIzZx0Y5RTss/v2/0Tu1843wwPz/lt/NNgi740o2jRPGi/H/UketTycjxANqcs22OVzC9YD2/gSBOX4hZZ4HobTZwl+kUaIhKGEcTNuTP9LA3FXHO1F3Geockvl+cqHz8iZrdZlwi69KTtWjySAqk4jmNZVmR7s/vbmha/bIdYLnCzTYHMlHzbUhjNAYNCxpdoEodTteau7iqEW/pEJ0aEInRKrTdatpe08a8RHVcoSnfrjIBOjVs7qT8S8Jl4Rdc4y//VRo8tfxVsO3n9IWUGiq7VCTKQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2g7MgqOIVZxZ1PsFPFxOzBXFB/vvP3mA1Pkgy9AlyTQ=;
- b=YLWyi5z4pEfInjf8kiXVVxKa7WSy1rBW3RWdQzmm6QjzrMAGF3D4cBjaoLC76WKDiYrnprxRot0rktmM5ZeDfaWYP90sWTsnNNmiehmtCKYixtsO3el2B0bOdQKzoLn7lfry2KNMWNeTW5aAlizc3YWT4GmQhcSB/biszKptyCfN3/R/EQ3Sawmcit+jgwqn3R89ENYTa7PrG9vgDQYfRIMAM63bu86Cn+KHLzyv3aWbqvh85lJa797OqUhCTxToMQyVGGpnig7Cg9XU89gmSMqV8E9lqsBciWmC9Y/9QV5SMvXuudn9w5edegD1SvCawsvhTcA37z2wc/1T/8ODZA==
-Received: from BN9PR03CA0677.namprd03.prod.outlook.com (2603:10b6:408:10e::22)
- by DS3PR12MB999216.namprd12.prod.outlook.com (2603:10b6:8:38d::7) with
+ bh=NoMbtAlgN1WVYr7KMhtKMHjV+VCp//zg6IT2nMl6rMo=;
+ b=ozBfO6Qa8wFeTe/HNyiu3TnfGFx2mJnmNbwq3QDHvSUX4TB7LeU9YHyyybq+3Z5uv75Jtehg0MWizp47jiSzLufzso9nCl+FYhEe0n32s2+v/Ql/h8DaXhufNUWNSbPIzGj5ZwEW2scH2/eiCFiFKsNmne0iKjiJLDashG8Au08Vi/nqbsUVutwirK5FA6s14lbFkQYIE7g4xkIFqU2Gdo+/eu7SCVL0E6AZXdvZ6eiWshAVpSp/Y+g9uohdHfV8psBABjB5ss4+PqmXrSWAf1v8r9HbSkDCsieNjF7SUvWvp70UcrGmy+Acx7JfeigC1/PIGRkDI/+WPBeQqgFR3Q==
+Received: from CH0PR03CA0418.namprd03.prod.outlook.com (2603:10b6:610:11b::19)
+ by SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 12:44:53 +0000
-Received: from BN5PEPF0004698A.namprd02.prod.outlook.com
- (2603:10b6:408:10e:cafe::a3) by BN9PR03CA0677.outlook.office365.com
- (2603:10b6:408:10e::22) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 12:45:04 +0000
+Received: from CH2PEPF000166C9.namprd04.prod.outlook.com
+ (2603:10b6:610:11b:cafe::a8) by CH0PR03CA0418.outlook.office365.com
+ (2603:10b6:610:11b::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 12:44:53 +0000
+ Dec 2026 12:45:04 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,17 +81,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- BN5PEPF0004698A.mail.protection.outlook.com (10.167.245.39) with Microsoft
+ CH2PEPF000166C9.mail.protection.outlook.com (10.167.244.232) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:44:52 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:45:04 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:44:38 -0800
+ 2026 04:44:49 -0800
 Received: from tuxedo.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:44:33 -0800
+ 2026 04:44:44 -0800
 From: Petr Machata <petrm@nvidia.com>
 To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
@@ -102,9 +102,9 @@ CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
 	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
 	<aroulin@nvidia.com>, <mlxsw@nvidia.com>, Przemek Kitszel
 	<przemyslaw.kitszel@intel.com>
-Subject: [PATCH net-next v3 04/13] net: bridge: Pass struct ndo_fdb_parms a bit further
-Date: Fri, 4 Dec 2026 13:43:47 +0100
-Message-ID: <5554f0ef488af6477ba92b67a2c37e6b583fdb78.1796387296.git.petrm@nvidia.com>
+Subject: [PATCH net-next v3 06/13] net: vxlan: Pass portid through FDB notifications
+Date: Fri, 4 Dec 2026 13:43:49 +0100
+Message-ID: <01044d66e3246e310cd27569f51542e1c1f22b6f.1796387296.git.petrm@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796387296.git.petrm@nvidia.com>
 References: <cover.1796387296.git.petrm@nvidia.com>
@@ -123,191 +123,482 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN5PEPF0004698A:EE_|DS3PR12MB999216:EE_
-X-MS-Office365-Filtering-Correlation-Id: 163b3810-264c-44f5-541e-08df5204646c
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C9:EE_|SN7PR12MB6837:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3c194355-1413-40b5-d722-08df52046b31
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|18002099003|22082099003|10067099003|56012099006|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261102123227099003|261026121527099003|261021121427099003|261009223027099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|82310400026|376014|1800799024|7416014|36860700016|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261021133027099003|261021130227099003|261026135527099003|261026130827099003|261022113327099003|261021135927099003|261022075727099003|261021123027099003|261022115727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	M4N/q8RkXoI2fH7z5JXZ4KdUlhT0fODEqsfpB971Hgm/+gODIrhEUKMCqJtgpq5Do9mT+wSVitHhfmSzn8YFLWmeTdHAH2ML/IvuVnvVdkob+5U6yYOe0qfiOi5RzJF8ga88CEPArsYcxzZUOfCwnJn8TM2CUCS98WKIwuHRJCWutVGPLoMpAutzGEE1S5YnDkRDSTEV1JCnS9D0EmdHgVvQgvWQYBRCLZ+YBMMaSlbzky3aS+ef/2ixDgBgQ/IQuWLC/fUZ0y6p7lDYK5Ybp9O+Umb+joK/eEloi6bTlEYjvYwUyqLTaI2wGhfeIUyo2PFSTL9e/nc/ADqnmf/ewyREQNo34cZrgD5AHX+xTqSq/J49dTpaWsLpZZJ4Es9MEnTwAaTagnYUpERvZsM5LqDZLIULy8/KmqFw7rYVBwjjHObIOx5ebHRTGQooiC0co4LhIN3VuaFPXcOcPuKg3oJUy/GhL04BgvLDXePG50/X42/bZ/L2Ru/cKXj8aF9PhMgJDbf9ZQY9qvVleHlqTxAyX6H/JN3XaY1wRkOUviFE1GlIYf2hSzv8YxVk3IzDZRAjiO6gfza+cOFx6tdGSaVAdwE1+BvCZx9jliKJJ0Rs53DOx2vYh2/6G+XFcNzm6ANhxIDL08kFZu7zTgRkhQKzpZhe+OUGAXclFNB4QVYvaTKVkg6w3uYAquW/qPswF71tMaB4cqgGiXYYXlGpPw==
+	TsbUePY+u4giw6OR+fzDV5sap7yA1CdOFxkGw0VIRtbCmo+QqyI+oYcwgDTYKRNo+A1hnqPW1+5YDWnjdydIfnLGYm12hLoNQ6Xv71FCEoSKGWtEcruVIZSRSWkdP/1NBwbFfMZY5/sLaIJWPzdakohtz9k7rGn7UkB1GFoWs3ayiJUY4CcVigErREsDgQjs3rNAYVoPVgFFd+kmYhIaZs102GEx2oafzMqL4UpPe8kNlJH7NYRo4rXBALKdksdaAD5o2Gqrpn+g+V9+mMmZjD0ydPGAt/7XiAmRwaPym9qgq6MSrQ4Y5/SG3oKTqBll6H429e2Kbk/mx+9LS+5pXCDgFOb6JVdb/GH0iFOsTaAlFXT5th4A7poTSwV30mf2h4ICWg+qy7wcRJ33pADyGvTJzvK71xmPgh64/ksQ8XBXhL4Tw1HKTfyx7+lGanlTn4J7upDMCSu7u2hIu4crDH42OV8cCGsjQFk1jWhvNmjE4Y3S4msu2jQuDOeWqz/MDsQeBI8WaQf4b6p/BAOJomaW9Ba2IaSoLsB+RWfl/9fLkftzwtVTUcLJmXqTO9F7qo/5HTYcLbA8aVAjaFwCt/AnK50TOUOGCswPDdD8dRzjmH+kJsyR8zJp5a8iH37hwv1f1Ei97H8z0W8DwTVH8NfOQrfk8o5sKen61F1G45AqIQRvc+tSnaeRkmVlnlrSs83WytPAfEPwooiNKXlldA==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(1800799024)(7416014)(36860700016)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261021133027099003)(261021130227099003)(261026135527099003)(261026130827099003)(261022113327099003)(261021135927099003)(261022075727099003)(261021123027099003)(261022115727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	qmAHRtck0b5uBRvpzmew6MaQMtFBi+ibJH6mflE8YPNvX4WymzotS88ag/iLWqZPZ2hwZJAAhOVCMd7xYpX26bkE8/WKrK+ov8DD+BncR3Fv14a9ir+48YBvorBmuSb86LoBv8YPLYvVx1rzDjau1XpEkZZTTzgonOTRb/e1URK7UC43iMuYRHzPHfJa+9sbgCPfyZsd8Ha1niKRn3biagxkei3ChJXjib5VSiAUi5+YIYnxxCI1a5Bdr2G7WEvTLnlSUlsmFHd2cezvS+nUgu9ikmVIYJjCjNKovDeVitv3+OSXnOXSopgAo+Z48T/rpyEYVqg9qlFZF4cf8ctc1EDD2/zJIlas35KsiTxXBJl43niKw+/s/OZ3kTzNy1fjx8UeiV3MSm1bd8V4w0dhiOxyrVnLr982Gde9LFaacLocxHqNmEkQWqJdKeGnfLd0
+	DCPf7Gke6WnOAb5xnPbjRq95pnTpc2BlIDnoWwOsxL6eVxxF84YC4kP3XNqlxI8YjqQjKqKDY3SyGTWvtIvYwBRvN/navxTvyQEtkZ4d6IfVCt4X46aRihZ3HnuMf8HKkVtCSPb450uIJv71oWkf0GeG1BNVF0ZKC0Hrf0GVIll619jQ6+HuiDANVlrB+rB1x0+Yd3wld+K5HNSakOKU1koARAUzmdd5GYLFiVSLLwz8jVmJ1g0Z9VHwJFbnvVQ/AOtTTZDuVz1Xue1N2cc+ot8tZCstp2ZyuPPt5B0HTg8nerDvVDu3+kZfVBEc4qSCmT5HFGpt2MmECH51+GxbUlhKbceL7iTAlk0ZQuqEsKJbRQZrY0dMj2nClSKChQXdg8OvLM2L1VJpiA4mGAcxHQpoc9Dx7A5Vd/++CDgSxkjv7xACyZATfZxmOyszaE3T
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:44:52.6927
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:45:04.0349
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 163b3810-264c-44f5-541e-08df5204646c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3c194355-1413-40b5-d722-08df52046b31
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN5PEPF0004698A.namprd02.prod.outlook.com
+	CH2PEPF000166C9.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR12MB999216
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6837
 
-__br_fdb_add() and fdb_add_entry() take the FDB address, the netlink
-message flags and the VLAN ID as separate arguments. All of these are
-already available in struct ndo_fdb_parms, which br_fdb_add() receives from
-its caller. Just pass the structure instead.
+Add a portid argument to __vxlan_fdb_notify(), vxlan_fdb_notify(),
+vxlan_fdb_destroy(), vxlan_fdb_dst_destroy(), vxlan_fdb_update() and its
+_existing() and _create() helpers, __vxlan_fdb_delete(), vxlan_flush() and
+vxlan_fdb_flush_match_remotes(), and use it as the netlink port ID of the
+resulting RTM_NEWNEIGH / RTM_DELNEIGH notifications. Where both portid and
+swdev_notify are passed, portid comes first: it is part of the message
+metadata, similarly to the message type, whereas swdev_notify merely
+toggles whether the switchdev notifiers are called.
 
-__br_fdb_add() uses the passed-in vlan parameter to decode VID and passes
-that on to fdb_add_entry(). Instead, in br_fdb_add(), prime parms->vid to
-the right value, so that when __br_fdb_add() passes the parms structure
-through to fdb_add_entry(), the latter can just take the VID from there.
-This obeys the principle of least surprise: an add-like function that gets
-a parms structure has all add-like parameters properly initialized.
+vxlan_fdb_add() and vxlan_fdb_delete() pass on the port ID of the
+requester. All other callers (snooping, device stop, changelink, VNI
+filtering, switchdev events, as well as vxlan_fdb_delete_bulk()) pass zero,
+as before.
 
-It would also be possible to pass struct ndo_fdb_parms to
-br_fdb_external_learn_add(), which would replace addr and vid now and
-portid later. But that function is also called from switchdev, where the
-appropriate structure would have to be created from scratch, which makes
-the benefit less clear. In the end, I left it out.
+As rtnl_fdb_add() and rtnl_fdb_del() do not yet fill in the port ID in
+struct ndo_fdb_parms, all notifications are still sent with zero. No
+functional change intended.
 
-No functional change intended.
+I considered passing struct ndo_fdb_parms down to vxlan_fdb_update()
+instead of the individual address and flags, but eventually decided against
+that. Only vxlan_fdb_add() has the structure at hand, whereas the other
+callers would have to construct a throwaway one just to pass the address
+and flags. This makes them longer, not shorter, and the callee would still
+need most of the VXLAN-specific arguments separately.
+
+Packing the VXLAN-specific parameters (remote IP, port, VNI, ifindex, ...)
+into a dedicated VXLAN-specific structure might benefit the VXLAN driver in
+a similar way to how it cleaned up the NDO interface. However this was left
+out for potential future patchset.
 
 Signed-off-by: Petr Machata <petrm@nvidia.com>
 Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
 Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
- net/bridge/br_fdb.c | 48 +++++++++++++++++++++++----------------------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ drivers/net/vxlan/vxlan_core.c      | 89 +++++++++++++++--------------
+ drivers/net/vxlan/vxlan_private.h   |  5 +-
+ drivers/net/vxlan/vxlan_vnifilter.c |  6 +-
+ 3 files changed, 52 insertions(+), 48 deletions(-)
 
-diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
-index 9e2fdcc5ca9b..45b844a9a1f6 100644
---- a/net/bridge/br_fdb.c
-+++ b/net/bridge/br_fdb.c
-@@ -1209,7 +1209,7 @@ static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
- 
- /* Update (create or replace) forwarding database entry */
- static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
--			 const u8 *addr, struct ndmsg *ndm, u16 flags, u16 vid,
-+			 struct ndmsg *ndm, const struct ndo_fdb_parms *parms,
- 			 struct nlattr *nfea_tb[])
- {
- 	struct net_bridge_port *source = br_dst_port(dst);
-@@ -1242,12 +1242,12 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
- 			return -EINVAL;
- 	}
- 
--	fdb = br_fdb_find(br, addr, vid);
-+	fdb = br_fdb_find(br, parms->addr, parms->vid);
- 	if (fdb == NULL) {
--		if (!(flags & NLM_F_CREATE))
-+		if (!(parms->flags & NLM_F_CREATE))
- 			return -ENOENT;
- 
--		fdb = fdb_create(br, dst, addr, vid,
-+		fdb = fdb_create(br, dst, parms->addr, parms->vid,
- 				 BIT(BR_FDB_ADDED_BY_USER));
- 		if (!fdb)
- 			return -ENOMEM;
-@@ -1256,7 +1256,7 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
- 	} else {
- 		struct net_bridge_dst old_dst;
- 
--		if (flags & NLM_F_EXCL)
-+		if (parms->flags & NLM_F_EXCL)
- 			return -EEXIST;
- 
- 		old_dst = br_fdb_dst_read(fdb);
-@@ -1271,15 +1271,15 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
- 		if (state & NUD_PERMANENT) {
- 			set_bit(BR_FDB_LOCAL, &fdb->flags);
- 			if (!test_and_set_bit(BR_FDB_STATIC, &fdb->flags))
--				fdb_add_hw_addr(br, addr);
-+				fdb_add_hw_addr(br, parms->addr);
- 		} else if (state & NUD_NOARP) {
- 			clear_bit(BR_FDB_LOCAL, &fdb->flags);
- 			if (!test_and_set_bit(BR_FDB_STATIC, &fdb->flags))
--				fdb_add_hw_addr(br, addr);
-+				fdb_add_hw_addr(br, parms->addr);
- 		} else {
- 			clear_bit(BR_FDB_LOCAL, &fdb->flags);
- 			if (test_and_clear_bit(BR_FDB_STATIC, &fdb->flags))
--				fdb_del_hw_addr(br, addr);
-+				fdb_del_hw_addr(br, parms->addr);
- 		}
- 
- 		modified = true;
-@@ -1307,12 +1307,11 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index d4e0d78a1f5c..9df2b16a5126 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -265,7 +265,7 @@ static inline size_t vxlan_nlmsg_size(void)
  }
  
- static int __br_fdb_add(struct ndmsg *ndm, struct net_bridge *br,
--			struct net_bridge_port *p, const unsigned char *addr,
--			u16 nlh_flags, struct net_bridge_vlan *vlan,
--			struct nlattr *nfea_tb[],
-+			struct net_bridge_port *p,
-+			const struct ndo_fdb_parms *parms,
-+			struct net_bridge_vlan *vlan, struct nlattr *nfea_tb[],
- 			bool *notified, struct netlink_ext_ack *extack)
+ static void __vxlan_fdb_notify(struct vxlan_dev *vxlan, struct vxlan_fdb *fdb,
+-			       struct vxlan_rdst *rd, int type)
++			       struct vxlan_rdst *rd, int type, u32 portid)
  {
--	u16 vid = vlan ? vlan->vid : 0;
- 	struct net_bridge_dst dst;
- 	int err = 0;
+ 	struct net *net = dev_net(vxlan->dev);
+ 	struct sk_buff *skb;
+@@ -275,7 +275,7 @@ static void __vxlan_fdb_notify(struct vxlan_dev *vxlan, struct vxlan_fdb *fdb,
+ 	if (skb == NULL)
+ 		goto errout;
  
-@@ -1327,7 +1326,8 @@ static int __br_fdb_add(struct ndmsg *ndm, struct net_bridge *br,
+-	err = vxlan_fdb_info(skb, vxlan, fdb, 0, 0, type, 0, rd);
++	err = vxlan_fdb_info(skb, vxlan, fdb, portid, 0, type, 0, rd);
+ 	if (err < 0) {
+ 		/* -EMSGSIZE implies BUG in vxlan_nlmsg_size() */
+ 		WARN_ON(err == -EMSGSIZE);
+@@ -329,8 +329,8 @@ static int vxlan_fdb_switchdev_call_notifiers(struct vxlan_dev *vxlan,
+ }
  
- 		local_bh_disable();
- 		rcu_read_lock();
--		br_fdb_update(br, p, vlan, addr, BIT(BR_FDB_ADDED_BY_USER));
-+		br_fdb_update(br, p, vlan, parms->addr,
-+			      BIT(BR_FDB_ADDED_BY_USER));
- 		rcu_read_unlock();
- 		local_bh_enable();
- 	} else if (ndm->ndm_flags & NTF_EXT_LEARNED) {
-@@ -1336,12 +1336,12 @@ static int __br_fdb_add(struct ndmsg *ndm, struct net_bridge *br,
- 					   "FDB entry towards bridge must be permanent");
- 			return -EINVAL;
+ static int vxlan_fdb_notify(struct vxlan_dev *vxlan, struct vxlan_fdb *fdb,
+-			    struct vxlan_rdst *rd, int type, bool swdev_notify,
+-			    struct netlink_ext_ack *extack)
++			    struct vxlan_rdst *rd, int type, u32 portid,
++			    bool swdev_notify, struct netlink_ext_ack *extack)
+ {
+ 	int err;
+ 
+@@ -349,7 +349,7 @@ static int vxlan_fdb_notify(struct vxlan_dev *vxlan, struct vxlan_fdb *fdb,
  		}
--		err = br_fdb_external_learn_add(br, p, addr, vid, false, true);
-+		err = br_fdb_external_learn_add(br, p, parms->addr, parms->vid,
-+						false, true);
- 	} else {
- 		dst = p && vlan ? br_vlan_to_dst(vlan) : br_port_to_dst(p);
- 		spin_lock_bh(&br->hash_lock);
--		err = fdb_add_entry(br, dst, addr, ndm, nlh_flags, vid,
--				    nfea_tb);
-+		err = fdb_add_entry(br, dst, ndm, parms, nfea_tb);
- 		spin_unlock_bh(&br->hash_lock);
  	}
  
-@@ -1422,11 +1422,11 @@ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
- 		}
+-	__vxlan_fdb_notify(vxlan, fdb, rd, type);
++	__vxlan_fdb_notify(vxlan, fdb, rd, type, portid);
+ 	return 0;
+ }
  
- 		/* VID was specified, so use it. */
--		err = __br_fdb_add(ndm, br, p, parms->addr, parms->flags, v,
--				   nfea_tb, notified, extack);
-+		err = __br_fdb_add(ndm, br, p, parms, v, nfea_tb, notified,
-+				   extack);
+@@ -364,7 +364,7 @@ static void vxlan_ip_miss(struct net_device *dev, union vxlan_addr *ipa)
+ 		.remote_vni = cpu_to_be32(VXLAN_N_VID),
+ 	};
+ 
+-	vxlan_fdb_notify(vxlan, &f, &remote, RTM_GETNEIGH, true, NULL);
++	vxlan_fdb_notify(vxlan, &f, &remote, RTM_GETNEIGH, 0, true, NULL);
+ }
+ 
+ static void vxlan_fdb_miss(struct vxlan_dev *vxlan, const u8 eth_addr[ETH_ALEN])
+@@ -376,7 +376,7 @@ static void vxlan_fdb_miss(struct vxlan_dev *vxlan, const u8 eth_addr[ETH_ALEN])
+ 
+ 	memcpy(f.key.eth_addr, eth_addr, ETH_ALEN);
+ 
+-	vxlan_fdb_notify(vxlan, &f, &remote, RTM_GETNEIGH, true, NULL);
++	vxlan_fdb_notify(vxlan, &f, &remote, RTM_GETNEIGH, 0, true, NULL);
+ }
+ 
+ /* Look up Ethernet address in forwarding table */
+@@ -945,7 +945,7 @@ static void vxlan_fdb_free(struct rcu_head *head)
+ }
+ 
+ static void vxlan_fdb_destroy(struct vxlan_dev *vxlan, struct vxlan_fdb *f,
+-			      bool do_notify, bool swdev_notify)
++			      bool do_notify, u32 portid, bool swdev_notify)
+ {
+ 	struct vxlan_rdst *rd;
+ 
+@@ -955,11 +955,11 @@ static void vxlan_fdb_destroy(struct vxlan_dev *vxlan, struct vxlan_fdb *f,
+ 	if (do_notify) {
+ 		if (rcu_access_pointer(f->nh))
+ 			vxlan_fdb_notify(vxlan, f, NULL, RTM_DELNEIGH,
+-					 swdev_notify, NULL);
++					 portid, swdev_notify, NULL);
+ 		else
+ 			list_for_each_entry(rd, &f->remotes, list)
+ 				vxlan_fdb_notify(vxlan, f, rd, RTM_DELNEIGH,
+-						 swdev_notify, NULL);
++						 portid, swdev_notify, NULL);
+ 	}
+ 
+ 	hlist_del_init_rcu(&f->fdb_node);
+@@ -983,7 +983,7 @@ static int vxlan_fdb_update_existing(struct vxlan_dev *vxlan,
+ 				     __be16 port, __be32 vni,
+ 				     __u32 ifindex, __u16 ndm_flags,
+ 				     struct vxlan_fdb *f, u32 nhid,
+-				     bool swdev_notify,
++				     u32 portid, bool swdev_notify,
+ 				     struct netlink_ext_ack *extack)
+ {
+ 	__u16 fdb_flags = (ndm_flags & ~NTF_USE);
+@@ -1057,7 +1057,7 @@ static int vxlan_fdb_update_existing(struct vxlan_dev *vxlan,
+ 
+ 		WRITE_ONCE(f->updated, jiffies);
+ 		err = vxlan_fdb_notify(vxlan, f, rd, RTM_NEWNEIGH,
+-				       swdev_notify, extack);
++				       portid, swdev_notify, extack);
+ 		if (err)
+ 			goto err_notify;
+ 	}
+@@ -1081,7 +1081,7 @@ static int vxlan_fdb_update_create(struct vxlan_dev *vxlan,
+ 				   __u16 state, __u16 flags,
+ 				   __be16 port, __be32 src_vni, __be32 vni,
+ 				   __u32 ifindex, __u16 ndm_flags, u32 nhid,
+-				   bool swdev_notify,
++				   u32 portid, bool swdev_notify,
+ 				   struct netlink_ext_ack *extack)
+ {
+ 	__u16 fdb_flags = (ndm_flags & ~NTF_USE);
+@@ -1100,14 +1100,14 @@ static int vxlan_fdb_update_create(struct vxlan_dev *vxlan,
+ 		return rc;
+ 
+ 	rc = vxlan_fdb_notify(vxlan, f, first_remote_rtnl(f), RTM_NEWNEIGH,
+-			      swdev_notify, extack);
++			      portid, swdev_notify, extack);
+ 	if (rc)
+ 		goto err_notify;
+ 
+ 	return 0;
+ 
+ err_notify:
+-	vxlan_fdb_destroy(vxlan, f, false, false);
++	vxlan_fdb_destroy(vxlan, f, false, 0, false);
+ 	return rc;
+ }
+ 
+@@ -1117,7 +1117,7 @@ int vxlan_fdb_update(struct vxlan_dev *vxlan,
+ 		     __u16 state, __u16 flags,
+ 		     __be16 port, __be32 src_vni, __be32 vni,
+ 		     __u32 ifindex, __u16 ndm_flags, u32 nhid,
+-		     bool swdev_notify,
++		     u32 portid, bool swdev_notify,
+ 		     struct netlink_ext_ack *extack)
+ {
+ 	struct vxlan_fdb *f;
+@@ -1132,23 +1132,26 @@ int vxlan_fdb_update(struct vxlan_dev *vxlan,
+ 
+ 		return vxlan_fdb_update_existing(vxlan, ip, state, flags, port,
+ 						 vni, ifindex, ndm_flags, f,
+-						 nhid, swdev_notify, extack);
++						 nhid, portid, swdev_notify,
++						 extack);
  	} else {
--		err = __br_fdb_add(ndm, br, p, parms->addr, parms->flags,
--				   NULL, nfea_tb, notified, extack);
-+		err = __br_fdb_add(ndm, br, p, parms, NULL, nfea_tb, notified,
-+				   extack);
- 		if (err || !vg || !vg->num_vlans)
- 			goto out;
+ 		if (!(flags & NLM_F_CREATE))
+ 			return -ENOENT;
  
-@@ -1435,11 +1435,13 @@ int br_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
- 		 * vlan on this port.
- 		 */
- 		list_for_each_entry(v, &vg->vlan_list, vlist) {
-+			struct ndo_fdb_parms vparms = *parms;
-+
- 			if (!br_vlan_should_use(v))
- 				continue;
--			err = __br_fdb_add(ndm, br, p, parms->addr,
--					   parms->flags, v, nfea_tb, notified,
--					   extack);
-+			vparms.vid = v->vid;
-+			err = __br_fdb_add(ndm, br, p, &vparms, v, nfea_tb,
-+					   notified, extack);
- 			if (err)
- 				goto out;
+ 		return vxlan_fdb_update_create(vxlan, mac, ip, state, flags,
+ 					       port, src_vni, vni, ifindex,
+-					       ndm_flags, nhid, swdev_notify,
+-					       extack);
++					       ndm_flags, nhid, portid,
++					       swdev_notify, extack);
+ 	}
+ }
+ 
+ static void vxlan_fdb_dst_destroy(struct vxlan_dev *vxlan, struct vxlan_fdb *f,
+-				  struct vxlan_rdst *rd, bool swdev_notify)
++				  struct vxlan_rdst *rd, u32 portid,
++				  bool swdev_notify)
+ {
+ 	list_del_rcu(&rd->list);
+-	vxlan_fdb_notify(vxlan, f, rd, RTM_DELNEIGH, swdev_notify, NULL);
++	vxlan_fdb_notify(vxlan, f, rd, RTM_DELNEIGH, portid, swdev_notify,
++			 NULL);
+ 	call_rcu(&rd->rcu, vxlan_dst_free);
+ }
+ 
+@@ -1276,7 +1279,7 @@ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 			       parms->flags,
+ 			       port, src_vni, vni, ifindex,
+ 			       ndm->ndm_flags | NTF_VXLAN_ADDED_BY_USER,
+-			       nhid, true, extack);
++			       nhid, parms->portid, true, extack);
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+ 	if (!err)
+@@ -1288,7 +1291,7 @@ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ int __vxlan_fdb_delete(struct vxlan_dev *vxlan,
+ 		       const unsigned char *addr, union vxlan_addr ip,
+ 		       __be16 port, __be32 src_vni, __be32 vni,
+-		       u32 ifindex, bool swdev_notify)
++		       u32 ifindex, u32 portid, bool swdev_notify)
+ {
+ 	struct vxlan_rdst *rd = NULL;
+ 	struct vxlan_fdb *f;
+@@ -1308,11 +1311,11 @@ int __vxlan_fdb_delete(struct vxlan_dev *vxlan,
+ 	 * otherwise destroy the fdb entry
+ 	 */
+ 	if (rd && !list_is_singular(&f->remotes)) {
+-		vxlan_fdb_dst_destroy(vxlan, f, rd, swdev_notify);
++		vxlan_fdb_dst_destroy(vxlan, f, rd, portid, swdev_notify);
+ 		goto out;
+ 	}
+ 
+-	vxlan_fdb_destroy(vxlan, f, true, swdev_notify);
++	vxlan_fdb_destroy(vxlan, f, true, portid, swdev_notify);
+ 
+ out:
+ 	return 0;
+@@ -1337,7 +1340,7 @@ static int vxlan_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+ 
+ 	spin_lock_bh(&vxlan->hash_lock);
+ 	err = __vxlan_fdb_delete(vxlan, parms->addr, ip, port, src_vni, vni,
+-				 ifindex, true);
++				 ifindex, parms->portid, true);
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+ 	if (!err)
+@@ -1480,7 +1483,7 @@ static enum skb_drop_reason vxlan_snoop(struct net_device *dev,
+ 				    src_mac, &rdst->remote_ip.sa, &src_ip->sa);
+ 
+ 		rdst->remote_ip = *src_ip;
+-		vxlan_fdb_notify(vxlan, f, rdst, RTM_NEWNEIGH, true, NULL);
++		vxlan_fdb_notify(vxlan, f, rdst, RTM_NEWNEIGH, 0, true, NULL);
+ 	} else {
+ 		/* learned new entry */
+ 		spin_lock(&vxlan->hash_lock);
+@@ -1493,7 +1496,7 @@ static enum skb_drop_reason vxlan_snoop(struct net_device *dev,
+ 					 cfg->dst_port,
+ 					 vni,
+ 					 cfg->vni,
+-					 ifindex, NTF_SELF, 0, true, NULL);
++					 ifindex, NTF_SELF, 0, 0, true, NULL);
+ 		spin_unlock(&vxlan->hash_lock);
+ 	}
+ 
+@@ -2943,7 +2946,7 @@ static void vxlan_cleanup(struct timer_list *t)
+ 				netdev_dbg(vxlan->dev, "garbage collect %pM\n",
+ 					   f->key.eth_addr);
+ 				f->state = NUD_STALE;
+-				vxlan_fdb_destroy(vxlan, f, true, true);
++				vxlan_fdb_destroy(vxlan, f, true, 0, true);
+ 			}
+ 			spin_unlock(&vxlan->hash_lock);
+ 		} else if (time_before(timeout, next_timer)) {
+@@ -3138,7 +3141,7 @@ vxlan_fdb_flush_remote_matches(const struct vxlan_fdb_flush_desc *desc,
+ static void
+ vxlan_fdb_flush_match_remotes(struct vxlan_fdb *f, struct vxlan_dev *vxlan,
+ 			      const struct vxlan_fdb_flush_desc *desc,
+-			      bool *p_destroy_fdb)
++			      u32 portid, bool *p_destroy_fdb)
+ {
+ 	struct vxlan_rdst *rd, *tmp;
+ 
+@@ -3151,13 +3154,13 @@ vxlan_fdb_flush_match_remotes(struct vxlan_fdb *f, struct vxlan_dev *vxlan,
+ 			return;
  		}
+ 
+-		vxlan_fdb_dst_destroy(vxlan, f, rd, true);
++		vxlan_fdb_dst_destroy(vxlan, f, rd, portid, true);
+ 	}
+ }
+ 
+ /* Purge the forwarding table */
+ static void vxlan_flush(struct vxlan_dev *vxlan,
+-			const struct vxlan_fdb_flush_desc *desc)
++			const struct vxlan_fdb_flush_desc *desc, u32 portid)
+ {
+ 	bool match_remotes = vxlan_fdb_flush_should_match_remotes(desc);
+ 	struct vxlan_fdb *f;
+@@ -3174,14 +3177,14 @@ static void vxlan_flush(struct vxlan_dev *vxlan,
+ 		if (match_remotes) {
+ 			bool destroy_fdb = false;
+ 
+-			vxlan_fdb_flush_match_remotes(f, vxlan, desc,
++			vxlan_fdb_flush_match_remotes(f, vxlan, desc, portid,
+ 						      &destroy_fdb);
+ 
+ 			if (!destroy_fdb)
+ 				goto unlock;
+ 		}
+ 
+-		vxlan_fdb_destroy(vxlan, f, true, true);
++		vxlan_fdb_destroy(vxlan, f, true, portid, true);
+ unlock:
+ 		spin_unlock_bh(&vxlan->hash_lock);
+ 	}
+@@ -3263,7 +3266,7 @@ static int vxlan_fdb_delete_bulk(struct nlmsghdr *nlh, struct net_device *dev,
+ 		desc.dst_ip = ip;
+ 	}
+ 
+-	vxlan_flush(vxlan, &desc);
++	vxlan_flush(vxlan, &desc, 0);
+ 
+ 	return 0;
+ }
+@@ -3283,7 +3286,7 @@ static int vxlan_stop(struct net_device *dev)
+ 
+ 	timer_delete_sync(&vxlan->age_timer);
+ 
+-	vxlan_flush(vxlan, &desc);
++	vxlan_flush(vxlan, &desc, 0);
+ 	vxlan_sock_release(vxlan);
+ 
+ 	return 0;
+@@ -4143,7 +4146,7 @@ static int vxlan_dev_create(struct net *net, struct net_device *dev,
+ 				       cfg->vni,
+ 				       cfg->vni,
+ 				       cfg->remote_ifindex,
+-				       NTF_SELF, 0, true, extack);
++				       NTF_SELF, 0, 0, true, extack);
+ 		spin_unlock_bh(&vxlan->hash_lock);
+ 		if (err)
+ 			goto unlink;
+@@ -4606,7 +4609,7 @@ static int vxlan_changelink(struct net_device *dev, struct nlattr *tb[],
+ 					       cfg->dst_port,
+ 					       conf.vni, conf.vni,
+ 					       conf.remote_ifindex,
+-					       NTF_SELF, 0, true, extack);
++					       NTF_SELF, 0, 0, true, extack);
+ 			if (err) {
+ 				spin_unlock_bh(&vxlan->hash_lock);
+ 				if (lowerdev_changed)
+@@ -4623,7 +4626,7 @@ static int vxlan_changelink(struct net_device *dev, struct nlattr *tb[],
+ 					   cfg->vni,
+ 					   cfg->vni,
+ 					   cfg->remote_ifindex,
+-					   true);
++					   0, true);
+ 		spin_unlock_bh(&vxlan->hash_lock);
+ 
+ 		/* If vni filtering device, also update default fdb entries of
+@@ -4687,7 +4690,7 @@ static void vxlan_dellink(struct net_device *dev, struct list_head *head)
+ 	struct vxlan_dev *vxlan = netdev_priv(dev);
+ 	struct vxlan_fdb_flush_desc desc = {};
+ 
+-	vxlan_flush(vxlan, &desc);
++	vxlan_flush(vxlan, &desc, 0);
+ 
+ 	list_del(&vxlan->next);
+ 	unregister_netdevice_queue(dev, head);
+@@ -4960,7 +4963,7 @@ vxlan_fdb_external_learn_add(struct net_device *dev,
+ 			       fdb_info->remote_vni,
+ 			       fdb_info->remote_ifindex,
+ 			       NTF_USE | NTF_SELF | NTF_EXT_LEARNED,
+-			       0, false, extack);
++			       0, 0, false, extack);
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+ 	return err;
+@@ -4986,7 +4989,7 @@ vxlan_fdb_external_learn_del(struct net_device *dev,
+ 					 fdb_info->vni,
+ 					 fdb_info->remote_vni,
+ 					 fdb_info->remote_ifindex,
+-					 false);
++					 0, false);
+ 
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+@@ -5044,7 +5047,7 @@ static void vxlan_fdb_nh_flush(struct nexthop *nh)
+ 		WARN_ON(!vxlan);
+ 		spin_lock_bh(&vxlan->hash_lock);
+ 		if (!hlist_unhashed(&fdb->fdb_node))
+-			vxlan_fdb_destroy(vxlan, fdb, false, false);
++			vxlan_fdb_destroy(vxlan, fdb, false, 0, false);
+ 		spin_unlock_bh(&vxlan->hash_lock);
+ 	}
+ 	rcu_read_unlock();
+diff --git a/drivers/net/vxlan/vxlan_private.h b/drivers/net/vxlan/vxlan_private.h
+index f0ee85f83732..632e1880c0b9 100644
+--- a/drivers/net/vxlan/vxlan_private.h
++++ b/drivers/net/vxlan/vxlan_private.h
+@@ -196,13 +196,14 @@ int vxlan_fdb_create(struct vxlan_dev *vxlan,
+ int __vxlan_fdb_delete(struct vxlan_dev *vxlan,
+ 		       const unsigned char *addr, union vxlan_addr ip,
+ 		       __be16 port, __be32 src_vni, __be32 vni,
+-		       u32 ifindex, bool swdev_notify);
++		       u32 ifindex, u32 portid, bool swdev_notify);
+ int vxlan_fdb_update(struct vxlan_dev *vxlan,
+ 		     const u8 *mac, union vxlan_addr *ip,
+ 		     __u16 state, __u16 flags,
+ 		     __be16 port, __be32 src_vni, __be32 vni,
+ 		     __u32 ifindex, __u16 ndm_flags, u32 nhid,
+-		     bool swdev_notify, struct netlink_ext_ack *extack);
++		     u32 portid, bool swdev_notify,
++		     struct netlink_ext_ack *extack);
+ void vxlan_xmit_one(struct sk_buff *skb, struct net_device *dev,
+ 		    const struct vxlan_config *cfg,
+ 		    __be32 default_vni, struct vxlan_rdst *rdst, bool did_rsc);
+diff --git a/drivers/net/vxlan/vxlan_vnifilter.c b/drivers/net/vxlan/vxlan_vnifilter.c
+index c5cc6cd08545..927b63db3b5b 100644
+--- a/drivers/net/vxlan/vxlan_vnifilter.c
++++ b/drivers/net/vxlan/vxlan_vnifilter.c
+@@ -550,7 +550,7 @@ int vxlan_update_default_fdb_entry(struct vxlan_dev *vxlan, __be32 vni,
+ 				       vni,
+ 				       vni,
+ 				       new_ifindex,
+-				       NTF_SELF, 0, true, extack);
++				       NTF_SELF, 0, 0, true, extack);
+ 		if (err && extack) {
+ 			spin_unlock_bh(&vxlan->hash_lock);
+ 			return err;
+@@ -563,7 +563,7 @@ int vxlan_update_default_fdb_entry(struct vxlan_dev *vxlan, __be32 vni,
+ 				   cfg->dst_port,
+ 				   vni, vni,
+ 				   old_ifindex,
+-				   true);
++				   0, true);
+ 	}
+ 	spin_unlock_bh(&vxlan->hash_lock);
+ 
+@@ -727,7 +727,7 @@ static void vxlan_vni_delete_group(struct vxlan_dev *vxlan,
+ 				   cfg->dst_port,
+ 				   vninode->vni, vninode->vni,
+ 				   cfg->remote_ifindex,
+-				   true);
++				   0, true);
+ 		spin_unlock_bh(&vxlan->hash_lock);
+ 	}
+ 
 -- 
 2.56.1
 
