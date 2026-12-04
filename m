@@ -1,113 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796388377;
-	b=xJPKbxSqcjSvJ1uI3iGlie+QSgQK0vL8+lG0y9Ri5L5QNp/d+LJA9JTsPpgX/r0wC38T
-	 ajoyL+10IzrsA0hae49Hq//ua5kkb9zCwUYvx5XfdrGuwJ8+IqCMNg0NFE2qJeN0apWf9
-	 OJIfyvMW4smwXvdFhjoQ4s7n0Mz/UPL6lJr1nQGdW/I30qTorgtX5As90RZDr0ptnHCdA
-	 40AMBVx2eT1EBPy4uwJzF4zxf6SLZncH+UXrSjiBZcMC4+9wKfCVmr1Vi7xy5APZNXZXX
-	 sqqwTJg7iwnapohPtlZ2AavyW2LeDchXk16IgP06GOf4ZeL9exIHU5j13wHO/zb/TGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388377;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:In-Reply-To:References:User-Agent:Date:
-	 Message-ID:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uffxVrJK2kNIgpC7P1WG3fgZsATNZkg5UaDpr1ZfjlQ=;
-	b=GJreZ+a8jbPharU8+ePMFHzAijSdJLGau6EB6ur4vGCLw0o9+H9v4dipiJ+p0e/2xhi7
-	 VG7bn6PQmZHxjOc71OT/uTRjrl4/JuvbZ1mSiS4RmuIsbedXvX0fCzwA/L8NX2uailbVu
-	 6+XDK1UGrOLOF3SxsNjwxlhm5vP1P/Eq5kbCd1wiCp2KcatpDNxZKn3qKEtM/qV1cedCE
-	 vWu2QpWZCErYY4kZL/mHbgALMd1d/H8VGfnF4l4uCrVszj0el9Q/COtl4oqijqB4mE1cd
-	 +UXRRB8dF06IZ1aqBMU2ROhBlaRlnPT9zyUxVsGXgGRA6RUBoYM8Nm5aCh+qtahqjqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RUmSznmZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013058.outbound.protection.outlook.com [40.93.196.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796422847;
+	b=EFziwt9+QVvFZ03FtUncQtEmIskC67DVFy2VUsrVs5HGoYKUsi91IAantbQvTzZ3WBzt
+	 IeDDFHyWPI0kAIX7UZh85VX0vdYDpjNU+rVdFz3fTntWVzFH7+tYpC4twRYJsjS8u/vQ+
+	 oEdH5PVWSb97dbHAlSofNx3hukez99Pm8OE0nHMPD8K49vQckk7pTRlIawiG8Af7uJ9pW
+	 zZs62Uhl0RZDI6jPuLit4eafuAVF+/xng4NQoVVjDGfkHxN80szYHGagdI7Bt8svGEBP5
+	 zRhJcC8CjPHCNSM/eeoCSynPY3qzrCSMZu/V1BSeqQaroyBdpPceFPSKO6F2kk5x/DA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qDKO39aswlsETc3dOCVWJjVruImEoy98LipIgpTzYIo=;
+	b=o5L4CtD886qk40SmB3oEyidzvhmHdQT0XbVtd+z/tRGVwHQK/6WcAPcOMV2CmCotuvBz
+	 YddBtmm2MZ9Jne+kziov7Iu5ZfnxhYs1HxJAYCogw9kxHvTrpGKCeUyPUDPsY5W099qPu
+	 LfUmYYyxUSRIGpiWtv2WhXvnfqLAbOIoBeTFLVcGgZwpy/TN/JxVwz2dXp+VOKyGIFutY
+	 wmyJ9IL9bqj3ELpRMtbNd2DnpM/O2hQCI9KzAEwZ4x3byZyvzTJAP/J+s912NvHBrEzY2
+	 2qFBG/0/rnivzBnWtPlaon1ytVBKStmFuXroM03kxfNt0nzPayZajPTmItjNMNUFFxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pda10be6;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E85E606A32D
-	for <bridge@lists.linux.dev>; Fri,  4 Dec 2026 12:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E85E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B175F606A32C
+	for <bridge@lists.linux.dev>; Fri,  4 Dec 2026 22:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B175F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RUmSznmZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yuzAQgbLohiNQBEA83rMRxKTlPKwX671XI12Qh0iEDYtMU6IcECXpeEHw0onmZkmfvphvgQum7z0aJGSTs7b9kT35FOf9+EA9v7wnQku54qFCJ7ZSFkuaV7jPkzZRJPhnUfRuDDNXLSxXHK9b9NzDQaB4U5Mgmad2kWMnJVtSaB5/c/WTzDWLh4Q/+zBP1ODGwIEpWsYJAOTUmfyk/7aGV0bCANtQjoAcFGqFzVVdWe+SsefUnx4rVvP8YSVCI41dSXBxk4AjyzQJVdKIHzco4YMBwh+wj4TY2ZSwLIK1eXjj9DL7LuKLKsbqLs36nDq/ws+QcjZyJyyVaj09osPJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uffxVrJK2kNIgpC7P1WG3fgZsATNZkg5UaDpr1ZfjlQ=;
- b=HCFFqDxBxDFClQqBoNVeuz+eBhETlF+aV7LrMvbHzy+Koe2HgjPgyPt876BzILwCLKUQ7pASqsBJ7yZV6Q568C8VY3y6AYh3E1iSOmNCAKn3u5bjEaJhjKefjisAxOaPt8zc+8ecAyNTm29tRc7U+NK8ky9VwAr56140t9rinoItj5CewI+YAzO2M9eqZyFMxQHbDPLv9ID8QRz/iPkHeHqRf08u5N13WpTpaG2AbJwIqVZwImnZNyWGh/Q5ny3IVQN/uINcvUfrqwH5+n/WgGWRcLdhWiVqTCk1+9SLkrpa+jZX2cgn3SrL3WV89s6fQTUnBj8gaUTkgx1PxYvRhw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uffxVrJK2kNIgpC7P1WG3fgZsATNZkg5UaDpr1ZfjlQ=;
- b=RUmSznmZ+wsmt1IIm6qvD7PMrQItjiC53DHA4f8PKLKf0/eaaPzhqI0ArwDI+RU06v+BeQ4nHX8ZU2f5ASxOinl8KU0OARnF7HXrPmqV7hkLPdyLvqtT6MF6wqkWnIpA0SUNr32r+EtbLRX/tOb2MzVCRJkgbBScP/kkgzAOAMiuc+VBU9U8PTgZe/5Wsr2AdFOLmtho6Jzgg/BrpDG/fmfB+6gXbDXtUSLmRbuG4K6MtnlU7odsy04rQRXlHySfj9VVQmvtMs2jJxa6a7e39DQthu3Uve5i0s9sy+fPWS086uL1UNc09MODciqPeKQcbx8FXZa5GSIwzWfZ4YgNMg==
-Received: from BN9PR03CA0979.namprd03.prod.outlook.com (2603:10b6:408:109::24)
- by LV8PR12MB9418.namprd12.prod.outlook.com (2603:10b6:408:202::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 12:46:10 +0000
-Received: from BN3PEPF00022BCE.namprd03.prod.outlook.com
- (2603:10b6:408:109:cafe::24) by BN9PR03CA0979.outlook.office365.com
- (2603:10b6:408:109::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Fri, 4
- Dec 2026 12:46:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN3PEPF00022BCE.mail.protection.outlook.com (10.167.248.165) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:46:09 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:45:55 -0800
-Received: from tuxedo (10.126.230.37) by rnnvmail201.nvidia.com (10.129.68.8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:45:50 -0800
-From: Petr Machata <petrm@nvidia.com>
-To: Petr Machata <petrm@nvidia.com>
-CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Nikolay
- Aleksandrov" <razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
-	<idosch@nvidia.com>, Andy Roulin <aroulin@nvidia.com>, <mlxsw@nvidia.com>
-Subject: Re: [PATCH net-next v2 00/13] net: Report requester's port ID in
- FDB notifications
-In-Reply-To: <cover.1796041491.git.petrm@nvidia.com> (Petr Machata's message
-	of "Mon, 30 Nov 2026 14:03:16 +0100")
-References: <cover.1796041491.git.petrm@nvidia.com>
-User-Agent: mu4e 1.12.15; emacs 30.2
-Date: Fri, 4 Dec 2026 13:45:42 +0100
-Message-ID: <87tsktrz7t.fsf@pmachata.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pda10be6
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5235be7be9so228274466b.2
+        for <bridge@lists.linux.dev>; Fri, 04 Dec 2026 14:20:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796422845; x=1797027645; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qDKO39aswlsETc3dOCVWJjVruImEoy98LipIgpTzYIo=;
+        b=pda10be6A+HwEz7cLdHVzeyNcLmY6TKpFT5H5C2518Ylv2rN3geguvEKU3EVtAnK+Q
+         4KZHWDPHvMuPRYS/v1dUDxaMinke+NPymFWKu3Bw9LME/NlqWfvwmX7MDwjJ2IdFDEkm
+         VOoEaJ2bfoI5wO28M2sJ3KHrsy446/afblsV1AnZL0cXUAbcZkqB3WpOCs+w7SbCV/QK
+         yIk1Ys1bozy3fZQ2qRCcGW0s8mPTwGzlZcdEO0v6qg6ppJRTKrhOUG+6yr7P+r7CmM7b
+         K0jWkX9j5EFrOIBv7YwZQFEnGP1FQMd39m+G9CQxZSCjNf4uEKGxTFQMjZv2VG9AS7Vc
+         RBiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796422845; x=1797027645;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qDKO39aswlsETc3dOCVWJjVruImEoy98LipIgpTzYIo=;
+        b=kDEemaHxVBOKCfFPEAr4mqlwOji6a7R4BrYxpmbNyM052E+RHPIxVvtLvNM78e9Ef7
+         XscUZ44sQuWCn39EHBdiZqtpHScumR+JFFcx9ZdyFwCxlF51atBUrlMPiIij85A+p0+k
+         1CCh2O/BW4MtzIbzX4zs3uSCHK2YJ+ZA5MenSgh24i2eEHL1nVVMQ0B+IpJHyhnnx+SM
+         rddKaL5U55lxSCiU8jZCV6y8sgb5uUVMH3s4599IQMUhh0fdgS1SwNBHUdY5ymAd9jpq
+         g7dsDNxU8z6zQSm4IYbMyO6rxmyDJkLxCTLZkNEZ7msBB1as2GUyVdY730bOmQeOCWvs
+         KK0w==
+X-Forwarded-Encrypted: i=1; AL+hErFbh47emCh34gKCYypcjmJG89DU1sP+QSL4IBb7kQ8KFj+/76xqdQ/zcurwR9HHaFEFwsRhqGw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+3jLGoRAGHdJ8ojUgTydqhPLMMxBQhVdNmI0QmmALh1aR6F2mc
+	8E0FxylifNrVr3gIIs0+piCvbc8dxFmKFFD7JeJMoDRX9kJuuNGPWesuBx+s6RcsvA==
+X-Gm-Gg: AZFdTZc6O8a9GWKiwGdhgLlQcJS5o4mf+HJTTGh/sWEICnxpRdXuBTnXxsQYxznj+VW
+	5Dnjz+mMqBG+iv7PUS1vE+kNScJVux+ttlFyRNV14v1EoW6hLJAYoqypBRmGxcLt1L82D0I05eD
+	z2pB6OwKHfiObcyZrSe7TuAvnG202+94AD02Qo/qwgfQoSEfEUKtzZq0T1JRrnh+sG/ozpiVnp9
+	amc81BewCZSeHRLIvpwLGqlPKmhJ4+PQm2xYE4DnXVXEoZcw5MBDIVtIYN8ZVAOA24G63ibcD9n
+	UDGLSNRZUyWG8am93zkYLpraWifkv28GrYInmuB9YcsNsdsOdjvuG5kyDYT0fwG3wtz0ufRNjdV
+	mow8RVy3DQC4YdlL9hTu+SWoyr2pVgJiiN79F0ZqDzt5Q5DCZOFs++glsaiy2m8qBPHhyIunIOn
+	Yahv4pNR/uCqYgWmp8Ck2ai8qDIwETGu3nQ8/T7s6MgzsETXxY0qwToyIjMnBfqi3syLia2zRGg
+	xAcjLOAyekBv2VtKpzY5U62D+kMfwpSLimgaPZ85UH2WX2ZBcdvRkKe0+8YWJRz9sQBrkWWvq2D
+	UtCfkqGJQRZ5xqrmPI2uSeMWfieZ3jNTXA2wvfsfJCjybF5s3F3zWemmKvC8L6ttiVrAWqhjDyi
+	6wGSrQ6oOepbEr/3QBQh0bWXhVFCr5hy+CfISgOPGD5U+HAeqcRkk1sUVyBnYt+VyjBWNLg83Zq
+	npvQH7XUUcREWSYKt9+N3N9U237JdIJ6o+KwEnH2GniBM52T+4L/XPAdXPpRHhxqAhq88IheedP
+	WMaLB4PxU2/MOfV9/pfTGj8HSPTs19RDAGsyS7q1Ou/Ri1s6OcYIFiK3mP5e8HIlcU1v64sBRpt
+	1OGE1Mpxl5BupuupbPnkYn4HxklH/2sTTytoS/7XZnablmkUpNbR9KeKvuEtSgU=
+X-Received: by 2002:a17:907:73c6:b0:c40:80eb:c543 with SMTP id a640c23a62f3a-c5261eca96fmr230080366b.4.1796422845063;
+        Fri, 04 Dec 2026 14:20:45 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ffac1sm170779166b.52.2026.12.04.14.20.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:20:44 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>
+Cc: netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Tobias Waldekranz <tobias@waldekranz.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Pawel Dembicki <paweldembicki@gmail.com>
+Subject: [PATCH net v3 0/3] net: dsa: FDB events and tagging after a port left its bridge
+Date: Fri,  4 Dec 2026 23:20:42 +0100
+Message-ID: <20261204222045.214014-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -117,37 +112,71 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCE:EE_|LV8PR12MB9418:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1801c97d-1c70-44a5-561a-08df52049274
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|56012099006|261022105027099003|261028144727099003|261026140227099003|10067099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	9gTFS40XmkELJwEkAhPnNSRumfFGT2qL9n6F+BmgUuou3vhdFvgIKIukFcHV80PxB9xo0bM+1h9XXzsMdgom2wMg0NRogJ3n+VIZhdZNDxffFNE6TJ7LekGCuRWX/yljSeBhxTzjOuy2Yq3i77iA7ruRgdMsFJlT/3Ub9hPvaHW/lbR+HDkTdZa1ApLrw5IKk/Uc5gsrwx4kD/D9JThm8uhhHS2n/Ye8tZAeQ2a+uR91SLjvCMp19SCdCyzyqEIy01nzhSNJ5E7ap560jyUs2e3jyXfUO9eqBUYbsDFd2CxhN8lHJB0vhStanGb3EXln9/jyrpPOHnxktYO8A8A29UWIGbb/2WoaTZAWAUofuGQA0mUoo45K5HlW0uYrWwAiQ4+z2ioGe4+0UPzGgJsDAFqrdtmmF70QSSxbYcfwM35Xw1h8LqnwhP1Poq5BsYX//5ts18cj/CiKhKf85c9wCvvy/A0xe0NcJ5fBjmrwb35LN59GbTTrHy2dppYI1qAg/qm5ulumzhbCGyWO2Q3TRAs5mqSos5iFFcRJYUNIptLdOUAaqMw7je7NId/2PbBdmuJ781KoeP//9FPqV4PXTg01dQ4ikuJHOLGb+UAqI9tl0/iOD/yH+jbCRsYgenaj8y9Mj9YlGl58ar6olg/6qEjrPqwFyP39i+Tq/mK/NnsU/vBop1bdamx15qR1fs7G8ZY+1Ovi9LAnBxu+D8VhJg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(56012099006)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	EAaBeiqaea1DN1GmHIrEuHnh/mM2OwKA4L5DDWAU9uEWeXongK2KqdvIqmS/zXqlUMAcn5ZJBG6Hea9d24K/NPE9wREReT4rK/yLW/ovvPoZt7ybCBFzHTwG02Zh201gqNAdcpwWOm7RTsISlzZTYh1kMfO6WTUg6i07hE84qHAiFBDk+Rlc1hUnQsMM7nIfx7kXyxYRnnjuHe1eh/Y7dANHEpP7j+dLNsSI9mSqKXwfavPz3ZwkQzOV3ivbJ+fEHI1vKyCZaYbaqdU6DdMjKDesAzXHa6L2rIX+Gv6WoOcnKqOXOdzYDyd/x4sPyk9YCm4RTRJB/AUkmPiOUN3q66Jsj9D3iu4x7EWPk2raMlaouEYo/aS64dlPUextRw18YZX6R9hF1hV7dFrd2NnwlvKNBIvU5Pi4+gnV9E3mFZqDfEO+Oh2rv/DA5vUDtc7z
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:46:09.8636
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1801c97d-1c70-44a5-561a-08df52049274
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BCE.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9418
+Content-Transfer-Encoding: 8bit
 
-I see a conflict report in PW again, so I'll respin and fold in the
-Sashiko citations as well.
+Patch 1 drops the FDB events still queued when a port has left its
+bridge, and frees the bridge only after its lockless readers are done.
+Patch 2 holds the device that a queued FDB event reports to. Patch 3
+makes the taggers forward a marked frame on behalf of the bridge only
+while the port is in a bridge that has a number; it relies on the grace
+period that patch 1 adds before the bridge is freed. Patches 1 and 2
+change the same exit of dsa_user_switchdev_event_work(), so they go
+together.
 
-pw-bot: cr
+The rollback oops of patch 1 was pointed out by the hosted Sashiko
+review of a DSA host FDB series, patch 2 comes from an LLM review
+(Claude) of a DSA FDB change of mine, and patch 3 from the hosted
+Sashiko reviews of v1 and v2 and an LLM review of v2. Each patch was
+run in QEMU with KASAN and dsa_loop given test-only FDB operations, TX
+forwarding offload and the vsc73xx-8021q or dsa tagger; the numbers
+are in the patches.
+
+I used Claude (Anthropic) to help write these patches.
+
+Changes in v3:
+- Patch 1: the message says why no in-flight path can take a reference
+  to the bridge, and what the grace period costs, after Paolo Abeni's
+  question on v1:
+  https://lore.kernel.org/all/dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com/
+  Code unchanged.
+- Patch 3: forward on behalf of the bridge only when it has a number;
+  dsa_xmit_ll() sent a FORWARD tag for bridge 0 from a bridged port of a
+  mv88e6xxx switch without a cross-chip port VLAN table (hosted Sashiko
+  review of v2, High). The message names a redirect into a port of a
+  bridge that has a number as a case that remains (same review,
+  Medium), and an mv88e6xxx tree that mixes chips with and without that
+  table, where such a marked frame now goes to one port.
+- How each patch was found and the QEMU runs moved below the --- line.
+- Rebased on net e9d78fc6741a.
+
+Changes in v2:
+- Patch 1: the remaining lockless readers of dp->bridge use READ_ONCE()
+  (hosted Sashiko review of v1).
+- Patch 2: rebased on patch 1; v1 did not apply after it in NIPA.
+- Patch 3: new.
+
+v2: https://lore.kernel.org/all/20261128133503.3887987-1-julius@bairaktaris.de/
+v1 of patch 1: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/
+v1 of patch 2: https://lore.kernel.org/all/20261122173347.791590-1-julius@bairaktaris.de/
+
+Julius Bairaktaris (3):
+  net: dsa: do not run queued FDB events after the port left the bridge
+  net: dsa: hold the device a queued FDB event is reported to
+  net: dsa: forward a marked frame only while its port is in a bridge
+
+ include/net/dsa.h           | 10 +++++---
+ net/dsa/port.c              | 50 ++++++++++++++++++++++++-------------
+ net/dsa/port.h              | 26 ++++++++++---------
+ net/dsa/tag.h               | 18 +++++++++++--
+ net/dsa/tag_8021q.c         |  2 +-
+ net/dsa/tag_dsa.c           | 11 ++++----
+ net/dsa/tag_sja1105.c       | 19 +++++++-------
+ net/dsa/tag_vsc73xx_8021q.c | 10 +++-----
+ net/dsa/user.c              | 31 +++++++++++++++++------
+ 9 files changed, 115 insertions(+), 62 deletions(-)
+
+
+base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
+-- 
+2.53.0
+
