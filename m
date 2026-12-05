@@ -1,84 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424984;
-	b=hdWZF7hu+FU3GIi72CMW4kSQ6+67Gy+dtPqJpXmPvQxjr7H7aOg//9i4bexReMezTlT1
-	 FP08viwTHpaQPjhl9m80g9i5Og4NtLCNSiEtOVeL6cs5x0ORVtoG9vknfyDucgCmL84Jv
-	 Uc2h+V5GpupSNqCCpkCsNKNQ5FcMjpD8bDiuZGrPF3RAl4sKbm54nRHvmhngsvnrH31lM
-	 RwpZ0Pfq8/rqLZ+CHNzO04vaYsFtJ8InZYGbzOClNemY/APIXw3l1TIBuwBmyPxiD7dwP
-	 kpgXTlnXotc1k5FTLe46tui6yzbUJXi2ObeZ4ZSsK41MUaeO0mRgv6HuCpxAmtm3XUw==
+	t=1796438761;
+	b=pVktkkPqXm8Y7Fr2ASuEKgKYHKw8uTTWZOW30+Q4YXbOJCXyyAOe1NsWsJUg627c/kHO
+	 tSI1Gt302k7c7WV11KDlmPwakMh9s9tKHeSBzwBhBMbB3N5ebgK7/k/gZ4nSqrnMLXBbc
+	 msxJYNuot3W3pYtQvN9m3bnq7We+rq9JOY1or+hHRFzQyjlARwTqfqL3kjaUUutPEc2tc
+	 kWuB5f+nlTj80SuIbeZHD3ipTA/UkNSVFSxAViME5QhjR2cxd4nZyIIo9Q54n7zi0XZOU
+	 KD26YjLY2sMJiiZuUlUPhmHPfSXgDapNnjKkao9OY1PkVd5NfLdyKcKfUECHFx1a/EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424984;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type;
-	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-	b=26g4nB8bAaqnag8aJknlon5xNrzQPDZAppxundtFlW+g6ktRA+lhoLHTWUpFOq5CCaQd
-	 2xgPPRot/b6uwOD59FeuIVkAd3jC7SWV/P7cR7DXwUPZf6OCJWM8Kc+/NPi1mxav7zlx3
-	 fZOBnbJAV4p2E4gEn4572C4znOKLE9xF16pqTeNZ81VjQ6xwmtFa9YgsZtSjfbOYurNZ/
-	 F9ReRfS5GQCJkuKLr8TA8Md2ZodjBjjbCIjhV3aYiOsi5rX5BGmHTszEvfTqafl3KQxAy
-	 XR5xwIYo8fsbMvCsW9Hg5e5G61kWn9pts8i6o8Te+9h9UT1K0Scy7oqvhGHjzoX+5Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438761;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BFri19nyI3akBFQVqA/Gco13e7nS+yLA/Ep5bL1utSU=;
+	b=vm/dwd70pHUUmBOAyMDO6SnI2bzIgpIsMQk5JjtSNSRINyh8vrhbO/QjusyILE5ah1dy
+	 34m160FKHaqWKu38IsaXour861/EIQa4ey6xHeSr+JmfR2YvdOiKg+ufMe2APL0zKh3zf
+	 nKqYyarKgcMmSRhU4X78/e/mqAJ4QrR9EfMhLoQb0OgZT63VZfY8sm6pPgr639VUEgy73
+	 FaClweeBmrCKUFsaaP2mIYUOf14ARU7XSUrOVQoxNQ9ZCdgmN6AXOdKBsOdN8+j2XYuY4
+	 /Wt8t70eCdanCxAgGzU7OXlozI3P6Kha+lbb44+VGFjXzwa9iW6EOhEn4KngPdSVfqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxCOxMwM;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G+Ug/LuD";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE5A606A322
-	for <bridge@lists.linux.dev>; Fri,  4 Dec 2026 22:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE5A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1537F606A322
+	for <bridge@lists.linux.dev>; Sat,  5 Dec 2026 02:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1537F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxCOxMwM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796424981;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-	b=gxCOxMwMCyZoqqxmN0oRs6IyWhq3uoJBGx6gGUZdgdcPXPoofgasQzAxH/R5MjpNplKUtD
-	u9SGKcjfAqa8qcjz78SvkiRj9lWrF1QFj+p+KfmN3Hny1DoMjYOQjjyqkkUCNGFMlh5POb
-	dRBsxclrCtiSHHqWpYhTLyJT6/JpgRA=
-X-MC-Rep: binary re single
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-534-mVDLUh15PuuXvP6fvCp4CQ-1; Fri, 4 Dec 2026 22:56:13 +0000
-X-MC-Unique: mVDLUh15PuuXvP6fvCp4CQ-1
-X-Mimecast-MFC-AGG-ID: mVDLUh15PuuXvP6fvCp4CQ_1796424965
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a65fca25so2813319eec.0
-        for <bridge@lists.linux.dev>; Fri, 04 Dec 2026 14:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+Ug/LuD
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so1117836eec.0
+        for <bridge@lists.linux.dev>; Fri, 04 Dec 2026 18:46:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796438760; x=1797043560; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BFri19nyI3akBFQVqA/Gco13e7nS+yLA/Ep5bL1utSU=;
+        b=G+Ug/LuDsFOB/t7XELRlenyJR+8mj+QLDiEDTCCBZnyZeDnD+idW6wlgu0aNxfcWh/
+         FTS+7M/7V1NXXwHXZYqhbaWiono4fPxCOEWh6cAwCdCKqUYj3M3cQUQU598yG5IbIGzq
+         XHpjhdLBJh86WZbDb0jip2gEbO74Bx9ZcbLcj+dY1XZ6ZtJSNlE53bHznXTr3lVEmRi3
+         P9Zdij43NZQjSCpb2gWkKROhTRVOD59PqwGnAflmSXKL0GvNAg3UKr8vdB9YJEMGlsVD
+         P7FKwhFVtRRIirurPNG8Wb3F5ZASD1Jj4URXIcTuRVr1DQjEMrQaa1Jl3boHQ5uuWeG4
+         TYeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424965; x=1797029765;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
-        b=VjV6gCxfB1sTwIS6YJhv+StcAieu66Sxo2th95g7HWDcfR9vxYFdbvSNqRkcWwe9uo
-         JA1kX1BrD/s/e+IWnpr9vcbjh53NjEALmeZefqo4Wye/DeFXZD6iz9vr4bdW7OrDIAME
-         nQZQFAFMQt0xWuDzYRzy23C5gyP7MAr5ss9PxYDJqwTQiztAQWNzt7zZlsKWYnfIx95u
-         ffwnpXYwZrR6VnNP+NtW8Y7zOfyApRNUtYLhWtXbHK7Q+TCPCbAzMgZMaAOPpGlN8S8u
-         KxemciwBiMPNGBD/41bnMGqCmckMFPr/+E+kpn2Otv0sQKM0pTwDIwrQ3nwVKu1CwJEK
-         blXg==
-X-Forwarded-Encrypted: i=1; AL+hErHo8qvHNy1KCuFM8ZcywiQPs/cnfQk1O9rB8SoEInI9FFLHLzdDvGnqWAAYZIuD8/r5xhjfROg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEujkx+fkrL8J5SEVH7enN4KihgOeG7ikAnj4ShBd7leaWshlLm
-	b1IWcI56l+CeFVjJqGvip1glie8z8sRm05odpjTMBDvQQU6pn0rhsOHgAxCSmkP3QK1mxmlJ4Nv
-	j86QQq0iAZ52rJ3IjLdLM+62ofFYthI2FfNrkbwchVhs57gnzlxS0XBjktjlUQv8Pv+xPgwOYrv
-	57vQPRL1KVThOF0ZEmwMTic2sKZ6QENi33
-X-Gm-Gg: AZFdTZdaFDxvw/FMLeQ0ccAEHEpE2iAWjNRHb53vdYm51SuWyfw2j1da8Bc+WLLWNtJ
-	2DGW8FDj9SVVwPXQeEqrGsEO7HHdcP8uQAv81gFGqdjfINPXRQAkgYwsZoMRLPhfCIh6QZkRtvU
-	mPfhunUcmdi/TqApJa4WmX5BHBDIXwyx9ecjUNHzEr+lqNgmAOQqPdAhTt6hFdiwE5WToqYUrZc
-	S/AjT/W7tOvefXhpnw=
-X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id 5a478bee46e88-387521c81c3mr2956454eec.39.1796424964861;
-        Fri, 04 Dec 2026 14:56:04 -0800 (PST)
-X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id
- 5a478bee46e88-387521c81c3mr2956426eec.39.1796424964392; Fri, 04 Dec 2026
- 14:56:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796438760; x=1797043560;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BFri19nyI3akBFQVqA/Gco13e7nS+yLA/Ep5bL1utSU=;
+        b=cQhUlA4tzm+7WN7G0XHfIblhng+4zxsPlbDJ0a1VeC0zfPQxpA25fTfUcCe73ffGlR
+         2FJaiz7TasxNGXn8wPwayLpyvy52O6R15op5xRXuQlpOH7k+cWQXKtP3gN0XScnQyuXX
+         1JaviXhjt7azI6V3S/kswOg28nKcC5jCHHGMui8imAZZJjkVyCWnkjqhiLbTZ0l9Th2t
+         92A1qxqEo+WHFo9w6daFdTC1lcI20TEJjgFVHmTt2ON3ug7v/tJJXwoXOPS6nG5oHp/r
+         6rXPUxUhPVp605nElmm67aAk1TL8Ue004Rvx6zpkwWEYoZIh/afhgrbW3LCUSe4jL/dE
+         bzcg==
+X-Forwarded-Encrypted: i=1; AL+hErH61Er4BwNdJ+/9NMJdL6NPm3pDNWXZ9qC5t/GviHZRNXeYNB9RoQxS/Z8OVPLZ2kBQDEmt6bs=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9cK5dzpMpYTsiQcfSUBb9OLp4spEh6L0/2RUPYEBFvTT/OB+hl
+	LI6n2iEuARtjYN87aXF+X3ZUvB078oAlOKQI2TNMWhNhkQ215QgC/XMj
+X-Gm-Gg: AZFdTZf4C+ePASuOmIUkkN2E3g3/FoJ0eGiONr9SzrpEUM+Jvg/z4omFBOHTkNLeiZs
+	FLwtB9blonrje3nr7puODwb3snCjau1I0+QXWUDIWrkyKER96oRIs1jqJMBb55TqQL5v+hhM8Uz
+	uqaipS1PEZgogUxJSRCpB29zPYi+Ooj9x+oEG2AXenBlGcPSAQsyrcTMY5ZKhuXQuyEUc5IKqiW
+	+jsTZWtnpixi0MaBbitYKoQp6qB/rnrdVIM+uodKLRcIgPT3zL4RwwumClgyb0rEsIMYJR6A7U4
+	3IxC67wC4mRqPQmc6GnCoJwrwWVDKvu40DHPvpJRcWVlJqUS0X4tcrSvpdjDJfnxuQLKFMH5Qe9
+	df0tTQQ1JZwHrkYH4/AHZoVR/Ys5qOYAENZefzK4JvUJmpfdVOyh1Qokhn71oCzlT3l2be3xbnT
+	HwX1XAqC+WwxKqV5AaVQmMepxQd6irmu931CGWrMzpp4tFfO91LnkRaQ2xz2D3CKlG95czQpMKS
+	MMS6aaMwexUU5lr84EAgJP5Sno+XfOfV1y+qwgTVqu3yA0blVwibYuBhiXpZIv3NLhO5Rma3lhw
+	FAjVbmROE29NuiP8Oo34NuyZ5aoDwY/ZpLUJOAsJBsiyE+mVOLiaQBkxTPxmtvg2h45ciOo3rmI
+	M0C6AsEG+dlMX5myZVBKg9R4=
+X-Received: by 2002:a05:693c:8311:b0:36a:1709:458 with SMTP id 5a478bee46e88-387521653b8mr3450417eec.27.1796438760086;
+        Fri, 04 Dec 2026 18:46:00 -0800 (PST)
+Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm13758195eec.19.2026.12.04.18.45.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:45:59 -0800 (PST)
+From: Koral Ilgun <koralilgun@gmail.com>
+To: koralilgun@gmail.com
+Cc: razor@blackwall.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	vladimir.oltean@nxp.com,
+	ioana.ciornei@nxp.com,
+	andrew@lunn.ch,
+	jiri@resnulli.us,
+	daniel.machon@microchip.com,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2 1/2] net: bridge: switchdev: count an offload only after its hwdom is set
+Date: Fri,  4 Dec 2026 18:45:52 -0800
+Message-ID: <20261205024552.3649719-1-koralilgun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179634406142.3146.16588048091797797302@kernel.org>
+References: <20261203002451.517879-1-koralilgun@gmail.com> <20261203002451.517879-2-koralilgun@gmail.com> <179634406142.3146.16588048091797797302@kernel.org>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -88,42 +111,24 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Thomas Walsh <thwalsh@redhat.com>
-Date: Fri, 4 Dec 2026 17:55:52 -0500
-X-Gm-Features: Aa3M54pdyc_2x0uSmKQVh_2jM5IbgbmJFmQxu-AkKLo7kZntcgljs0c9DhmBlQM
-Message-ID: <CAD+aA83UT-jXQ+hS1VjrCd2-VLtfVt8iY8gQ2ZKewqmce2Nq+Q@mail.gmail.com>
-Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag
- on refragmented packets
-To: parri.andrea@gmail.com
-Cc: bernhard.thaler@wvnet.at, bridge@lists.linux.dev, coreteam@netfilter.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, fw@strlen.de, 
-	horms@kernel.org, idosch@nvidia.com, Jakub Kicinski <kuba@kernel.org>, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, pablo@netfilter.org, 
-	phil@nwl.cc, razor@blackwall.org, stable@vger.kernel.org
-X-Mimecast-Spam-Score: 1
-X-Mimecast-MFC-PROC-ID: Aj-9r8eHimjN3ssjdQ0IYnk81--XCZb5_zrsDeo1pkw_1796424965
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hey all,
+On Fri, Dec 04, 2026 at 12:27:41AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] On rocker, this patch adds a WARN that userspace can trigger,
+>   and no patch in the series fixes it.
 
-I wanted to provide further justification and testing feedback for this
-patch.
+Agreed. The changelog names the case, but the series should not leave a
+WARN that userspace can reach. By a read of the source, rocker can
+already hit the same WARN on the current tree: when
+ofdpa_port_vlan_add() fails in ofdpa_port_bridge_join(), bridge_dev
+stays set, the offload never runs, and the leave unoffloads a port with
+offload_count 0.
 
-This has been tested in an environment facing issues with packets > 1473
-bytes.
+v3 adds a rocker patch before this one. When the offload fails,
+rocker undoes its join state and returns the error, so the join fails
+as it does on DSA, and the leave has no offload to undo.
 
-Prior to this potential commit, when bridge-nf-call-iptables=1 and
-net.bridge.bridge-nf-filter-vlan-tagged=1 are set, the first returning
-fragment was untagged, while subsequent fragments contained an 802.1Q
-tag.
+Claude Code (Anthropic) drafted this reply under my direction, and I
+reviewed it.
 
-Since the IPv4 fragments are forwarded through an untagged bridge port,
-they must be transmitted without 802.1Q tags so the destination
-namespace can successfully reassemble the packets.
-
-This proposed commit solves that issue and we observed no issues during
-testing with this change.
-
-Tested-by: Thomas Walsh <thwalsh@redhat.com>
+pw-bot: cr
