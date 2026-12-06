@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796549082;
-	b=eaJgI6Ph//NwOYuWjEAm4PgobbBxKJlTwX4dBXRIuMRosxFnLEILgFr2k5XOWTSO3rMn
-	 r18XiV+PUR3PgOa7ggR3u3ArbGMHXu3f5IoQEu51FmmxxRcD7Psws4lWVxdha89662EO8
-	 QWi1ajSAxSvsKUS4rYrPcIGOO09fOtDB6M0X5Zx5jn7QAQAzq/m4x2gAOtuS+ysKpU/OS
-	 3NDaVo9FeKxoR9KCjQmP2WsC0fpumHfz14vdgXxd8NiOIGUth8ZDDxT1TqMVR4GSah1Ax
-	 389yX6yDvBUjMB9QuW0rcy/VuXEW6yfKsAyWvXmIj8FM4Lh0a+WqIzFj48I2CNmBTQQ==
+	t=1796549083;
+	b=L/n7FhHl4wZlXtBYUqJ+2AdyTdBipBLuyywLY9jI97grjpjFAW1JeY56vj/qmYMvB8S9
+	 zSCvnuGw3oaWpMBxuz4D5pEe+AJff6+xrneDp7jopLGl0FrsBq6zkhfMrG/w0c71TQEkQ
+	 emz5mbcBaSbKc97bvcgQq1m6ej+Tiiq1wgLB51PxfSKEdSnxVZWANmrLJ/KX2Vvc8D4/Y
+	 zaCXWLfBZIORSojtYX7twAzfZHss6FAsJFrfz+poLijf4FX1uT2VYq5X7+zo7bj6n5e/1
+	 uAZ2L7XYRJKgsS0gp/pN1Brk9c9ISxaUEik2yR8/tv4J5sZBTiBnhkQtVELSFfPzZlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796549082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549083;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
-	b=O2hTRwm1VaA89yTEeK8NXVWrp4TDVfX7uCzFb+fVVbCXWyMjhZkgf4c7YBojcjpz0UkL
-	 k/p8yV5L0Z/148vXnW+zEceWhqYkWqFkgvEN0KSklIrhSyrU4e/GueE1a14JmcrHPLNNW
-	 FSxkbti2ekqFOuDNoJHFwKkReDDkBpIdyRp9PzuGjMCKIbS0CUXjhK4rExDubh3jJoWic
-	 J+zs7m1qJeliwnDy1LTb5gIexGvVszBOYyu/aQfQ2Lqvf+QbgEjyK2dsCfdvLcxgsyFpH
-	 /eNsL9oNEPmWRyjN1TKBZY2Kplt0BXcNQEU5v/pF/tJzc91eESZyVb+6aT0q4nEXpOA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=phISz7EPNWbEY5CJvw+hz1bnO8wTpQTfOkkcfOg2+Qo=;
+	b=t5lR0srVu9UuOozdpgho8df10SPfTDXcauDN046pL0D+kiBvrgj3Dsmx45fmccj5VczM
+	 1RkM65DYpfeXzbwzCDsffZCW2Cl8EbTBeChpeDfpP3PcDA1DqfcCT7YSBI+UTxvb5XPNv
+	 xtDofnhDW+kYluqUIRlJDPVptsoko6dhS1psPaBg8eGuEm9dPCDlpgqiN/HdhQR4htAlj
+	 5s6UXHQ6FprhO30OjYRGt+HvlpRfNGzufqREG5nEJqUgG4qfM+BmIaCe+RI9Iu4JqTVbu
+	 o8z6Utfpt9ozZKnS+PKIxlpwI5gxHIRGHcugJHYUUHU7qQoTUE17EcwQ9pWGjFpK9ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U1O3butP;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S6Ih9Z19;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00986606A33B
-	for <bridge@lists.linux.dev>; Sun,  6 Dec 2026 09:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00986606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF24C606A322
+	for <bridge@lists.linux.dev>; Sun,  6 Dec 2026 09:24:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF24C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U1O3butP
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5545be0390so92306366b.2
-        for <bridge@lists.linux.dev>; Sun, 06 Dec 2026 01:24:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S6Ih9Z19
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so382288066b.0
+        for <bridge@lists.linux.dev>; Sun, 06 Dec 2026 01:24:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796549080; x=1797153880; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
-        b=U1O3butPwugxFF3Xb+cwTykpy7zvSAoRR44BM3wRQcjUEfF04JYj2yvRMGYknLz6Ju
-         Z3hEbmv8zkcBkt2ONXjfKZZb8ibCs1+DZz54A43rR94+8nIhfGYsxyu6aWBIbOIeBMwj
-         V8JlDKtvDo7pb9+NJESNsjfYO/kT34K6JQ2LzRzz7/JIAmaVQEgXsPlV2+TXw3T9cwXZ
-         tH8/SD4B/nWmcgvTSNUcTbl0FBJPQywLhSjZz5UAq6DRF3O4u/ii3c3UtANFEgUhGpbJ
-         VMMh4PkaR2D51v/l8gCh1rcOWr8SLI6s6iP1gnlX2bzdDC8ManBUt3Un8sOkJBTJDR9Y
-         XHfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796549080; x=1797153880;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1796549081; x=1797153881; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
-        b=fIWHkrIi1MZJr9BfxiD2JcIcJeByAbqSBeMmy6vSAU0mEQrUFEaTpPZOJ4a9pSYIKV
-         P5CpKBcAHhIaasqpC+5IgCzywxQwuYuNreX1PsHV2TBvmMFnl4i8eF/lh+Wom9c88JiL
-         aJJ+qjLKlPpvqNbdGiEy6z+GBlDQs8uwZIw53RlKXwqcqz/tx8XgAXJtb+Zj3AmhAPfk
-         Eh2UgGYC0nxMyLV3/t03JubuBw8eBtmWr5VwUuTB69GIy8aOuECKC+MVEo0fH6wEf2ts
-         /apEUJjyIg+CDVSN/lbcTkeg51R7fCZGEJe2VUrojaG17z8KZJcVs0p2ubyAbAbwzLAp
-         q3vA==
-X-Forwarded-Encrypted: i=1; AL+hErFidYLRIfDMsdMHoq66oB4Y5UkRXY8kwN9Qc/itPr8C5p13BmfsrHpxSC3sAhsB2mTApcJ2bVg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEfNQBm8hgx/E6lMnhCcW4Lvn0faciPowJrCfje2zqgaQPtgvTP
-	3qN2xcR3ZBV0mhpGlWVq8ocmqalIfNAIGX2QrHyvTulJu80yD0SRD5Wfm8N7d0vWNA==
-X-Gm-Gg: AZFdTZdDZvm5RSuGl61bu5xHLbt9m8GO16phuE6EZiW3m+JbcogIIIKtMDFWhqIWCRG
-	t+RPP3wTD8zIkJEF+f6Isc1nkqppMOcOFt9pPOAXTqR6Qwh0QYUIxi/KuH5vOPqZbSIdLSObl1K
-	cYrMQ6t9as656FEmapaeWBOH/WAeM4Lp9tWJl4m+eX641zHcVAlKwsFtyJOCsvcATKyvgm/0RNg
-	0ou+R7nHHysF37WGPE6KNlQ1vh+wWP0SIBGLsKnvOQiIbPWMOSMNaRbZnIPV++0CXuqcEX1ti0/
-	7ip1I3xQhBGDj9/kNb8AR/448PhVOSYkNV5jRF4Rrg2BN4wQj89VHVifdXxA27svUafmRg1qkiR
-	RDXB189FJCVX6vcICrdH4V9MQBK+UqzNTuTCIq4a0P9PauavSFIvDzjpCrbss1xZNFBMNDOrjPj
-	HDHnkbWTDIcBrNhtYWznPAK0ZA2VqEbFFsW4T0lHohgpAkj/A1cgicGmC3UWEsULjMIenf8KRhp
-	NIQ0ZuT6OzjGEhAL4Gt43YS1vLyJiTZjXO88MuEtkEQ/j4yw3LWDrBLiuoIbab0wMyx/ocVjcVP
-	/p+v6pRzr5TeW/Qb673/Kf4fecowNjI59Gj6qE9ics9goIFqvqoV0weXD+pn7YTxL2dVurHlgeS
-	z9IHwIpAVYKf5MQ8nM/6B3NgI+CojlPbOSu9MDzk/8WDlU0Gn+Ws5f1jtDW1Zklr91XhE/lfjQR
-	+cOvLobMqXffJGgwSNqgq25KbYWOIcPtf7161wwa6j3kdnPKvAUbyXLZOQKG19Sg9RtmXYfUiWl
-	APZrGIlPgBPhZ3d3fIbBjkA/HeEUq7fYSytCzZax8OzbKlbCYNnGBnvSfFXsDCAx6SANBopub9E
-	5iJHYF5YoG3eUuyQ6SDuEfLoREjWFAMupcEhn0EPclE=
-X-Received: by 2002:a17:907:60c9:b0:c52:5afc:7baf with SMTP id a640c23a62f3a-c5261a39498mr414684366b.7.1796549080334;
-        Sun, 06 Dec 2026 01:24:40 -0800 (PST)
+        bh=phISz7EPNWbEY5CJvw+hz1bnO8wTpQTfOkkcfOg2+Qo=;
+        b=S6Ih9Z19jCHNpSkinGAb2OFXuDzXXiNfeDISvO++6oXB5VnfTxML1JEpmc8tDRxNMA
+         t9zrcd570F7vypiTGEkP09CwJQb20wEHm8EQshFaaygGMjGj3kJwhed7EP6z6B2k3NRg
+         0yVjgv6RS/iM4WMvhivdm7+ljOYSxkYgVm7a6L77IdUVePwG9bs2SrS0mQIh0bdbSik1
+         LQ+u1gtQItzF11rOEKjt140IbSWc5RWY1tnLYGd+CN1OOruiT9OspzApcMSQGa56LV1q
+         SjQe+qeyGHCCgg3DDYLnISuBJtezPd2hnfwyHDaHoB0dtb3JkBPNwllDxsCoMVafbddK
+         EtDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796549081; x=1797153881;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=phISz7EPNWbEY5CJvw+hz1bnO8wTpQTfOkkcfOg2+Qo=;
+        b=12Zu9KK+8VWXYm5FsCsb4XhYQUElucYTssVokQ6f7XCTPsGakEb8HflSPnW+pOmo+0
+         Bwg0h7U1UPLz/2oyBR/VHs62oUY69JN+6yf4P5gIF0jPcflziG1udOk72dokR9xfyZce
+         AHA8nJoKEj1Jfenkp1x668/u2qg4+ZWhwqrioDJVOeX4JINKp284FnbP6rWkFXbXhQnu
+         3gn2ZPNxBWHBq/siY3v+raJqeeGGQUJs4g6gkylwve4XwV8X5k0cuTeTivxpLSp0vEi/
+         BwKlpEJ2JLsU1y+LeNLhMNHy8+L/XtaCnf85xhP/K2DGx+95vc9pTAQKQ1YPQ4VZc2la
+         MtuA==
+X-Forwarded-Encrypted: i=1; AL+hErHT/fbbQ2+v9KlDw2iLAkcneTkVBlhCZuA4xYMtAIvm47Q5ln4ShAu+U0mersz0+cVw5bDsy2U=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9mYgEGPbdPJjxox9K1MF9F0CsPdHyuj68bAl1YGkLHL2C12V98
+	engtt16ROjGFuGj6r8c7W3Z6dvvvoiB1SwCfcu/UBbCnf1Z1HQZU++NLNyAKvQaRCw==
+X-Gm-Gg: AZFdTZfhSko6/XSpqcnuDNMJmeP6UAFSAoFB7VMgkV8hzht9FQqQRWXlZv565vdvVNH
+	Lhs3znUM84SUV1j64jCNqwXbTSWIwMqMMPLTIOra7wO4/aRaMISbyuOoa9NYKfOPvK/7PXucDWh
+	m60bzfE8O9RtXZHpvDnM3rcGoLVAvMGaIdiG1PePxpDNWj8vl08zmy2b8RUxvVn0O+DmFpQ6XBn
+	kocVQs01u29M2KdO6kvBHv+6LgMsYQF+b4BpyzGBTp46xxCRTjiwSXCul+aL8hYp+W2I/J0SmZ4
+	bRBlmw3glMfGb1v26dx2IsGy1kxpa0+qIWT0Mk+1UeHZShKvTB0AdbCkU2cPw0uYRHe1ubdiFZC
+	UYtgmQ5XHPp6yYoWRecuhY+CDItRAbAy5gZtw/eiNMr5F7W+jhUcbyRUuSeBpt9P6zYbyM0iTn6
+	H/PEro6rx3CZbaqyWlPsoe0KrQxDRFZ2Ki7EBGKdOnr80lhnsZB9lfmsnQDo6ufSbR471h74mrD
+	zyXjAcd//GIA6n1Gx6TbcXREz8/qGfqJDgD5sND/lyFCMPUGwBc62QH9C7maZ1GkOcifStqr//f
+	MJwpkRouBLR1RiWzO4zaqvsR5y0PSMsvktYlkLumQswxYgjXwJTKEL3MYhcvlBQIRnFtyjuQVqx
+	glkZRU2phY9JWxaUBBxQnS65VZtWpbaTXnALHLXj6/6HB2QFUDDH4mEWkM16PbnunbeJYC0eFG4
+	wF1ihN9aPzaRpAExdUwh947WkxLomenHpy8qREBzYfgmSkSAHHC98zQbMflRQjOBf2A2P44scuH
+	QOeS1P77uoHk4VIrq2XXm/M+COrfpuj7mDZ+iJK+VyYmNSSSfGIgZbDR6zbidUuGz9rh5roexnM
+	SYFrA6aUYVl9BNcZoZIttUnLx6WiiUwMIqV02s8Tv4I=
+X-Received: by 2002:a17:907:73c6:b0:c34:1ed:54d9 with SMTP id a640c23a62f3a-c5261b39698mr434274766b.4.1796549081260;
+        Sun, 06 Dec 2026 01:24:41 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54affbb4.dip0.t-ipconnect.de. [84.175.251.180])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5546d69674sm75055666b.26.2026.12.06.01.24.39
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5546d69674sm75055666b.26.2026.12.06.01.24.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:24:39 -0800 (PST)
+        Sun, 06 Dec 2026 01:24:40 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>
@@ -99,10 +100,12 @@ Cc: netdev@vger.kernel.org,
 	Tobias Waldekranz <tobias@waldekranz.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Pawel Dembicki <paweldembicki@gmail.com>
-Subject: [PATCH net v4 0/3] net: dsa: FDB events and tagging after a port left its bridge
-Date: Sun,  6 Dec 2026 10:24:35 +0100
-Message-ID: <20261206092438.95580-1-julius@bairaktaris.de>
+Subject: [PATCH net v4 1/3] net: dsa: do not run queued FDB events after the port left the bridge
+Date: Sun,  6 Dec 2026 10:24:36 +0100
+Message-ID: <20261206092438.95580-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206092438.95580-1-julius@bairaktaris.de>
+References: <20261206092438.95580-1-julius@bairaktaris.de>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -114,93 +117,438 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 drops the FDB events still queued when a port has left its
-bridge, and frees the bridge only after its lockless readers are done.
-Patch 2 holds the device that a queued FDB event reports to. Patch 3
-makes the taggers forward a marked frame on behalf of the bridge only
-while the port is in a bridge that has a number; it relies on the grace
-period that patch 1 adds before the bridge is freed. Patches 1 and 2
-change the same exit of dsa_user_switchdev_event_work(), so they go
-together.
+FDB events reach DSA from the atomic switchdev notifier and are handled
+from dsa_owq. The work builds the dsa_db from dp->bridge, which
+dsa_port_bridge_destroy() clears and frees when the port leaves the
+bridge or fails to join it.
 
-The rollback oops of patch 1 was pointed out by the hosted Sashiko
-review of a DSA host FDB series, patch 2 comes from an LLM review
-(Claude) of a DSA FDB change of mine, and patch 3 from the hosted
-Sashiko reviews of v1 and v2 and an LLM review of v2. Each patch was
-run in QEMU with KASAN and dsa_loop given test-only FDB operations, TX
-forwarding offload and the vsc73xx-8021q or dsa tagger; the numbers
-are in the patches.
+When switchdev_bridge_port_offload() fails in the FDB replay of
+dsa_port_bridge_join(), because dsa_user_fdb_event() could not allocate
+its work item, the entries replayed before the failure are still
+queued. The rollback clears dp->bridge, and the queued work dereferences
+it:
 
-I used Claude (Anthropic) to help write these patches.
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  Workqueue: dsa_ordered dsa_user_switchdev_event_work
+  RIP: 0010:dsa_port_bridge_host_fdb_add+0x141/0x5c0
 
-Changes in v4:
-- Patch 2: store and hold the device only for an added entry; a held
-  deleted entry made unregistering a foreign bridge port wait for the
-  FDB events queued ahead of it (hosted Sashiko review of v3, Medium).
-- Patch 3: the message and the comment of dsa_xmit_fwd_offload() say
-  what happens to frames the bridge marks when a driver grants TX
-  forwarding offload for a bridge without a number, as mv88e6xxx does in
-  a tree that mixes chips with and without a cross-chip port VLAN table
-  (hosted Sashiko review of v3, Medium). Code unchanged.
-- Not changed, and older than this series: an FDB event that the
-  notifier queues while dsa_port_pre_bridge_leave() replays the
-  deletions, or after it until the port is unlinked from the bridge,
-  still runs while the port is in the bridge, and a deletion the replay
-  misses is dropped if its work runs after the port left. With assisted
-  learning an address learned on a foreign port in that window stays on
-  the CPU port after the port left (in QEMU, 43 to 217 of 40000
-  addresses learned while a dsa_loop port leaves, in 3 boots). DSA
-  counts these events per CPU port address, and the replay is not
-  ordered against them; the fix is to keep the host addresses per user
-  port and release them when the port leaves, which the host FDB series
-  for net-next does.
-- Rebased on net 6902a2bb708c.
+A bridge leave has the same problem for an event that the notifier
+queues after dsa_port_pre_bridge_leave() flushed the workqueue: nothing
+orders the dp->bridge check in dsa_user_fdb_event() against the clear,
+and on a switch unbind the work can also run after dsa_user_destroy()
+freed the port's net_device. The notifier and the taggers read
+dp->bridge->dev and ->num without locks while the bridge is freed.
 
-Changes in v3:
-- Patch 1: the message says why no in-flight path can take a reference
-  to the bridge, and what the grace period costs, after Paolo Abeni's
-  question on v1:
+Clear dp->bridge, wait with synchronize_net(), flush the workqueue, and
+only then drop the reference and free the bridge.
+
+Nothing in flight can take a reference meanwhile. The refcount is only
+raised in dsa_port_bridge_create(), on a bridge that
+dsa_tree_bridge_find() returned, and both run in the join path under
+RTNL, which dsa_port_bridge_destroy() holds too. The paths without RTNL
+only read dp->bridge, and all of them are RCU readers: the switchdev
+notifier is called under rcu_read_lock() by
+atomic_notifier_call_chain() and by the FDB replay, and the taggers run
+in the RCU sections of the transmit and receive paths.
+synchronize_net() waits for them. The work a notifier queued is on
+dsa_owq by then, and the flush waits for it. The cost is one expedited
+RCU grace period, under RTNL, each time a port leaves a bridge.
+
+The work reads dp->bridge once and drops the event when the port has
+left; the FDB helpers take the bridge from it. The join rollback
+destroys the bridge before it tells the switches that the port left, as
+dsa_port_bridge_leave() does, so a dropped event programs nothing after
+that. dsa_port_bridge_dev_get() and dsa_port_bridge_num_get() read the
+pointer once, and dsa_port_bridge_create() publishes it with
+smp_store_release(), so a reader that sees it also sees its fields. The
+other readers outside RTNL only test the pointer, with READ_ONCE().
+
+Fixes: c26933639b54 ("net: dsa: request drivers to perform FDB isolation")
+Fixes: d3eed0e57d5d ("net: dsa: keep the bridge_dev and bridge_num as part of the same structure")
+Link: https://lore.kernel.org/all/179480421335.3136.15795220009190349154@kernel.org/ [1]
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+The rollback oops was pointed out by the hosted Sashiko review of a DSA
+host FDB series [1]. In QEMU with KASAN, dsa_loop given FDB operations
+that take 15 ms, 40 static FDB entries to replay and the N-th
+allocation of "ip link set lan1 master br0" failing for N = 1 to 150,
+net oopses as above in 3 of 3 boots, and with this change in none of 4
+boots. With the change, 2 to 5 host addresses per boot stay on the CPU
+port after those joins (5, 4, 5 and 2 more additions than deletions).
+They were added by replayed events that ran before the allocation
+failed: br_switchdev_port_offload() does not undo the part of the
+replay that succeeded, and this change does not alter that.
+
+v4:
+- No change; rebased on net 6902a2bb708c.
+v3:
+- The message says why no in-flight notification or tagger can take a
+  reference to the bridge, and what the grace period costs, after Paolo
+  Abeni's question on v1:
   https://lore.kernel.org/all/dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com/
-  Code unchanged.
-- Patch 3: forward on behalf of the bridge only when it has a number;
-  dsa_xmit_ll() sent a FORWARD tag for bridge 0 from a bridged port of a
-  mv88e6xxx switch without a cross-chip port VLAN table (hosted Sashiko
-  review of v2, High). The message names a redirect into a port of a
-  bridge that has a number as a case that remains (same review,
-  Medium), and an mv88e6xxx tree that mixes chips with and without that
-  table, where such a marked frame now goes to one port.
-- How each patch was found and the QEMU runs moved below the --- line.
-- Rebased on net e9d78fc6741a.
+- Code unchanged. Rebased on net e9d78fc6741a; the join sweep ran once
+  more on it.
+v2:
+- The other readers of dp->bridge outside RTNL, dsa_port_to_bridge_port(),
+  dsa_find_designated_bridge_port_by_vid(), dsa_default_offload_fwd_mark()
+  and dsa_tag_8021q_find_port_by_vbid(), use READ_ONCE() (hosted Sashiko
+  review of v1).
+- The comment in dsa_port_bridge_destroy() speaks of a tagger that read
+  the bridge; a tagger that reads NULL is patch 3.
+v3: https://lore.kernel.org/all/20261204222045.214014-2-julius@bairaktaris.de/
+v2: https://lore.kernel.org/all/20261128133503.3887987-2-julius@bairaktaris.de/
+v1: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/
 
-Changes in v2:
-- Patch 1: the remaining lockless readers of dp->bridge use READ_ONCE()
-  (hosted Sashiko review of v1).
-- Patch 2: rebased on patch 1; v1 did not apply after it in NIPA.
-- Patch 3: new.
+ include/net/dsa.h   | 10 ++++++---
+ net/dsa/port.c      | 50 ++++++++++++++++++++++++++++++---------------
+ net/dsa/port.h      | 26 ++++++++++++-----------
+ net/dsa/tag.h       |  4 ++--
+ net/dsa/tag_8021q.c |  2 +-
+ net/dsa/user.c      | 25 ++++++++++++++++-------
+ 6 files changed, 75 insertions(+), 42 deletions(-)
 
-v3: https://lore.kernel.org/all/20261204222045.214014-1-julius@bairaktaris.de/
-v2: https://lore.kernel.org/all/20261128133503.3887987-1-julius@bairaktaris.de/
-v1 of patch 1: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/
-v1 of patch 2: https://lore.kernel.org/all/20261122173347.791590-1-julius@bairaktaris.de/
-
-Julius Bairaktaris (3):
-  net: dsa: do not run queued FDB events after the port left the bridge
-  net: dsa: hold the device a queued FDB event is reported to
-  net: dsa: forward a marked frame only while its port is in a bridge
-
- include/net/dsa.h           | 10 +++++---
- net/dsa/port.c              | 50 ++++++++++++++++++++++++-------------
- net/dsa/port.h              | 26 ++++++++++---------
- net/dsa/tag.h               | 20 +++++++++++++--
- net/dsa/tag_8021q.c         |  2 +-
- net/dsa/tag_dsa.c           | 11 ++++----
- net/dsa/tag_sja1105.c       | 19 +++++++-------
- net/dsa/tag_vsc73xx_8021q.c | 10 +++-----
- net/dsa/user.c              | 36 ++++++++++++++++++++------
- 9 files changed, 121 insertions(+), 63 deletions(-)
-
-
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 5d12191b6f6f5..47e2162f1d7d3 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -758,7 +758,7 @@ static inline struct net_device *dsa_port_to_conduit(const struct dsa_port *dp)
+ static inline
+ struct net_device *dsa_port_to_bridge_port(const struct dsa_port *dp)
+ {
+-	if (!dp->bridge)
++	if (!READ_ONCE(dp->bridge))
+ 		return NULL;
+ 
+ 	if (dp->lag)
+@@ -772,12 +772,16 @@ struct net_device *dsa_port_to_bridge_port(const struct dsa_port *dp)
+ static inline struct net_device *
+ dsa_port_bridge_dev_get(const struct dsa_port *dp)
+ {
+-	return dp->bridge ? dp->bridge->dev : NULL;
++	const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
++
++	return bridge ? bridge->dev : NULL;
+ }
+ 
+ static inline unsigned int dsa_port_bridge_num_get(struct dsa_port *dp)
+ {
+-	return dp->bridge ? dp->bridge->num : 0;
++	const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
++
++	return bridge ? bridge->num : 0;
+ }
+ 
+ static inline bool dsa_port_bridge_same(const struct dsa_port *a,
+diff --git a/net/dsa/port.c b/net/dsa/port.c
+index 1f5536c0dffc2..e41d3639f0f98 100644
+--- a/net/dsa/port.c
++++ b/net/dsa/port.c
+@@ -427,7 +427,8 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
+ 	bridge = dsa_tree_bridge_find(ds->dst, br);
+ 	if (bridge) {
+ 		refcount_inc(&bridge->refcount);
+-		dp->bridge = bridge;
++		/* Read without locks, see below */
++		smp_store_release(&dp->bridge, bridge);
+ 		return 0;
+ 	}
+ 
+@@ -447,7 +448,8 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	dp->bridge = bridge;
++	/* Read without locks from the switchdev notifiers and the taggers */
++	smp_store_release(&dp->bridge, bridge);
+ 
+ 	return 0;
+ }
+@@ -457,7 +459,14 @@ static void dsa_port_bridge_destroy(struct dsa_port *dp,
+ {
+ 	struct dsa_bridge *bridge = dp->bridge;
+ 
+-	dp->bridge = NULL;
++	WRITE_ONCE(dp->bridge, NULL);
++
++	/* An FDB event from the atomic switchdev notifier that still sees the
++	 * bridge can queue work for it, and a tagger that read it can still
++	 * use it. Wait for them, then for the work they queued.
++	 */
++	synchronize_net();
++	dsa_flush_workqueue();
+ 
+ 	if (!refcount_dec_and_test(&bridge->refcount))
+ 		return;
+@@ -528,7 +537,12 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
+ 					&dsa_user_switchdev_blocking_notifier);
+ 	dsa_flush_workqueue();
+ out_rollback_unbridge:
++	/* Drop the FDB events still queued from the replay before the
++	 * switches are told that the port left
++	 */
++	dsa_port_bridge_destroy(dp, br);
+ 	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
++	return err;
+ out_rollback:
+ 	dsa_port_bridge_destroy(dp, br);
+ 	return err;
+@@ -973,8 +987,8 @@ int dsa_port_mtu_change(struct dsa_port *dp, int new_mtu)
+ 	return dsa_port_notify(dp, DSA_NOTIFIER_MTU, &info);
+ }
+ 
+-int dsa_port_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+-		     u16 vid)
++int dsa_port_fdb_add(struct dsa_port *dp, const struct dsa_bridge *bridge,
++		     const unsigned char *addr, u16 vid)
+ {
+ 	struct dsa_notifier_fdb_info info = {
+ 		.dp = dp,
+@@ -982,7 +996,7 @@ int dsa_port_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+ 		.vid = vid,
+ 		.db = {
+ 			.type = DSA_DB_BRIDGE,
+-			.bridge = *dp->bridge,
++			.bridge = *bridge,
+ 		},
+ 	};
+ 
+@@ -996,8 +1010,8 @@ int dsa_port_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+ 	return dsa_port_notify(dp, DSA_NOTIFIER_FDB_ADD, &info);
+ }
+ 
+-int dsa_port_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+-		     u16 vid)
++int dsa_port_fdb_del(struct dsa_port *dp, const struct dsa_bridge *bridge,
++		     const unsigned char *addr, u16 vid)
+ {
+ 	struct dsa_notifier_fdb_info info = {
+ 		.dp = dp,
+@@ -1005,7 +1019,7 @@ int dsa_port_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+ 		.vid = vid,
+ 		.db = {
+ 			.type = DSA_DB_BRIDGE,
+-			.bridge = *dp->bridge,
++			.bridge = *bridge,
+ 		},
+ 	};
+ 
+@@ -1041,12 +1055,13 @@ int dsa_port_standalone_host_fdb_add(struct dsa_port *dp,
+ }
+ 
+ int dsa_port_bridge_host_fdb_add(struct dsa_port *dp,
++				 const struct dsa_bridge *bridge,
+ 				 const unsigned char *addr, u16 vid)
+ {
+ 	struct net_device *conduit = dsa_port_to_conduit(dp);
+ 	struct dsa_db db = {
+ 		.type = DSA_DB_BRIDGE,
+-		.bridge = *dp->bridge,
++		.bridge = *bridge,
+ 	};
+ 	int err;
+ 
+@@ -1092,12 +1107,13 @@ int dsa_port_standalone_host_fdb_del(struct dsa_port *dp,
+ }
+ 
+ int dsa_port_bridge_host_fdb_del(struct dsa_port *dp,
++				 const struct dsa_bridge *bridge,
+ 				 const unsigned char *addr, u16 vid)
+ {
+ 	struct net_device *conduit = dsa_port_to_conduit(dp);
+ 	struct dsa_db db = {
+ 		.type = DSA_DB_BRIDGE,
+-		.bridge = *dp->bridge,
++		.bridge = *bridge,
+ 	};
+ 	int err;
+ 
+@@ -1113,8 +1129,8 @@ int dsa_port_bridge_host_fdb_del(struct dsa_port *dp,
+ 	return dsa_port_host_fdb_del(dp, addr, vid, db);
+ }
+ 
+-int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+-			 u16 vid)
++int dsa_port_lag_fdb_add(struct dsa_port *dp, const struct dsa_bridge *bridge,
++			 const unsigned char *addr, u16 vid)
+ {
+ 	struct dsa_notifier_lag_fdb_info info = {
+ 		.lag = dp->lag,
+@@ -1122,7 +1138,7 @@ int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+ 		.vid = vid,
+ 		.db = {
+ 			.type = DSA_DB_BRIDGE,
+-			.bridge = *dp->bridge,
++			.bridge = *bridge,
+ 		},
+ 	};
+ 
+@@ -1132,8 +1148,8 @@ int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+ 	return dsa_port_notify(dp, DSA_NOTIFIER_LAG_FDB_ADD, &info);
+ }
+ 
+-int dsa_port_lag_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+-			 u16 vid)
++int dsa_port_lag_fdb_del(struct dsa_port *dp, const struct dsa_bridge *bridge,
++			 const unsigned char *addr, u16 vid)
+ {
+ 	struct dsa_notifier_lag_fdb_info info = {
+ 		.lag = dp->lag,
+@@ -1141,7 +1157,7 @@ int dsa_port_lag_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+ 		.vid = vid,
+ 		.db = {
+ 			.type = DSA_DB_BRIDGE,
+-			.bridge = *dp->bridge,
++			.bridge = *bridge,
+ 		},
+ 	};
+ 
+diff --git a/net/dsa/port.h b/net/dsa/port.h
+index 6bc3291573c02..e665baf7454a5 100644
+--- a/net/dsa/port.h
++++ b/net/dsa/port.h
+@@ -46,22 +46,24 @@ int dsa_port_mst_enable(struct dsa_port *dp, bool on,
+ int dsa_port_vlan_msti(struct dsa_port *dp,
+ 		       const struct switchdev_vlan_msti *msti);
+ int dsa_port_mtu_change(struct dsa_port *dp, int new_mtu);
+-int dsa_port_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+-		     u16 vid);
+-int dsa_port_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+-		     u16 vid);
++int dsa_port_fdb_add(struct dsa_port *dp, const struct dsa_bridge *bridge,
++		     const unsigned char *addr, u16 vid);
++int dsa_port_fdb_del(struct dsa_port *dp, const struct dsa_bridge *bridge,
++		     const unsigned char *addr, u16 vid);
+ int dsa_port_standalone_host_fdb_add(struct dsa_port *dp,
+ 				     const unsigned char *addr, u16 vid);
+ int dsa_port_standalone_host_fdb_del(struct dsa_port *dp,
+ 				     const unsigned char *addr, u16 vid);
+-int dsa_port_bridge_host_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+-				 u16 vid);
+-int dsa_port_bridge_host_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+-				 u16 vid);
+-int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+-			 u16 vid);
+-int dsa_port_lag_fdb_del(struct dsa_port *dp, const unsigned char *addr,
+-			 u16 vid);
++int dsa_port_bridge_host_fdb_add(struct dsa_port *dp,
++				 const struct dsa_bridge *bridge,
++				 const unsigned char *addr, u16 vid);
++int dsa_port_bridge_host_fdb_del(struct dsa_port *dp,
++				 const struct dsa_bridge *bridge,
++				 const unsigned char *addr, u16 vid);
++int dsa_port_lag_fdb_add(struct dsa_port *dp, const struct dsa_bridge *bridge,
++			 const unsigned char *addr, u16 vid);
++int dsa_port_lag_fdb_del(struct dsa_port *dp, const struct dsa_bridge *bridge,
++			 const unsigned char *addr, u16 vid);
+ int dsa_port_fdb_dump(struct dsa_port *dp, dsa_fdb_dump_cb_t *cb, void *data);
+ int dsa_port_mdb_add(const struct dsa_port *dp,
+ 		     const struct switchdev_obj_port_mdb *mdb);
+diff --git a/net/dsa/tag.h b/net/dsa/tag.h
+index cf52283fe9df4..0e1be1da4537e 100644
+--- a/net/dsa/tag.h
++++ b/net/dsa/tag.h
+@@ -201,7 +201,7 @@ dsa_find_designated_bridge_port_by_vid(struct net_device *conduit, u16 vid)
+ 		if (dp->type != DSA_PORT_TYPE_USER)
+ 			continue;
+ 
+-		if (!dp->bridge)
++		if (!READ_ONCE(dp->bridge))
+ 			continue;
+ 
+ 		if (dp->stp_state != BR_STATE_LEARNING &&
+@@ -238,7 +238,7 @@ static inline void dsa_default_offload_fwd_mark(struct sk_buff *skb)
+ {
+ 	struct dsa_port *dp = dsa_user_to_port(skb->dev);
+ 
+-	skb->offload_fwd_mark = !!(dp->bridge);
++	skb->offload_fwd_mark = !!READ_ONCE(dp->bridge);
+ }
+ 
+ /* Helper for removing DSA header tags from packets in the RX path.
+diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
+index f91646e602465..de7e24f755055 100644
+--- a/net/dsa/tag_8021q.c
++++ b/net/dsa/tag_8021q.c
+@@ -482,7 +482,7 @@ dsa_tag_8021q_find_port_by_vbid(struct net_device *conduit, int vbid)
+ 		return NULL;
+ 
+ 	dsa_tree_for_each_user_port(dp, dst) {
+-		if (!dp->bridge)
++		if (!READ_ONCE(dp->bridge))
+ 			continue;
+ 
+ 		if (dp->stp_state != BR_STATE_LEARNING &&
+diff --git a/net/dsa/user.c b/net/dsa/user.c
+index 041f9060c8ef0..81f0d3901209f 100644
+--- a/net/dsa/user.c
++++ b/net/dsa/user.c
+@@ -3646,6 +3646,7 @@ static void dsa_user_switchdev_event_work(struct work_struct *work)
+ 	const unsigned char *addr = switchdev_work->addr;
+ 	struct net_device *dev = switchdev_work->dev;
+ 	u16 vid = switchdev_work->vid;
++	const struct dsa_bridge *bridge;
+ 	struct dsa_switch *ds;
+ 	struct dsa_port *dp;
+ 	int err;
+@@ -3653,14 +3654,22 @@ static void dsa_user_switchdev_event_work(struct work_struct *work)
+ 	dp = dsa_user_to_port(dev);
+ 	ds = dp->ds;
+ 
++	/* Gone if the port left the bridge after the event was queued:
++	 * dsa_port_bridge_destroy() clears it before it flushes the workqueue
++	 */
++	bridge = READ_ONCE(dp->bridge);
++	if (!bridge)
++		goto out;
++
+ 	switch (switchdev_work->event) {
+ 	case SWITCHDEV_FDB_ADD_TO_DEVICE:
+ 		if (switchdev_work->host_addr)
+-			err = dsa_port_bridge_host_fdb_add(dp, addr, vid);
++			err = dsa_port_bridge_host_fdb_add(dp, bridge, addr,
++							   vid);
+ 		else if (dp->lag)
+-			err = dsa_port_lag_fdb_add(dp, addr, vid);
++			err = dsa_port_lag_fdb_add(dp, bridge, addr, vid);
+ 		else
+-			err = dsa_port_fdb_add(dp, addr, vid);
++			err = dsa_port_fdb_add(dp, bridge, addr, vid);
+ 		if (err) {
+ 			dev_err(ds->dev,
+ 				"port %d failed to add %pM vid %d to fdb: %d\n",
+@@ -3672,11 +3681,12 @@ static void dsa_user_switchdev_event_work(struct work_struct *work)
+ 
+ 	case SWITCHDEV_FDB_DEL_TO_DEVICE:
+ 		if (switchdev_work->host_addr)
+-			err = dsa_port_bridge_host_fdb_del(dp, addr, vid);
++			err = dsa_port_bridge_host_fdb_del(dp, bridge, addr,
++							   vid);
+ 		else if (dp->lag)
+-			err = dsa_port_lag_fdb_del(dp, addr, vid);
++			err = dsa_port_lag_fdb_del(dp, bridge, addr, vid);
+ 		else
+-			err = dsa_port_fdb_del(dp, addr, vid);
++			err = dsa_port_fdb_del(dp, bridge, addr, vid);
+ 		if (err) {
+ 			dev_err(ds->dev,
+ 				"port %d failed to delete %pM vid %d from fdb: %d\n",
+@@ -3686,6 +3696,7 @@ static void dsa_user_switchdev_event_work(struct work_struct *work)
+ 		break;
+ 	}
+ 
++out:
+ 	kfree(switchdev_work);
+ }
+ 
+@@ -3718,7 +3729,7 @@ static int dsa_user_fdb_event(struct net_device *dev,
+ 	if (ctx && ctx != dp)
+ 		return 0;
+ 
+-	if (!dp->bridge)
++	if (!READ_ONCE(dp->bridge))
+ 		return 0;
+ 
+ 	if (switchdev_fdb_is_dynamically_learned(fdb_info)) {
 -- 
 2.53.0
 
