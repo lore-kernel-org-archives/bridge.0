@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796760973;
-	b=ToiOZmoAwGi2eMDIjWF5khIU37FgwO6Ng2M42dENET10mMDDrf0dD9k4zdd0UJ6mOlTb
-	 6GNu4LvzOU4mK4iuoPjVmRaR33UWsV3QUlMkQM1ZNNSd0X3SvshT53LH6yqGNbmOFY8N2
-	 JHh2BsGuF0YzWoUcgy+bfJaU5pS7eL3h3VThmb08jbfhTFlSr8hacuoKyObqz5uHj1yKH
-	 V6Wacn7ubNr2esPdMSKn+srtvwEOT1WU28prXVr1levSavKEbNTA907painrG16z1wmLJ
-	 B0NZS6A7+69IwtbfkDwlOXJ6RaN/lqCZbI5tDNPf45hPk2CBOQFKqUvuuWiT+N6gU1Q==
+	b=AUMTBFHXVeN+YQXhJskThtvv+UEsSC//QeSzkd/RW+jzUMWRkbxS+gltzQj5sOcaFtLf
+	 wvcYyH0M2hrMMOzLmXnMGs8o+Oicrs+WvQFNx4HFqmE9+MWUnNiDJ2sqrp6oxuJZnJ9Wq
+	 LVIJUKT2li2bx1qlA3uKpLBMiBjbGSlMyDIZsUEQ95e7NJmhplHvKL99mRvaQYPqB6CxW
+	 +qJV+eL0YDzs38druygAI7x5vbgqLmYhGKxqaqQJcIymyfKx4zhrHFaLbOqrvqrNyGg9S
+	 LWDeX1MDYCCbimnoXYRQQ5SUORkAMpJSwsQLrf7X82mYrFYGbOLbRYDNn5ZpDuxz+uw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796760973;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
-	b=X0UrGvPm2S9/8o5BH4mwluKUgCT6/IwDtZgBuHt2Ok7cFTcT9p5hHyTs5ZWlq7y0pJYW
-	 5qSraX1Kw2JTuqikRaGa9OgOAgIZuo/lljVGwM3sJpCVTHFnhZov3swEUjEO0uxzFfDwP
-	 OASeQNK6p90x6sjK8Hi5OosNLukdnvY8E2NSbVpPQBHcHk9TVIOBVgLwL0VmT/sCTL3R+
-	 Roj5HTOd03xYS4umnwdWM4GBQq1SwvbFQEWNPhGdFZpboMppTjngGZiQMgV8MD7xUQx8Y
-	 gai0qjh+e/pFWZM1KkzPxz84mM4cAVo96M11bDlbXr37jyJdjd5cdn+u6PIgqrwOfhg==
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
+	b=yxxzgRfIJosNWWpgouE8hhsJl+fA23RJ6ZcV5ZChpx9CVL1xq1qYi8eV/VfrKqyWn8Gz
+	 PHoVM+ymiO2I4wZ4dQrkX390AOiQObJse8Iss36bGG9xA7JNfPqxR89j1dGFQQV3b0zOz
+	 QtOgU5t4GC2soWKIhoiFqK8D9NDcFj9I7HWGslO/dqaAUDd7nmcJqwqnc0SpTS0Q/5vuS
+	 gCkBS0HgeFN4r476fwzpFlv2OE1hx96GzIZcbHlaQva+1QPO3rghxQYIS780/1eUfB7VI
+	 Q35Ys6TT3A+I84MGgpy99IXgMC5P5lTLqC6rxS831YSWd8+NoDiVLZk/+NZDytYEwHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g6+dd/E5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+WyjWe3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E81606A68E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175C2606A33E;
 	Tue,  8 Dec 2026 20:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6+dd/E5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+WyjWe3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796760973;
-	b=XRUs0ZJ6+qD7VSg1sHDQc6xeXtJkuBBFW8t6QsF3WiS5fnA0qhfpxlhSs5XSnX5CKkK0
-	 Onthk1ld66cxCy33BbAkSdoglnx/P93AdzBqLlQD4wH5o+kXmIaTXIAcIBxTz1wHQMJkP
-	 MS/vglfTCpBrAquzjXwBUyeDoXrx6rDrBluvf2kODmkLRnnIHqV3PrSWodZlC8Tnmh7Rx
-	 ihNjXu1PqinxpOi9o6/SiY/QPDgcT7ANfFle7GKxs6D+t6ALuTH36uwpmUyVsnH/MCLXF
-	 ZKhHZcGpNK8TqA8GZwimxnF0ezPS6GivRmwIaMv1KYH/ND77fNgqjcPstp9s/KWhhYw==
+	t=1796760972;
+	b=3P+dCATbfS/T9Pp9y3G5dFLS8q/XVNCfEnEul732+HZ/6YuYy8RHNTqMMbG5J7CTSYxv
+	 hYNFyI1TcT7i7gZhxhlKJbu+HGpdcOa7Dz3fcRhf2fFN+eHDhT8PcL62/gK2Tk+D2wk/Y
+	 da0WQCgNkfYvAniwLSyebi/CPcVBx/OCDN3T8uMoYNjjLSXgdufA2trP9G1q4SQNP3ALF
+	 /lZX6vy8EGpcYam5wJCCjcObqH6JuvyXFy6gcGFjcU1rHZwnRDf2J7ZVSK0UZia0xmJuU
+	 gHKsDOhNCc7UgbQCZMm90+1Uwmsy42QVZ9/u9nYAE07lM4XRqIZkk3O0M04mg9qXpOw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796760973;
+	c=relaxed/relaxed; t=1796760972;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
-	b=s3MNFhwV+t+F79cgFDoWjC/7FHyoNsfUZ1At+zYlX2f9Mj2vvZEi891P58wLEqK4yloI
-	 nUXzBkBmgjnVpcxd04OxkpSwibf/bs6Qspx79zGaXM0r7tBK4WYAYn7p/kIhta2sKNgw7
-	 PqyPSfzIYSEt72546vfE7C0Annj7aJ4vtxDijyh+1IZloK5qRWxUwxF/7zDCWRHhj2Yk0
-	 p/REbR7axmXV1+P+693GMCla2Cm3sVpbLbAZmgy5A7fV4ZpYvfGj5XZeTrA2YsvPrhhD/
-	 qVEfCzPQGcM8yibYsu5+DqL7u45Ah6aiiJMNCe5FnXD3ImAH97a8SGrhHwNhrlgS3pA==
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
+	b=Dt40MR/ywagMbMQUsQyrsstLLFh0KNe5e3lMD8MhE20qzGPLS+OxeTud0A0Majz1r8pL
+	 D+s2+xst97gYIIaLdNRK90xGAbzPDVwLkfg8urwdWYIAal/lJViAiOKJIkJk5e+lAsCZz
+	 WaJT0AfR47t74QQK8b80VR4EUj0IF+CzuVqkLj8AvuMjSDP9ghDZgj380WffAgUrU/yrV
+	 TV/HHDsZBthmp4dIIb5xs6O1fSw8EsINtygfcG/0MBVIEC1L3KyK3nr5yN+SFLtT2p9Wo
+	 woGw1B7L24MVvI/BSpUXVDhL7s+DSOlBe5lgu45VB49ogdPgqP3Ojjl9N6eq5Oz/4Ig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC7561F00A04;
-	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 361951F00A07;
+	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760973;
-	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
+	s=k20260515; t=1796760972;
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g6+dd/E5lFaOeCbNSldY5PK6jYHaJmOhdkyQB+0cVBvlpjwCkGg/YUv3tzaiy7z6v
-	 BquBUHlPOXSACUlwG3wOEYof4zn4MOYrRwFEOY/QWA4HtYgiJCYf7GFvcUJqFqDtHI
-	 g94iadDfQGUbjd/Uc0Zxt+7Qv9zr/ketZdXvYooDzbTymWO35TDre/u2hYHKA08cW2
-	 WHruKwkdqic2cwvKvxR2jDmttGVYCFSvnBHCApRkn8E/D3ZmBOgfzlI2No5mD4zBLG
-	 dlDprHbWb+6/CgLZyNRJVphSPNj5gcdGWJriX0/0pTU7DOVgbac02TC8yx5ryS74ZZ
-	 cDAF9LTRsT1wg==
+	b=O+WyjWe3M4xkTdK2Je9cdP2/RBroQPGEPNJcxf7pCSsCw4VnbYMUmfLZDe/95nZyk
+	 Zy0bsieM4MK5vOQskQfglzk0D8VVw3CA9o+fDE/t7/DJElR91oR2R1uzdoXyYGEAvh
+	 9RoR7mSplmAD3oXl0xJbEIDkatCxzqHlKwePtIDfODH6SXcIAIuWMc1BrUJCvteoIu
+	 2L5I3Duqc8cuDxcCM7kXgWJHYgqIxky3vkiTuErqcXHy7fQ4G+6+kpdpvG1yJI/pDl
+	 VsOWBDg8QvtRt/NKDsbsR5wue0ddqaFLOnInBa4jboP2AHaUInfm/LZGlCe4xCpLmV
+	 z/xzmbZ4Iw25A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53EEA51537;
+	by lkml.kernel.org (Postfix) with ESMTP id AC5965153F;
 	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 08 Dec 2026 20:16:09 +0000
-Subject: [PATCH net-next 2/4] net: bridge: switchdev: replay the whole MDB
- of a port
+Date: Tue, 08 Dec 2026 20:16:11 +0000
+Subject: [PATCH net-next 4/4] net: dsa: count the MDB entries of user ports
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -84,7 +83,7 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mdb-pair-v1-2-eb19e70f21de@wizle.tech>
+Message-Id: <20261208-mdb-pair-v1-4-eb19e70f21de@wizle.tech>
 References: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 In-Reply-To: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 To: netdev@vger.kernel.org
@@ -100,11 +99,11 @@ Cc: "David S. Miller" <davem@davemloft.net>,
  bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=1637;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=3875;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=u699dyAbY4cTt/oheCpps7hJDVDsz0SGNaAkOMABaYc=;
- b=ENUgW447jGMs7XHOb+n6qW8myeCqwP5zYNSk9gWgP+cUWKEIsoWMhUw8XSiJb1NL3kessA2ao
- 95CxMqAq7xDBgxj/11bX9wdxrjZUveG3jDqncB3tAhV7OJLZcFYPvj+
+ bh=NcaKYvBFxU+lFiH3fjD0jNSI3RiaTe1ALNRiLrg8fkM=;
+ b=lek4GAUCKkXH1byNJEZo1ZKzi/bDpKC2uURBMTkXGlhR/yxvlyJcjr95rJgAmo+PVOHMrW91H
+ LwuBT/wECzRAdv/Ey4Jf+YrvMipbB/+G/Ko6pJa/nrk0I3ARz8ia0Vz
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
@@ -115,47 +114,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Anatoliy Oleinikov <admin@wizle.tech>
 
-The replay of the MDB of a port that starts or stops offloading the
-bridge does not run while multicast snooping is disabled, and the replay
-of the deletions stops at the first one that fails. Disabling snooping
-deletes the port groups that are not permanent, but leaves the permanent
-ones and the host joins in switchdev, and a host leave later reaches all
-ports of the bridge. So a port that joins with snooping disabled misses
-additions, and a port that leaves keeps entries that its driver was
-given.
+IP groups that map to the same MAC address reach a port as additions of
+the same MDB entry, one for each group. DSA counts the entries of CPU and
+DSA ports, but passes those of user ports straight to the driver, so the
+deletion of one group removes the entry from the port while another
+group still needs it, and the switch stops forwarding that group there.
 
-Replay the MDB also with snooping disabled. There is nothing to roll
-back on a deletion, so go on past the ones that fail.
+Count the entries of user ports too. The bridge notifies switchdev of
+each group joined and left, and replays them all when a port joins or
+leaves, so the additions and deletions pair up. An entry whose addition
+the driver refused is not counted, and its deletion on a user port
+returns -EOPNOTSUPP, as it is not offloaded there. An entry the driver
+fails to delete from a user port is dropped all the same: the bridge
+does not retry the deletion, and the entry kept would hide later
+additions from the driver.
 
 Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- net/bridge/br_switchdev.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ Documentation/networking/dsa/dsa.rst |  4 +++-
+ net/dsa/switch.c                     | 27 +++++++++------------------
+ 2 files changed, 12 insertions(+), 19 deletions(-)
 
-diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 908f11c98..b9f653173 100644
---- a/net/bridge/br_switchdev.c
-+++ b/net/bridge/br_switchdev.c
-@@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+diff --git a/Documentation/networking/dsa/dsa.rst b/Documentation/networking/dsa/dsa.rst
+index 7edfdd555..ab3462496 100644
+--- a/Documentation/networking/dsa/dsa.rst
++++ b/Documentation/networking/dsa/dsa.rst
+@@ -1013,7 +1013,9 @@ Bridge VLAN filtering
+ - ``port_mdb_add``: bridge layer function invoked when the bridge wants to install
+   a multicast database entry. The switch hardware should be programmed with the
+   specified address in the specified VLAN ID in the forwarding database
+-  associated with this VLAN ID.
++  associated with this VLAN ID. DSA counts the entries of every port, so that
++  IP groups which map to the same address install it once and remove it with
++  the last of them.
  
- 	br = netdev_priv(br_dev);
+ - ``port_mdb_del``: bridge layer function invoked when the bridge wants to remove a
+   multicast database entry, the switch hardware should be programmed to delete
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index e9bef66fe..5e06150c6 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -173,14 +173,9 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
  
--	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
--		return 0;
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_add(ds, port, mdb, db);
+-		trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
 -
- 	if (adding)
- 		action = SWITCHDEV_PORT_OBJ_ADD;
- 	else
-@@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 		err = br_switchdev_mdb_replay_one(nb, dev,
- 						  SWITCHDEV_OBJ_PORT_MDB(obj),
- 						  action, ctx, extack);
--		if (err == -EOPNOTSUPP)
-+		/* A deletion has nothing to roll back, so go on with the others */
-+		if (err == -EOPNOTSUPP || !adding)
- 			err = 0;
- 		if (err)
- 			goto out_free_mdb;
+-		return err;
+-	}
+-
++	/* Counted on user ports too: IP groups that share a MAC address each
++	 * add it.
++	 */
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+@@ -225,20 +220,13 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
+ 
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_del(ds, port, mdb, db);
+-		trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-
+-		return err;
+-	}
+-
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+ 	if (!a) {
+ 		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
+-		err = -ENOENT;
++		/* The driver may have refused to offload it to a user port */
++		err = dsa_port_is_user(dp) ? -EOPNOTSUPP : -ENOENT;
+ 		goto out;
+ 	}
+ 
+@@ -250,7 +238,10 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 
+ 	err = ds->ops->port_mdb_del(ds, port, mdb, db);
+ 	trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-	if (err) {
++	/* The bridge does not retry a deletion from a user port, and the entry
++	 * kept would hide its later additions from the driver.
++	 */
++	if (err && !dsa_port_is_user(dp)) {
+ 		refcount_set(&a->refcount, 1);
+ 		goto out;
+ 	}
 
 -- 
 2.39.5
