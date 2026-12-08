@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796760972;
-	b=lvGPW5MaDjR1EUHsd0cwr1LSkupnQFK3Tr1DeBLdX4FOGJjxNVNq7mKaquEvnsQAdtZn
-	 IB7JA5BRU9Yra6HfwxACyMI+QtiwyWLuyS1zbdTL3S9CWlfZjUHi5NvULLi2/Qn/GiECV
-	 3ozfBSTIIuXFrFjxVrurDFixB7V0x1gfJypW1MDV39HTX/9uBtnXu5PJdUlRjgqTvJ7vk
-	 S149tscqF28wpZoiKQ+tkbOR6aJteuPy7xQC3RyCcNn6lZJgSbH2HKOkd8HriLdBm1BGQ
-	 IbpEZdMpv7rIxYRaCz2qDM00bx2dRB4ZEdipJuhEJJtWw9JrfOsymKF/s4YR+pE7rOw==
+	t=1796760973;
+	b=ToiOZmoAwGi2eMDIjWF5khIU37FgwO6Ng2M42dENET10mMDDrf0dD9k4zdd0UJ6mOlTb
+	 6GNu4LvzOU4mK4iuoPjVmRaR33UWsV3QUlMkQM1ZNNSd0X3SvshT53LH6yqGNbmOFY8N2
+	 JHh2BsGuF0YzWoUcgy+bfJaU5pS7eL3h3VThmb08jbfhTFlSr8hacuoKyObqz5uHj1yKH
+	 V6Wacn7ubNr2esPdMSKn+srtvwEOT1WU28prXVr1levSavKEbNTA907painrG16z1wmLJ
+	 B0NZS6A7+69IwtbfkDwlOXJ6RaN/lqCZbI5tDNPf45hPk2CBOQFKqUvuuWiT+N6gU1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760973;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
-	b=exczVAiNtrSfDIf6bg1i6qgsFCoRKr64Fj4IyC7PMbPqLGrVuBFktiWw6+B9nkjezMhn
-	 HvIOYRYZMj9/b4kewYfbu+tMvGWZqwiQiKfiferxWJ/9OlCcZBW9SjTzGF81wQ8blSK2F
-	 BIJ6ZghXhOvmcycoNH6Jxc/PG2BeLJigVJGbMgdKeJjBVID/R1G0NwzJRIkOzSeQ+EXJS
-	 EPaqaono8vW7UwEWtjpT52Sc3hPn6M/nZPV9WZoyVx+kZ5okw/oCFYFkFWyAmvNdeIRvi
-	 UZQdg0CaTYE5NaPkm4PVC1jBy14mB1D3YE1UnPgMZrJ19Y0F5Sk9UQXeHiTGGR0in9Q==
+	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
+	b=X0UrGvPm2S9/8o5BH4mwluKUgCT6/IwDtZgBuHt2Ok7cFTcT9p5hHyTs5ZWlq7y0pJYW
+	 5qSraX1Kw2JTuqikRaGa9OgOAgIZuo/lljVGwM3sJpCVTHFnhZov3swEUjEO0uxzFfDwP
+	 OASeQNK6p90x6sjK8Hi5OosNLukdnvY8E2NSbVpPQBHcHk9TVIOBVgLwL0VmT/sCTL3R+
+	 Roj5HTOd03xYS4umnwdWM4GBQq1SwvbFQEWNPhGdFZpboMppTjngGZiQMgV8MD7xUQx8Y
+	 gai0qjh+e/pFWZM1KkzPxz84mM4cAVo96M11bDlbXr37jyJdjd5cdn+u6PIgqrwOfhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95aFriV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g6+dd/E5";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49CF606A335;
-	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E81606A68E;
+	Tue,  8 Dec 2026 20:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95aFriV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6+dd/E5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796760972;
-	b=EpQQ1sizPDriHjOORMuyTry6vwdSxpD8fQklqUrDoXzBtl1lLM9/QCcoVkUj+vktEKwP
-	 IpqHJf1t8Kk6MFP+uzrE/72hwxQku9Va0pdc1EQd/07OV48oFwQTVdCwYfn8WamXUPYgG
-	 6u7ZKIJjPckWr2wuv90tuAu2cOnfivPQiyDphLtJ62pS7lfpAW86yJpEfAk8QLlmi3VES
-	 8p32xX8qqNE5L6zfilAVStsiYKE9Eb6fkbCGMA86fs3cJ4DA3A1n4b92dFe0Y+QVlEKTw
-	 XtPUNsT/VGmTJGhTImlRDlzo4xV7q7uHofHidECq1kHTKYGHyZ9k2dRwAKlvt+90kaQ==
+	t=1796760973;
+	b=XRUs0ZJ6+qD7VSg1sHDQc6xeXtJkuBBFW8t6QsF3WiS5fnA0qhfpxlhSs5XSnX5CKkK0
+	 Onthk1ld66cxCy33BbAkSdoglnx/P93AdzBqLlQD4wH5o+kXmIaTXIAcIBxTz1wHQMJkP
+	 MS/vglfTCpBrAquzjXwBUyeDoXrx6rDrBluvf2kODmkLRnnIHqV3PrSWodZlC8Tnmh7Rx
+	 ihNjXu1PqinxpOi9o6/SiY/QPDgcT7ANfFle7GKxs6D+t6ALuTH36uwpmUyVsnH/MCLXF
+	 ZKhHZcGpNK8TqA8GZwimxnF0ezPS6GivRmwIaMv1KYH/ND77fNgqjcPstp9s/KWhhYw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796760972;
+	c=relaxed/relaxed; t=1796760973;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
-	b=Cv1hFnlk6UnKwrmIfBXvBcCmxMwm3yxCeHUM/64K/UetklDlPA2/lt6/vu0gGdRCs0Ya
-	 xzIx2JjwE4w7wYxAeR9+Fr1iQLdm/S9YMJ4wR0OJODXpCxp+mq9ZkyK1Es34ZKzZ0RGLK
-	 JSGULViOEyigoZ/zcMgFugteLme7DHJHArVsnNC+uST0RRF0/jOQtOn/j4kxs1WZgrWqC
-	 52DpZWQNQRY/r47nC2nrdP+BFc9F2g7X44IxOuS5FtWWp73PuzRB0Im9I42THXgv4LwRH
-	 K3U8mXSsgR6LYl2hb8xhVVuAuncozyDUWd887OCasv9NrpJvtXCaQOIO+vH/J8+99Ow==
+	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
+	b=s3MNFhwV+t+F79cgFDoWjC/7FHyoNsfUZ1At+zYlX2f9Mj2vvZEi891P58wLEqK4yloI
+	 nUXzBkBmgjnVpcxd04OxkpSwibf/bs6Qspx79zGaXM0r7tBK4WYAYn7p/kIhta2sKNgw7
+	 PqyPSfzIYSEt72546vfE7C0Annj7aJ4vtxDijyh+1IZloK5qRWxUwxF/7zDCWRHhj2Yk0
+	 p/REbR7axmXV1+P+693GMCla2Cm3sVpbLbAZmgy5A7fV4ZpYvfGj5XZeTrA2YsvPrhhD/
+	 qVEfCzPQGcM8yibYsu5+DqL7u45Ah6aiiJMNCe5FnXD3ImAH97a8SGrhHwNhrlgS3pA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 060171F00A06;
-	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CC7561F00A04;
+	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760972;
-	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
+	s=k20260515; t=1796760973;
+	bh=XpLqPl9Eqi3WMB5Nb2p882A34fNqjPwde8sBUOx2J40=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a95aFriVQ4jxF2KhZTpRhJNIoRarumCyojtnsaT1Yn6oWVLsdpEI1DFmjtiayqIPM
-	 shZj8mlJVh3XN9EzlnVgPLHe9LGs7jujxdiI3RSxKp02WpU401yn8ETMUT4m7un8Cz
-	 A92K2QbCmI3t4MHFV1PQB114Pb6oDGwcPmgNV83KeXWhs1v4o0ul2IvlfzSDyxENiu
-	 D8g7xMK5xL/H1Q/y97HwwKah03Gpkf7CI/jjv0WvdpZhvvRCR7EyqNDMAkwn2M+U3U
-	 5da/enBK/klD8gy0XPvHwTYtr4rFlOjPMmDqyfJQg4gMJCsnqIKPHyC09Q8pJE5zOh
-	 thDmhtMBw13pA==
+	b=g6+dd/E5lFaOeCbNSldY5PK6jYHaJmOhdkyQB+0cVBvlpjwCkGg/YUv3tzaiy7z6v
+	 BquBUHlPOXSACUlwG3wOEYof4zn4MOYrRwFEOY/QWA4HtYgiJCYf7GFvcUJqFqDtHI
+	 g94iadDfQGUbjd/Uc0Zxt+7Qv9zr/ketZdXvYooDzbTymWO35TDre/u2hYHKA08cW2
+	 WHruKwkdqic2cwvKvxR2jDmttGVYCFSvnBHCApRkn8E/D3ZmBOgfzlI2No5mD4zBLG
+	 dlDprHbWb+6/CgLZyNRJVphSPNj5gcdGWJriX0/0pTU7DOVgbac02TC8yx5ryS74ZZ
+	 cDAF9LTRsT1wg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80ED75153B;
+	by lkml.kernel.org (Postfix) with ESMTP id 53EEA51537;
 	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 08 Dec 2026 20:16:10 +0000
-Subject: [PATCH net-next 3/4] net: bridge: switchdev: process deferred
- events before deletion replay
+Date: Tue, 08 Dec 2026 20:16:09 +0000
+Subject: [PATCH net-next 2/4] net: bridge: switchdev: replay the whole MDB
+ of a port
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mdb-pair-v1-3-eb19e70f21de@wizle.tech>
+Message-Id: <20261208-mdb-pair-v1-2-eb19e70f21de@wizle.tech>
 References: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 In-Reply-To: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 To: netdev@vger.kernel.org
@@ -100,11 +100,11 @@ Cc: "David S. Miller" <davem@davemloft.net>,
  bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=2311;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=1637;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=sRDxAuODMf2AY1kn9QSVzDJ3eaRtGVfWX+uQsI344QQ=;
- b=83KTvbyTSpGKZgCWl7Swtp1dKFzU4ARZ6VAY0bdJzlGTX1T5M+3t4OhYhYTmTzMN/R6yHO5rx
- m9PZgh7aD3MB2aNLo/UOmIbNVz8gBid0gW243fuiGpDL5jugedGEMxD
+ bh=u699dyAbY4cTt/oheCpps7hJDVDsz0SGNaAkOMABaYc=;
+ b=ENUgW447jGMs7XHOb+n6qW8myeCqwP5zYNSk9gWgP+cUWKEIsoWMhUw8XSiJb1NL3kessA2ao
+ 95CxMqAq7xDBgxj/11bX9wdxrjZUveG3jDqncB3tAhV7OJLZcFYPvj+
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
@@ -115,58 +115,47 @@ Content-Transfer-Encoding: 7bit
 
 From: Anatoliy Oleinikov <admin@wizle.tech>
 
-When a port stops offloading the bridge, the bridge replays to it the
-deletions of the FDB, MDB and VLAN objects, and only then processes the
-deferred switchdev events. An MDB addition still in the queue then
-reaches the port after its deletion, and the port keeps the entry. This
-can happen when the port leaves a LAG that stays in the bridge; when it
-leaves the bridge itself, del_nbp() has processed the queue already.
+The replay of the MDB of a port that starts or stops offloading the
+bridge does not run while multicast snooping is disabled, and the replay
+of the deletions stops at the first one that fails. Disabling snooping
+deletes the port groups that are not permanent, but leaves the permanent
+ones and the host joins in switchdev, and a host leave later reaches all
+ports of the bridge. So a port that joins with snooping disabled misses
+additions, and a port that leaves keeps entries that its driver was
+given.
 
-Process the deferred events before the deletions. The replays do not
-queue any themselves.
+Replay the MDB also with snooping disabled. There is nothing to roll
+back on a deletion, so go on past the ones that fail.
 
 Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- net/bridge/br_switchdev.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ net/bridge/br_switchdev.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index b9f653173..5d40d9386 100644
+index 908f11c98..b9f653173 100644
 --- a/net/bridge/br_switchdev.c
 +++ b/net/bridge/br_switchdev.c
-@@ -819,21 +819,22 @@ static void nbp_switchdev_unsync_objs(struct net_bridge_port *p,
- 	struct net_device *br_dev = p->br->dev;
- 	struct net_device *dev = p->dev;
+@@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
  
-+	/* Make sure that the device leaving this bridge has seen all
-+	 * relevant events before it is disassociated, and before the
-+	 * deletions below, which a pending addition must not follow. In
-+	 * the normal case, when the device is directly attached to the
-+	 * bridge, this is covered by del_nbp(). If the association was
-+	 * indirect however, e.g. via a team or bond, and the device is
-+	 * leaving that intermediate device, then the bridge port remains
-+	 * in place.
-+	 */
-+	switchdev_deferred_process();
-+
- 	br_switchdev_fdb_replay(br_dev, ctx, false, atomic_nb);
+ 	br = netdev_priv(br_dev);
  
- 	br_switchdev_mdb_replay(br_dev, dev, ctx, false, blocking_nb, NULL);
- 
- 	br_switchdev_vlan_replay(br_dev, ctx, false, blocking_nb, NULL);
+-	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+-		return 0;
 -
--	/* Make sure that the device leaving this bridge has seen all
--	 * relevant events before it is disassociated. In the normal
--	 * case, when the device is directly attached to the bridge,
--	 * this is covered by del_nbp(). If the association was indirect
--	 * however, e.g. via a team or bond, and the device is leaving
--	 * that intermediate device, then the bridge port remains in
--	 * place.
--	 */
--	switchdev_deferred_process();
- }
- 
- /* Let the bridge know that this port is offloaded, so that it can assign a
+ 	if (adding)
+ 		action = SWITCHDEV_PORT_OBJ_ADD;
+ 	else
+@@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 		err = br_switchdev_mdb_replay_one(nb, dev,
+ 						  SWITCHDEV_OBJ_PORT_MDB(obj),
+ 						  action, ctx, extack);
+-		if (err == -EOPNOTSUPP)
++		/* A deletion has nothing to roll back, so go on with the others */
++		if (err == -EOPNOTSUPP || !adding)
+ 			err = 0;
+ 		if (err)
+ 			goto out_free_mdb;
 
 -- 
 2.39.5
