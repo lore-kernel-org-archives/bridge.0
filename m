@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763281;
-	b=xJx2hDtmnJkMQgKei8wMfOX7VHcaZh2jncCpxVuw+p1fcrRzUzxxuVKXzoO8FGD/8QS3
-	 5xIJMqhiGRH8DMHrJxv6gk0idh7nSAK5TbyQMDR2Cidw9XMDqLTi0sp6jdZ+0e9l+u9Sw
-	 mFIhshRQbiCbTCb+H9+oBeGMs1kS+/exQgkMeHi8g5TaHQfkv923EzIFtYKmh5o5RHN3e
-	 ruJYnlnRoBEnyHO/4wKykpb+VTG/udDab0tx7156G5Zn5HOv4HaPDuF9P5v27ievP6ASY
-	 PQ5pXFIcRS5VfzXkfM/A7bUMGE6otIPi5U2Dwpgr50wC4XBsuttSaacdaGUsc/iYSGA==
+	t=1796778026;
+	b=ZQXetD3Upoe6JaIDTjmVXpNMAPB2pVs32Miv08XuBKVNl6kTO4pJNkF3KC/51Rw5TFa7
+	 cjEt8fLAsFcLj0f6sFfpttboxwkgXpbzcoyTVGjQsqXZ8MVW06I65sDv1EjRl+3dEJu6y
+	 zZyhSiatHB5iGt3GH0SEHirn6yAliLqgNex1zC4cdOthXbzkC/g0Unk6zTPYrRoQnx+cN
+	 F4NxemtNFvnzssJVg5a9RTlyqG+8mKBSMj4jGqCm73E2uIm64pSPqw3BdGkN0SfHieaba
+	 OuRMVFzwka3QHS7tBT1VCKAYjx9nILFgwIhzFruZYTqEpvxNt31qlKA/LObpRiIpqdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-	b=JvvM6HJy2JOKbAu8HN09o877LC5WmoxzXp4w5ZJ7IjgT4zWMNyVrc0f9nJF5oB9z8l0x
-	 x+rnt4W0nWlCpOHFIaAbmA1onHwfcKos4JO7AkPI8X31kHV1bHXratYn7qn+7oQlQO/3Q
-	 Rvf+dWYWJTwSfb/t+lAopRUb29WMvDDfhJVHHWeWfe+nyyzYYaXDDtHpJ9L5wu5I8mr26
-	 XkaFxOCURTUgyOHsvOKph1kKU/oaiMmk0n3nEZhuIbGMQHmQJ6cNEqddzWjzGJ21D/TMT
-	 eXb2evp311JxMrqodZOFQu5uG0j8SJ+1QIWqtlEjwtxcJy4ETI11QgvIXy9EHuzjzww==
+	bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
+	b=fHvR0ZtFtyHpcEF6PpHEeo1WVJ0emtpvvSpTGBWghgEGyksvLEqtUxJ9q7sRrrY9ZuT7
+	 CN1WUrWY1Dh6QZEkOWJ/bWbRcLQ460i98yLHXpswevhdFH3Ea6VzQQjAe6QyjKlojVr5I
+	 fH6C8FtexmzUluBa6An+7ois2+J5afey/yJJmGF7lQvyWW2KObKaE7YyL5TH9yfi24cEH
+	 0stLrxBkpfvHTwAMuHSKbbok64/RV/bMx9IrGh1AzJIkcL8dg2BOx5p4kja/8cc7nCnmz
+	 pbjZ8ssZk/kJKbPm222bZf2UkESU1L2eIXVXBpnNGyVwjv5lJCbnJFwMzF4xRoGdXgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLfRX5hH;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxoQ892P;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D32606A32F
-	for <bridge@lists.linux.dev>; Tue,  8 Dec 2026 20:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D32606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE011606A68C
+	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 01:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE011606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLfRX5hH
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e6287f7ccso1565881cf.2
-        for <bridge@lists.linux.dev>; Tue, 08 Dec 2026 12:54:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxoQ892P
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso512735eec.0
+        for <bridge@lists.linux.dev>; Tue, 08 Dec 2026 17:00:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763279; x=1797368079; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796778025; x=1797382825; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-        b=dLfRX5hHEN1lkLilzNQo9yif5E8NjVzSujRLwAA8/KZFyhwPE4w6MPJ5tB7bSKGXN4
-         mcrCKGI79Ze/tapwJ9b61HuEXqpIUz8OejTSQoXhb8srvFHBXGeFd6SiClwbAcbkQFE+
-         a8tefrV7evpv1fUGPfYbDvQqpSzYjNZaJyw8Ewg+Vwj6OtzHdsL3H0euNjApjSsylX0N
-         +nUByfOLs8mH2lUTTRsxjs38/ZvDOrIB++VsUHii47sjwoZZv4991unAkilemwacj0kw
-         Ey9YJG7MQdNfAilT1K98Q8yOfnSwYSInPM5fuGg9+Owlh3/laIsMkRZuE/NFldutMfN2
-         QvMQ==
+        bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
+        b=fxoQ892Pq9XEyK6/K0bR0kGWTZhxJHvpAQEsEV76ZhAz1fU/jBAAiD6Hy8+0sz1f28
+         MtDl8s4fizKXpA2/nk2Ay6obCs7a3C7G1tdMKp9wGiULOPv6TusDUdW43GY5knv0lgnQ
+         rkxfUjWSwEfQxSe9OUDjx8iCy/1o+0Zz8WPW6fVbZT/63jSOx1jJazwwBE6exIj6C8ly
+         vOFYqce2Tr1SMK/3VUskmi/6p/eHf9XKuOid97619JUX99e7VSBLI0D/eE8mzhN6CS6b
+         ViHjybagwUFGpDb/8ZhnSkl/HTMi2tFAgWQF80VJjr7X9OuU5zvIzI14dx5pM3PDM3On
+         l8/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763279; x=1797368079;
+        d=1e100.net; s=20260707; t=1796778025; x=1797382825;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VXzg2dNm2WJDn1qKFcaBop2s+KZ0rvIbQ5fBQj/1Pac=;
-        b=KA8Q+oP6gWce2865VX26awV+xt8ll2aGDq1jjV4b0hA8KgvqrKoXdX6JeBdL4sb4Qb
-         1GScd9QV+8spT1bjU8qVtdA11EoNyMzy4aVO7EwuEarydk/UT35l57fpnJPyH0KXpvvO
-         SZsjEXeCvTf9q04kCmTH0GogkSwevgReb726f31l/oPqb0GbsiyojJUZ9jNn+UjrpRL8
-         LGZbUyKmretNMrVM6i6hjPEgxe7aGt1l1KbuK39GgUEhFLYsgu6Gh93ni7TMkx9vxxFx
-         sJsVGeBkk5G9+M7shewzrlvitneTYqqTK56hWYxBfPS7TFeoEsRmwd2Ua3oegUUMl1rZ
-         KUoA==
-X-Forwarded-Encrypted: i=1; AL+hErFyF3UNGFFumqBdxOr1blROmNqmuGgOpKWwXwm/s8tVJRwWJakqfgCJ4nh2MYjNp25IE/vXcWI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9tVlB7+sRd4RGYx/RWBI7pXVgeGC15ZiE2B2oLGnz+jbUxaz33
-	+0/6Ak/R3ybZo63m8QW/3QprQNGML8yudHPwCxn52uTyNqIXMcqJ7YsD
-X-Gm-Gg: AZFdTZcISq7IoCYRwAkAnvHAgtiU482YpknEYu9qXry24/pZePZQ5liOwEAFnAkA3cC
-	cM8LWhkn9Qll8H5rKxJqqXG0h56KR2tS9bastfbmD/NV/sx09pqLWDkIgRaCYmhAaLXvFzPZy0+
-	Cq/6Lz8KfqWMyEBfNVF4u3D3rt1+D1Ox86/HnFqYwUXoQtGpTHjFXuEQokMdJqFQbVlMyppf0Q3
-	c11VeTmflZ5sop8K3D29WWe8ZTI69tMvn11iLm9gOsMyjkWB6Sjan4drCweOAY1j7F8Az98FcWj
-	LivvD2GZMmE+26aRiWuYKng3Fnvk3WWFkEE5cAjHSpncpZzIiSNKUnu4QN0uKpOKSXtNmvjhaN+
-	YAuLgb8vP+wq5oqM23Nop+dwtOqO5bqIZf5h3YrLwpTF/1+repJzfB0R1Lp00k5waVnDc7AEzcG
-	RDUJStUH2UbmN+jCsz5Pqzd5rAmKk/Rik3PQvnPgUL9kdeO0XJ3QmbF27vhM+AykYl2EfHY4hkS
-	M5FLmCyIud8P1lrYcYX4hfrk8ACfLO7YhTy6Hc1IjVU+ZmIKdt1Kytw2p56mvjiSeexJ7cPjV8r
-	N0d6WlWEOdZYSOeHqiAtIqqlwgYU0KqAr7eTjdReS1Y5Awq3BHZmsZE=
-X-Received: by 2002:ac8:5d04:0:b0:55e:296a:d6df with SMTP id d75a77b69052e-55e7da7cc9amr3778101cf.71.1796763279503;
-        Tue, 08 Dec 2026 12:54:39 -0800 (PST)
-Received: from i4-l-hqh5357-03.ad.psu.edu ([130.203.139.71])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c315f6ebsm3493086d6.27.2026.12.08.12.54.37
+        bh=Z92n30ufiyUzk1caSnW200a+mui7LLqoWOVauvSTEGg=;
+        b=p3+0GJmFU/UAjzy7aj56jJzuoAfl+Hzm+xawTDviSp0TTA3KPcwJDdic8R6+4hSVOm
+         rM+nwk23CryzNj3TGlKDUYsB6hOVuTSupzakJo6gWTqFFfoGxJ5qXf8qQ92aO2MzlBaN
+         APkD/MRjEnXkq39siLWRTTcHlS9DMH2WAQXgFfMmlcT1oXJOi14NWpKXO/i5BUxIEYjU
+         xSHQUrQpEqEIOfs8nFNPyaQmrUjxry+U7bQJrnSo3KtAQHW4ko1Oy38xG2uCgWXP04oK
+         yr3N4jOBVKWpoy5hYuHp80xcwhwt7HqHyhAHSxnkOvIb1DS6H25nw6307YrZSObnkZYU
+         D7yg==
+X-Forwarded-Encrypted: i=1; AL+hErFFr0BAx66TXiYNLw7l6oBWaqkCNrSxbM0iYj6dfwhjwfAEQHe3nZhjsVuKPxzVmZrqrJA2sKQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG9dJi2u22F5MSrUNTbk/rGpYlKXiMKtOT4Iuqhb3QbZJEUvMfi
+	3lYmWlSpIwwZUYZ3ia0k+QRUWEEkYnIU7cAGoT6sdEQM+4LOFiDU0Wsu
+X-Gm-Gg: AZFdTZd60hzAc7pSQ4HcC1rORgOL1hUz0QqF+oG/EgDw+BokE3GI17CyNIZe+Ljb73n
+	rzFg/jowz70RiEpoDdZMRIMZbFZiGw29Bj2WHUqxVtkcxysNWqVIFVBIGuPrD/vRHEhh7CoWhgH
+	tsf+6rHzcokdfSUIIW/Ohwe/WnI7JG0YZC9u7YdQ4fxjQtHLVmZlHj+OXCmhpPsqbUR42wNmKuG
+	gOPTQpBAyMwmFO9j0x793Vv5cmVKnCl6DzY6v7wL2OsIPZ5VKEiVcyeJ2dlhHcyn6zH0WQz3syo
+	w80lL7zZGYVu03XUyqB61Chk2yynr5K0kf03OzA4DaBYkfAAnS3Hqb7FyPbUWY3ZavWuCYoUvC2
+	37g2H+yJloCLmLm2gqXL09/JJlrDX0fvgjdimQeiXFhy9UMm88/XDTAY29zSnSLLWo7/Eh8BL3y
+	SZ/0TwhqHKmbX+vNY7NXg1X7SVw0Ho8sH5mI9uGvt3/HGJLJXOGYLAk1fldB3KBhex4XgGvhW4D
+	cSsTqw6Sye8dW9O3Y+pbal3qcW8Yo0lTzVBqqoi7h0zp6Z72nefKQcxQqGdZUzdGHcXh6pxLFQj
+	cwjusDAZ4ZXnWsJTkHdjuqk+aRSXnzYoN3VJDzX4SogJkYpX4qa2ZUVPh3of/0u0V2xKa1Deyzn
+	MTCIGbgb3l1lE9aFjn5uMJ48vfNd2X4VOJa84E4uKEgs0jA==
+X-Received: by 2002:a05:693c:88d1:20b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389bc5c9809mr1005010eec.32.1796778024911;
+        Tue, 08 Dec 2026 17:00:24 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:2b5b:868d:da64:3608])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm2108314eec.2.2026.12.08.17.00.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:54:38 -0800 (PST)
-From: Dingisoul <dingiso.kernel@gmail.com>
-To: Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	bridge@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Dingisoul <dingiso.kernel@gmail.com>
-Subject: [PATCH net-next] net: bridge: hand the untagged skb back from br_allowed_ingress()
-Date: Tue,  8 Dec 2026 15:54:32 -0500
-Message-ID: <20261208205432.4092884-1-dingiso.kernel@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Tue, 08 Dec 2026 17:00:24 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	David Ahern <dsahern@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	bridge@lists.linux.dev
+Subject: [PATCH iproute2-next] bridge: fdb: do not truncate the brport ifindex on flush
+Date: Tue,  8 Dec 2026 17:00:23 -0800
+Message-ID: <20261209010023.629652-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -104,142 +101,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__allowed_ingress() calls skb_vlan_untag() for frames that carry an
-in-band VLAN tag. skb_vlan_untag() goes through skb_share_check(), which
-clones a shared skb and consumes the original. However, the caller keeps
-using the original skb, whose reference has already been dropped.
+bridge fdb flush keeps the brport ifindex in a short, so an ifindex
+above 32767 is not sent correctly. The kernel hands out ifindexes in
+increasing order, so a host that creates many interfaces gets there.
+With 32768
 
-  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop
-  Write of size 4 at addr ffff888023b21edc by task kpktgend_0/8176
-  Call Trace:
-   sk_skb_reason_drop
-   pktgen_thread_worker
-   kthread
-  Freed by task 8176:
-   kmem_cache_free
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   br_dev_queue_push_xmit
-   br_forward_finish
-   __br_forward
-   br_flood
-   br_dev_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   pktgen_thread_worker
+  # ip link add br0 type bridge
+  # ip link add pa index 32768 master br0 type dummy
+  # ip link add pb index 100 master br0 type dummy
+  # bridge fdb add 02:00:00:00:00:0b dev pb master static
+  # bridge fdb flush dev br0 brport pa static
 
-Pass the skb by reference through br_allowed_ingress() and
-__allowed_ingress().
+leaves the port out of the request and flushes every port, including
+pb; with 65636 it flushes pb instead of pa.
 
-Tested on net-next with the reproducer from the report linked below.
+Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
+it whenever brport is given. Reject a value above INT_MAX, which only
+an "ifN" name can produce.
 
-Fixes: 12464bb8de02 ("bridge: Fix inabillity to retrieve vlan tags when tx offload is disabled")
-Link: https://lore.kernel.org/all/20261208004820.3727920-1-dingiso.kernel@gmail.com/
-Signed-off-by: Dingisoul <dingiso.kernel@gmail.com>
+Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- net/bridge/br_device.c  |  2 +-
- net/bridge/br_input.c   |  2 +-
- net/bridge/br_private.h |  4 ++--
- net/bridge/br_vlan.c    | 10 ++++++----
- 4 files changed, 10 insertions(+), 8 deletions(-)
+Tested in a new netns per row, with one static entry on each of pa and
+pb, then "bridge fdb flush dev br0 brport pa static". Entries left:
 
-diff --git a/net/bridge/br_device.c b/net/bridge/br_device.c
-index 0a1ce9e59..07e188333 100644
---- a/net/bridge/br_device.c
-+++ b/net/bridge/br_device.c
-@@ -65,7 +65,7 @@ netdev_tx_t br_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 	skb_reset_mac_header(skb);
- 	skb_pull(skb, ETH_HLEN);
+  ifindex of pa   before          after
+  32767           pb              pb
+  32768           none            pb
+  65536           pa pb (error)   pb
+  65636           pa              pb
+  2147483647      none            pb
+
+"brport if4294967295" flushed every port before and is refused now.
+
+ bridge/fdb.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/bridge/fdb.c b/bridge/fdb.c
+index 05f093b5..70fc9a57 100644
+--- a/bridge/fdb.c
++++ b/bridge/fdb.c
+@@ -758,7 +758,8 @@ static int fdb_flush(int argc, char **argv)
+ 	};
+ 	unsigned short ndm_state_mask = 0;
+ 	unsigned short ndm_flags_mask = 0;
+-	short vid = -1, brport_ifidx = -1;
++	unsigned int brport_ifidx = 0;
++	short vid = -1;
+ 	char *d = NULL, *brport = NULL;
+ 	unsigned short ndm_flags = 0;
+ 	unsigned short ndm_state = 0;
+@@ -894,7 +895,7 @@ static int fdb_flush(int argc, char **argv)
  
--	if (!br_allowed_ingress(br, br_vlan_group_rcu(br), skb, &state,
-+	if (!br_allowed_ingress(br, br_vlan_group_rcu(br), &skb, &state,
- 				&vlan))
- 		goto out;
- 	vid = vlan ? vlan->vid : 0;
-diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index b5bd9d680..74f8436dd 100644
---- a/net/bridge/br_input.c
-+++ b/net/bridge/br_input.c
-@@ -107,7 +107,7 @@ int br_handle_frame_finish(struct net *net, struct sock *sk, struct sk_buff *skb
+ 	if (brport) {
+ 		brport_ifidx = ll_name_to_index(brport);
+-		if (brport_ifidx == 0) {
++		if (brport_ifidx == 0 || brport_ifidx > INT_MAX) {
+ 			fprintf(stderr, "Cannot find bridge port device \"%s\"\n",
+ 				brport);
+ 			return -1;
+@@ -912,7 +913,7 @@ static int fdb_flush(int argc, char **argv)
  
- 	brmctx = &p->br->multicast_ctx;
- 	pmctx = &p->multicast_ctx;
--	if (!br_allowed_ingress(p->br, nbp_vlan_group_rcu(p), skb, &state,
-+	if (!br_allowed_ingress(p->br, nbp_vlan_group_rcu(p), &skb, &state,
- 				&vlan))
- 		goto out;
- 	vid = vlan ? vlan->vid : 0;
-diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
-index 7b12ba946..f6b8e5799 100644
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -1724,7 +1724,7 @@ br_multicast_ctx_options_equal(const struct net_bridge_mcast *brmctx1,
- /* br_vlan.c */
- #ifdef CONFIG_BRIDGE_VLAN_FILTERING
- bool br_allowed_ingress(const struct net_bridge *br,
--			struct net_bridge_vlan_group *vg, struct sk_buff *skb,
-+			struct net_bridge_vlan_group *vg, struct sk_buff **pskb,
- 			u8 *state, struct net_bridge_vlan **vlan);
- bool br_allowed_egress(struct net_bridge_vlan_group *vg,
- 		       const struct sk_buff *skb);
-@@ -1849,7 +1849,7 @@ static inline u16 br_vlan_flags(const struct net_bridge_vlan *v, u16 pvid)
- #else
- static inline bool br_allowed_ingress(const struct net_bridge *br,
- 				      struct net_bridge_vlan_group *vg,
--				      struct sk_buff *skb,
-+				      struct sk_buff **pskb,
- 				      u8 *state,
- 				      struct net_bridge_vlan **vlan)
- 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index 43ca46a5b..f88b8c0d4 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -577,10 +577,11 @@ struct sk_buff *br_handle_vlan(struct net_bridge *br,
- /* Called under RCU */
- static bool __allowed_ingress(const struct net_bridge *br,
- 			      struct net_bridge_vlan_group *vg,
--			      struct sk_buff *skb, u8 *state,
-+			      struct sk_buff **pskb, u8 *state,
- 			      struct net_bridge_vlan **vlan)
- {
- 	struct pcpu_sw_netstats *stats;
-+	struct sk_buff *skb = *pskb;
- 	struct net_bridge_vlan *v;
- 	bool tagged;
- 	u16 vid;
-@@ -663,6 +664,7 @@ static bool __allowed_ingress(const struct net_bridge *br,
- 	}
- 
- 	*vlan = v;
-+	*pskb = skb;
- 
- 	return true;
- 
-@@ -672,7 +674,7 @@ static bool __allowed_ingress(const struct net_bridge *br,
- }
- 
- bool br_allowed_ingress(const struct net_bridge *br,
--			struct net_bridge_vlan_group *vg, struct sk_buff *skb,
-+			struct net_bridge_vlan_group *vg, struct sk_buff **pskb,
- 			u8 *state, struct net_bridge_vlan **vlan)
- {
- 	/* If VLAN filtering is disabled on the bridge, all packets are
-@@ -680,11 +682,11 @@ bool br_allowed_ingress(const struct net_bridge *br,
- 	 */
- 	*vlan = NULL;
- 	if (!br_opt_get(br, BROPT_VLAN_ENABLED)) {
--		BR_INPUT_SKB_CB(skb)->vlan_filtered = false;
-+		BR_INPUT_SKB_CB(*pskb)->vlan_filtered = false;
- 		return true;
- 	}
- 
--	return __allowed_ingress(br, vg, skb, state, vlan);
-+	return __allowed_ingress(br, vg, pskb, state, vlan);
- }
- 
- /* Called under RCU. */
+ 	req.ndm.ndm_flags = ndm_flags;
+ 	req.ndm.ndm_state = ndm_state;
+-	if (brport_ifidx > -1)
++	if (brport)
+ 		addattr32(&req.n, sizeof(req), NDA_IFINDEX, brport_ifidx);
+ 	if (vid > -1)
+ 		addattr16(&req.n, sizeof(req), NDA_VLAN, vid);
 -- 
-2.43.0
+2.56.0
 
