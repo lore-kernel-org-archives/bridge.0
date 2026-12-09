@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796792928;
-	b=fbeiwVvppm+mcitlyEBENkhfYarmLKQRUvoNZKY326b+AzFLg62Je55UmFUzoFI3cHG3
-	 S1dVRaDZVKUefEG+zE+AlxMLAgMaHGF1bTP6kjAi/Gqp3GqbzgaDLIaQ+mcULamtKVRnc
-	 eZ8tbFBey9Ld3h3VsVSGk19SpREnqNcm9uF+X0Wh7gC8bxjRHwZgD5rlLB4fDyakf+SCI
-	 gvbdnK9oK2OFVkVfHPAXiylpe0qYzSUUOOLSFcda20zde4lwgXC9xj4g+G4VtHW6uF4iF
-	 Ib7zz17rd0dxrdqY8PtUXduHZOCVVMiSjui8tmo4uUcJ5dAfoV6M6U+l0IlZdN4mk2A==
+	t=1796810542;
+	b=Q/0evinTyekEoYz/XWM4tfQpeQSF5pYVkbSGuqwnhBezooIESjeuX9OIPXzrBir2FGFx
+	 Ua/JFNW+cis5uzNrX6suil8w3QhkDGO5gNLHlZKv+F/PtDePQXsHvxaqcHGEa+AYrQlVK
+	 /y0Cl1P/87I3sH/HZjQmmN+OjcYqgVzX+IZgzjfdyPgFn8I5QbkibZ9SuAJz1BXLdIkQQ
+	 cYoHSFa5uLKSOy07kuxUfupURduUUegSUswmBAdCg/6WfiBjAu71UiMTMfS6IzlTBCTi/
+	 WHypgzIB4bMNEgI26hL8GG8EcFOXspGx3D8svw8OKpu8t4M/9i1pSqQFPoteHtkjR5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796792928;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=ksd3sW/HL/2ZvryHddO/xc8dt9doWkppHVWJmximGTU=;
-	b=gqMMf3dkjaD1UUH9CkzoAq5kxwMegK1h8+snugnON29qieVwSMhI5lDxbyfFrDv4ECMj
-	 Al3DkweDujWdm9xF1yZAvrEgBbBF9WnXz65StqL6P+oEHc9zX1hNskjujnJyncAD1ZDRP
-	 9KqSWtiDfxXc6J3m65+13uOllqt2DdGGDgpS61oZLl53YKYwWq2pX6SjKZh2LhFgR6t2C
-	 ArbfL0LXuKssns0TXTvyT7UbCaD09+9bOAcSP873i0dwTMMlzwrKsWJSwGftyOWwn28sm
-	 8jdfoOcH+1SmX/8XpH8i+XeaC8Vjutml7w1kp1bmbGq2AJkOKqRtUEqoYb/oQ/oZR6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iORz/2Y8Ag+bHntE2SA/eHxiOG0+x/jJ9wC+Ae1kjhA=;
+	b=JgIPAUQEQymp3HTRGGBvEE7N9BGhEeLKOtFxTFk0/22cipPLypQmaLaVHNPMydiqWOE+
+	 eTVApTb9j13xp8h/16ZN5DV0Kn8shn4h1wTiNiyiAMJFbz+/L+QZekS6HtohFs18fQ3Ta
+	 x1OaKN204D8FsMOaJeokKdjjIQOT9PzAM5lSNwlKH4kTlxwZNC95ggx8SZC/k8kMFKGKO
+	 tLHh0MLDcQTVKVg3SNbDCOhysgAJVGdFPqBQJBklKB3MC/8xmUmoZVYCLNZS1JajwcoRZ
+	 JZNstv8v9Ycq7fyjism6mOczAulnGW7GJOK2g0CMKyHg2oaIxpxJ/A4x0OU2E0kWAvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=oJWjsyOb;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE39606A32D
-	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 05:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE39606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-862a1dbb516so103385a34.0
-        for <bridge@lists.linux.dev>; Tue, 08 Dec 2026 21:08:47 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE53C606A31D
+	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 10:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE53C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=oJWjsyOb
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492f0a1b685so659319f8f.0
+        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 02:02:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1796810540; x=1797415340; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iORz/2Y8Ag+bHntE2SA/eHxiOG0+x/jJ9wC+Ae1kjhA=;
+        b=oJWjsyObWG8vGbQ4mb/W9mvWPhIdu3sAeG7tIh6z5LSda9IKDzArhWx63QWuLdFviq
+         G1lS1x/iLsSp7pCmiW9pXTuHx6sSjaAUtGLJr7ZLdoy+C+XvOXw96AyV2zw2p12X+18I
+         WNdfdX8Gzt9vmSFSE5HiksnyVqbk0T3H1Wu6ESm4Hfo2qq//a/QZY6zCO7BOOk1wkKid
+         qCeYiF8r/+jEhPWTxRR7YaoJDJqQlFiRo6GEEelJQ/5SSYUNk8EK5afc1HKh+uf2utQ5
+         3SHOh3BxnXThnJ6sNhdkvMcKRo0NKRYnNOCM7Uwv8tLRxgCJD3qv93gTTycFXLexBBsu
+         zq7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796792926; x=1797397726;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :in-reply-to:date:mime-version:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ksd3sW/HL/2ZvryHddO/xc8dt9doWkppHVWJmximGTU=;
-        b=mGiClPQBmchH/8i48032mqnOE39HMCZW2oSygx6nX2st7bEfOIzMVAqZ7ZusWWG/Xz
-         DSCxelsStl03rGGk/rE+iicarWeKB/HlmOtHUiFB/yx/Olt/C4Jmyl46YQwAnXvzz6W0
-         Fv+3NU6Zg0wj5O71Y/2t1oLE+nwAjDvGxC/i9iU+J9rJxAF01WjSR7MaSLDtI925ASR5
-         Aj8jSsreaS+oDiqt0CSGBXmTR3rNNgS14v9+RlKKZtoG0aNrswqMp79qDKT9DtWmA1fm
-         XNNCLlMs83d5TCTakFJ/DyBXlJfYyNOmej5IgI77OaOi7tc+gT2wc1fg+1+llkBh8tIf
-         oiFg==
-X-Forwarded-Encrypted: i=1; AL+hErH8D+LVnnJkG9+W9TtsNk+rWOdp+h9Nx/rOiIP8cqTZvd27XnQ1YvU6R41hVy/QngrSNGRZlUk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHS2R0AiCsSAHWm6TVM8q+dbGbbsrduModV5X7d6DpDR83tBvcj
-	ygfI+p+Gx6Qyqqyr4szL73N0X/c0NCubAFo/nMmdxZTM/5anXdfZd/xPUv4XFgonKjp9w3AIcTY
-	cCcJ8na4opmqaSoHiqXrzJ9vCJcmIMuAuRT4d4PMlDE2w0LjqIObdTWQas10=
+        d=1e100.net; s=20260707; t=1796810540; x=1797415340;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iORz/2Y8Ag+bHntE2SA/eHxiOG0+x/jJ9wC+Ae1kjhA=;
+        b=uBxrEp4atDmyNqPAlNQy79HjE7IeAlRkfvFI3HlA6FAz654gJxBCi8hNQ2TRR1Br/h
+         MtbLDdTDcK1XPGFFOzZV49a8LhnmMoZiS9xpmupH2eeqrRneuyuSGSuXGq4WYZIvNUGc
+         rTJu3FZ3dhtbDESxqDKC0mkukFKRcNhMvCsmOJ2rYcQnyoV1+41yXRXT9A0ZHZzseZUa
+         /WojEEjgHMKCzwhwxrLBxbfUvtsCTBlquBGGHETaV+CO2WDrUBN2BJph05pndyLSLuIk
+         o6LfcPU6S4fBfBqCQi7UtHHaGGd2F1oldC3daYtCeM59t18Us/rwuPmAwQOrweEPiAYo
+         CCNA==
+X-Forwarded-Encrypted: i=1; AL+hErFLRcjR8vBK5abPpjS8ZFzJdenpFIcDicbhEPMjkdFIzF/rmXnfr756t9Q7VoDternJwkkH8L4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGn7e88bMG1vlfn1xUEH2GS7k2qhRcvxuor0rHwCgcvKEFUnZU0
+	cv3FcEP8hKT49qGOak2AGoVKU1Mb6UQ0BIkqd43mirYkKOH8yVwuBm9WvOzTOxQHRD4=
+X-Gm-Gg: AZFdTZfnpo9GGZEhKNHcoO7df8upUxrWCCTw07GwB8vRQ20mJxxDF84UZd6AiUyFu0X
+	PQ3a+LrNgQCPo5tbX0BuatS9Pw2pKFXR8PkSJlBDPJiaP0GKWHm//4ZNkK00qo4/i1173Ignsvs
+	YqcrUwQ/YCiHfEI7RSqo/vwtUC43sx5jGUbVgiQkXKpTUkgqhtgWYhHxmGnzXMIUg67ts6fe7dV
+	VNr2ICPj8DH1N/x6ismpy3Qo0WMUJpHADVQIEpjwha0Ih0rUVLh77P9t4lDl406fUu93zFF0rpO
+	NDNIEjqCAoSPtJhplsIUKRjNgve+7hbx2GlG2Ni+v+TDm9maGzooXgbqrydNGVNbEcx/V0RSbC4
+	PIj4gLMm/BgrUbSfFCJUv1UbPi7G4TEneIde+Qicu4zTrdhObIk6Y1wwbxu5cA8yxCGwghwhUUk
+	GE8Lp/jUtEoFTZnIdtnx7pMMSqpSfqy1sI5v19JtPGACBOyqRp49p8FlcbJi2SvCBM6kktr+lx4
+	FYrsct2cJtxmDWFu3idAuXBnbgTpwGLGtB5OnhyX0Zhr0cY6bEXg5W+5V8fLIB29HvYs6PLfWAW
+	sKuZMqyPTB+vr+xQKefNTLbE+zq+wQWMwtu4nfh8fWPc5+Cufdu4K+Lm9Q==
+X-Received: by 2002:a05:6000:2c04:b0:48d:ed0a:e064 with SMTP id ffacd0b85a97d-4e04b781d3amr4128820f8f.24.1796810539908;
+        Wed, 09 Dec 2026 02:02:19 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0286718easm5304898f8f.29.2026.12.09.02.02.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:02:19 -0800 (PST)
+Message-ID: <11b54a48-6f28-4243-b152-b6dd90f07bae@blackwall.org>
+Date: Wed, 9 Dec 2026 12:02:18 +0200
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -58,414 +92,71 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1527:b0:568:d1f:5824 with SMTP id
- 5614622812f47-57f93fa9863mr1258910b6e.62.1796792926686; Tue, 08 Dec 2026
- 21:08:46 -0800 (PST)
-Date: Tue, 08 Dec 2026 21:08:46 -0800
-In-Reply-To: <6aa95fe1.a211d2ce.1a5198.02af.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b18e25e.c75655e7.1eba5d.0116.GAE@google.com>
-Subject: Re: [syzbot] [arm?] BUG: workqueue lockup in batadv_tt_purge
-From: syzbot <syzbot+61b202fdc410840f0198@syzkaller.appspotmail.com>
-To: a@unstable.cc, antonio@mandelbit.com, b.a.t.m.a.n@lists.open-mesh.org, 
-	bridge@lists.linux.dev, coreteam@netfilter.org, davem@davemloft.net, 
-	dsahern@kernel.org, edumazet@google.com, edumazet@kernel.org, fw@strlen.de, 
-	herbert@gondor.apana.org.au, horms@kernel.org, idosch@nvidia.com, 
-	kuba@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, lkp@intel.com, marek.lindner@mailbox.org, 
-	netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	oe-kbuild-all@lists.linux.dev, omermetekaya0@gmail.com, pabeni@redhat.com, 
-	pablo@netfilter.org, phil@nwl.cc, razor@blackwall.org, 
-	steffen.klassert@secunet.com, sven@narber.de, sven@narfation.org, 
-	sw@simonwunderlich.de, syzkaller-bugs@googlegroups.com, willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: bridge: hand the untagged skb back from
+ br_allowed_ingress()
+To: Dingisoul <dingiso.kernel@gmail.com>, Ido Schimmel <idosch@nvidia.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, bridge@lists.linux.dev,
+ netdev@vger.kernel.org
+References: <20261208205432.4092884-1-dingiso.kernel@gmail.com>
+Content-Language: en-US, bg
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261208205432.4092884-1-dingiso.kernel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-syzbot has found a reproducer for the following issue on:
+On 08/12/2026 22:54, Dingisoul wrote:
+> __allowed_ingress() calls skb_vlan_untag() for frames that carry an
+> in-band VLAN tag. skb_vlan_untag() goes through skb_share_check(), which
+> clones a shared skb and consumes the original. However, the caller keeps
+> using the original skb, whose reference has already been dropped.
+> 
+>    BUG: KASAN: slab-use-after-free in sk_skb_reason_drop
+>    Write of size 4 at addr ffff888023b21edc by task kpktgend_0/8176
+>    Call Trace:
+>     sk_skb_reason_drop
+>     pktgen_thread_worker
+>     kthread
+>    Freed by task 8176:
+>     kmem_cache_free
+>     dummy_xmit
+>     dev_hard_start_xmit
+>     __dev_queue_xmit
+>     br_dev_queue_push_xmit
+>     br_forward_finish
+>     __br_forward
+>     br_flood
+>     br_dev_xmit
+>     dev_hard_start_xmit
+>     __dev_queue_xmit
+>     pktgen_thread_worker
+> 
+> Pass the skb by reference through br_allowed_ingress() and
+> __allowed_ingress().
+> 
+> Tested on net-next with the reproducer from the report linked below.
+> 
+> Fixes: 12464bb8de02 ("bridge: Fix inabillity to retrieve vlan tags when tx offload is disabled")
+> Link: https://lore.kernel.org/all/20261208004820.3727920-1-dingiso.kernel@gmail.com/
+> Signed-off-by: Dingisoul <dingiso.kernel@gmail.com>
+> ---
+>   net/bridge/br_device.c  |  2 +-
+>   net/bridge/br_input.c   |  2 +-
+>   net/bridge/br_private.h |  4 ++--
+>   net/bridge/br_vlan.c    | 10 ++++++----
+>   4 files changed, 10 insertions(+), 8 deletions(-)
+> 
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux=
-.git for-kernelci
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D178583d5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3D17a56a55036ef4a=
-c
-dashboard link: https://syzkaller.appspot.com/bug?extid=3D61b202fdc410840f0=
-198
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=3D1724687d58000=
-0
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D1035441d580000
+The patch looks good, the trace in the commit message is useless in this form.
+Also the sign off should use your full name, I'm not sure if just one name is
+enough.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/e592b7e2107f/disk-=
-9c9253b2.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/194ce61e5e54/vmlinux-=
-9c9253b2.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/17c20f101264/Ima=
-ge-9c9253b2.gz.xz
+For the patch
+Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+61b202fdc410840f0198@syzkaller.appspotmail.com
+Thanks,
+  Nik
 
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-BUG: workqueue lockup - pool cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 stuck f=
-or 47s!
-Showing busy workqueues and worker pools:
-workqueue events: flags=3D0x100
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D15 refcnt=3D16
-    in-flight: 4819:nsim_fib_event_work for 61s ,4348:nsim_fib_event_work f=
-or 64s ,10:nsim_fib_event_work for 62s ,880:nsim_fib_event_work for 61s ,11=
-:reg_todo for 1s
-    pending: 5*nsim_dev_hwstats_traffic_work, drm_fb_helper_damage_work, vm=
-stat_shepherd, psi_avgs_work, rht_deferred_worker, pcpu_balance_workfn
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    in-flight: 27:switchdev_deferred_process_work for 64s
-workqueue events_unbound: flags=3D0x2
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D16 refcnt=3D17
-    in-flight: 3064:cfg80211_wiphy_work for 63s cfg80211_wiphy_work ,50:cfg=
-80211_wiphy_work for 63s cfg80211_wiphy_work ,42:cfg80211_wiphy_work for 59=
-s cfg80211_wiphy_work ,3490:nsim_dev_trap_report_work for 6s ,63:nsim_dev_t=
-rap_report_work for 6s ,3189:cfg80211_wiphy_work for 62s cfg80211_wiphy_wor=
-k ,478:call_usermodehelper_exec_work for 59s
-    pending: nsim_dev_trap_report_work, toggle_allocation_gate, 2*nsim_dev_=
-trap_report_work, flush_memcg_stats_dwork
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D5 refcnt=3D6
-    in-flight: 533:cfg80211_wiphy_work for 63s cfg80211_wiphy_work ,624:cfg=
-80211_wiphy_work for 57s cfg80211_wiphy_work ,437:linkwatch_event for 62s
-workqueue events_power_efficient: flags=3D0x82
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D8 refcnt=3D9
-    in-flight: 14:gc_worker for 3s
-    pending: wg_ratelimiter_gc_entries, fb_flashcursor, 3*neigh_periodic_wo=
-rk, do_cache_clean, neigh_periodic_work
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: reg_check_chans_work
-workqueue events_dfl_long: flags=3D0x2
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D5 refcnt=3D6
-    pending: 5*defense_work_handler
-workqueue mm_percpu_wq: flags=3D0x108
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: vmstat_update
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: vmstat_update
-workqueue writeback: flags=3D0x4a
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    in-flight: 4905:wb_workfn for 36s
-workqueue kblockd: flags=3D0x118
-  pwq 3: cpus=3D0 node=3D0 flags=3D0x0 nice=3D-20 active=3D1 refcnt=3D2
-    pending: blk_mq_timeout_work
-workqueue mld: flags=3D0x40108
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D157
-    pending: mld_ifc_work
-    inactive: 4*mld_ifc_work, mld_dad_work, 3*mld_ifc_work, 4*mld_dad_work,=
- mld_ifc_work, mld_dad_work, 3*mld_ifc_work, mld_dad_work, mld_ifc_work, ml=
-d_dad_work, mld_ifc_work, mld_dad_work, mld_ifc_work, 2*mld_dad_work, 6*mld=
-_ifc_work, mld_dad_work, 2*mld_ifc_work, mld_dad_work, mld_ifc_work, mld_da=
-d_work, 2*mld_ifc_work, mld_dad_work, 4*mld_ifc_work, mld_dad_work, 5*mld_i=
-fc_work, mld_dad_work, 16*mld_ifc_work, mld_dad_work, 2*mld_ifc_work, mld_d=
-ad_work, mld_ifc_work, mld_dad_work, mld_ifc_work, mld_dad_work, 5*mld_ifc_=
-work, mld_dad_work, 4*mld_ifc_work, mld_dad_work, mld_ifc_work, mld_dad_wor=
-k, 6*mld_ifc_work, mld_dad_work, 12*mld_ifc_work, mld_dad_work, 2*mld_ifc_w=
-ork, mld_dad_work, 5*mld_ifc_work, 2*mld_dad_work, 10*mld_ifc_work, mld_dad=
-_work, 9*mld_ifc_work, mld_dad_work, 5*mld_ifc_work, mld_dad_work, 4*mld_if=
-c_work, mld_dad_work, mld_ifc_work, mld_dad_work, 3*mld_ifc_work
-workqueue ipv6_addrconf: flags=3D0x6000a
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D424
-    in-flight: 666:addrconf_dad_work for 62s
-    inactive: 420*addrconf_dad_work
-workqueue bat_events: flags=3D0x6000a
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D45 MAYDAY
-    in-flight: 2872(RESCUER):batadv_tt_purge for 17s
-    inactive: batadv_tt_purge, batadv_mcast_mla_update, batadv_tt_purge, 3*=
-batadv_mcast_mla_update, 4*batadv_purge_orig, 3*batadv_iv_send_outstanding_=
-bat_ogm_packet, batadv_mcast_mla_update, 6*batadv_iv_send_outstanding_bat_o=
-gm_packet, batadv_purge_orig, 6*batadv_iv_send_outstanding_bat_ogm_packet, =
-batadv_dat_purge, batadv_bla_periodic_work, batadv_dat_purge, batadv_bla_pe=
-riodic_work, batadv_dat_purge, batadv_bla_periodic_work, batadv_dat_purge, =
-batadv_bla_periodic_work, batadv_dat_purge, batadv_bla_periodic_work, 2*bat=
-adv_tt_purge
-workqueue udp_tunnel_nic: flags=3D0x20002
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D6
-    pending: udp_tunnel_nic_device_sync_work
-    inactive: 2*udp_tunnel_nic_device_sync_work
-workqueue wg-crypt-wg0: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg1: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg1: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_decrypt_worker, wg_packet_encry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg2: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-kex-wg2: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_send_worker
-workqueue wg-crypt-wg2: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker, wg_packet_decry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker
-workqueue wg-kex-wg0: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-kex-wg0: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_send_worker
-workqueue wg-crypt-wg0: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker, wg_packet_decry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-crypt-wg0: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg1: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg1: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker, wg_packet_=
-tx_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg1: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg1: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker, wg_packet_=
-tx_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg2: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg2: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker, wg_packet_decry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker
-workqueue wg-kex-wg2: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-kex-wg2: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    in-flight: 13:wg_packet_handshake_send_worker for 0s
-workqueue wg-crypt-wg2: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg0: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_send_worker
-workqueue wg-crypt-wg0: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_decrypt_worker, wg_packet_encrypt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg1: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg1: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg2: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_send_worker
-workqueue wg-crypt-wg2: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker, wg_packet_decry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker
-workqueue wg-crypt-wg0: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_tx_worker, wg_packet_encrypt_worker, wg_packet_decry=
-pt_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg1: flags=3D0x6
-  pwq 8: cpus=3D0-1 flags=3D0x6 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_send_worker
-workqueue wg-crypt-wg1: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D3 refcnt=3D4
-    pending: wg_packet_encrypt_worker, wg_packet_decrypt_worker, wg_packet_=
-tx_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-workqueue wg-kex-wg2: flags=3D0x124
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_handshake_receive_worker
-workqueue wg-crypt-wg2: flags=3D0x128
-  pwq 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 active=3D2 refcnt=3D3
-    pending: wg_packet_encrypt_worker, wg_packet_tx_worker
-  pwq 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 active=3D1 refcnt=3D2
-    pending: wg_packet_encrypt_worker
-pool 2: cpus=3D0 node=3D0 flags=3D0x0 nice=3D0 hung=3D1s workers=3D9 idle: =
-4826 4836 4835 4834
-pool 6: cpus=3D1 node=3D0 flags=3D0x2 nice=3D0 hung=3D47s workers=3D4 manag=
-er: 4829 idle: 881 25
-pool 8: cpus=3D0-1 flags=3D0x6 nice=3D0 hung=3D0s workers=3D15 manager: 490=
-7
-Showing backtraces of busy workers in stalled worker pools:
-pool 6: no worker in running state, cpu=3D1 is busy (nr_workers=3D4 nr_idle=
-=3D2)
-The pool might have trouble waking an idle worker.
-Backtrace of last woken worker:
-task:kworker/1:2     state:R  running task     stack:0     pid:881   tgid:8=
-81   ppid:2      task_flags:0x4208060 flags:0x00000010
-Workqueue:  0x0 (wg-crypt-wg0)
-Call trace:
- __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x13c/0x20c kernel/sched/core.c:7529
- worker_thread+0x924/0xbd0 kernel/workqueue.c:3676
- kthread+0x304/0x3d4 kernel/kthread.c:436
- ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
-Sending NMI from CPU 0 to CPUs 1:
-NMI backtrace for cpu 1
-CPU: 1 UID: 0 PID: 2872 Comm: kworker/R-bat_e Not tainted syzkaller #0 PREE=
-MPT=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 11/06/2026
-Workqueue: bat_events batadv_tt_purge
-pstate: 63400005 (nZCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=3D--)
-pc : find_stack lib/stackdepot.c:609 [inline]
-pc : stack_depot_save_flags+0x1b0/0x8dc lib/stackdepot.c:676
-lr : stack_depot_save_flags+0x44/0x8dc lib/stackdepot.c:667
-sp : ffff80008f967170
-x29: ffff80008f967190 x28: 000000007e85e860 x27: 0000000000000800
-x26: ffff0000cd385880 x25: ffff0000e24c0680 x24: 0000000000000011
-x23: 00000000ffffffff x22: 0000000000000820 x21: ffff0001a36dc600
-x20: ffff80008f9671f0 x19: 0000000000000001 x18: ffff8001235c3000
-x17: ffff0001ace733c7 x16: ffff0000cd385894 x15: 0000000000000001
-x14: 00000000ffff8000 x13: 000000004fdaac5b x12: 000000007687194a
-x11: 00000000e6cdba7d x10: 0000000000000102 x9 : 000000000005e860
-x8 : ffff0001a30f4000 x7 : 0000000000000000 x6 : 000000000000003f
-x5 : 0000000000000040 x4 : 0000000000000008 x3 : 0000000000000001
-x2 : 0000000000000820 x1 : 000000000000001c x0 : 0000000000000000
-Call trace:
- find_stack lib/stackdepot.c:609 [inline] (P)
- stack_depot_save_flags+0x1b0/0x8dc lib/stackdepot.c:676 (P)
- kasan_save_stack mm/kasan/common.c:58 [inline]
- kasan_save_track+0x54/0x84 mm/kasan/common.c:79
- kasan_save_alloc_info+0x40/0x50 mm/kasan/generic.c:585
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x70/0x88 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_noprof+0x268/0x5d4 mm/slub.c:5047
- __skb_ext_alloc+0x28/0xa4 net/core/skbuff.c:7315
- skb_ext_add+0x114/0x728 net/core/skbuff.c:7419
- nf_bridge_alloc include/net/netfilter/br_netfilter.h:12 [inline]
- br_nf_pre_routing_ipv6+0x128/0x5f8 net/bridge/br_netfilter_ipv6.c:171
- br_nf_pre_routing+0x6e0/0x1168 net/bridge/br_netfilter_hooks.c:514
- nf_hook_entry_hookfn include/linux/netfilter.h:165 [inline]
- nf_hook_bridge_pre net/bridge/br_input.c:298 [inline]
- br_handle_frame+0xec8/0x10f4 net/bridge/br_input.c:461
- __netif_receive_skb_core+0x85c/0x2ac0 net/core/dev.c:6332
- __netif_receive_skb_one_core+0x70/0x110 net/core/dev.c:6451
- __netif_receive_skb+0x34/0x128 net/core/dev.c:6566
- process_backlog+0x588/0x14e0 net/core/dev.c:6917
- __napi_poll+0xb4/0x328 net/core/dev.c:8003
- napi_poll net/core/dev.c:8066 [inline]
- net_rx_action+0x5b0/0xc14 net/core/dev.c:8223
- handle_softirqs+0x36c/0xce0 kernel/softirq.c:669
- __do_softirq+0x14/0x20 kernel/softirq.c:703
- ____do_softirq+0x10/0x1c arch/arm64/kernel/irq.c:78
- call_on_irq_stack+0x30/0x48 arch/arm64/kernel/entry.S:901
- do_softirq_own_stack+0x1c/0x28 arch/arm64/kernel/irq.c:83
- do_softirq+0x90/0xf8 kernel/softirq.c:569
- __local_bh_enable_ip+0x190/0x234 kernel/softirq.c:473
- __raw_spin_unlock_bh include/linux/spinlock_api_smp.h:237 [inline]
- _raw_spin_unlock_bh+0x3c/0x4c kernel/locking/spinlock.c:245
- spin_unlock_bh include/linux/spinlock.h:407 [inline]
- batadv_tt_global_purge net/batman-adv/translation-table.c:2930 [inline]
- batadv_tt_purge+0x3fc/0x7cc net/batman-adv/translation-table.c:4333
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
- rescuer_thread+0x754/0x10bc kernel/workqueue.c:3805
- kthread+0x304/0x3d4 kernel/kthread.c:436
- ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
-net_ratelimit: 115532 callbacks suppressed
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-net_ratelimit: 113049 callbacks suppressed
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on veth0_to_bridge with own address as source addr=
-ess (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source addre=
-ss (addr:aa:aa:aa:aa:aa:0c, vlan:0)
