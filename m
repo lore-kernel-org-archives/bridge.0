@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815208;
-	b=18vLbpl6mN4sp7u/BevlomMO4PJXsxS9jlH1oPbE9dHfPLUC0y0FlZEnLhpFoT+5HD0D
-	 imYQ0m6qCwOZGP0l4uWfQXZcZ21sU0UONcMLRFZ+bZB/OrMXYUQz+8DTefsIXphew+oTw
-	 DYjIEBzhaFIv8Qw6nOyFsfTMeH5akpcNRJht/Ccp9aGZ9H0/xq5C/eKBl+8Zduv3FP5Ii
-	 2H2aV8vGvZ0cKdsCaVy57wIvORVqGy/mQAPzAS3PWyQQsUNWJdNY3ExMum1B26IVkHqp7
-	 cjFnf+xIaHxlktV6s09vn7iadk7UbezoILV5jCbJcX6yyqi49jvV/qVLJxiToTdG5+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
-	b=PU9ezQ2KwxxfvthWSgdm0npbtF43VRQPT+iQbal0Vjp4OlvnrNbYmN/1WRWSBcDjKZ9u
-	 jzj+eEAqcOWFgbpVSeI21tYDj/dN4fofRxO+2nUATT4cep0wtrLIAOzsGF2PN3AIKK14Y
-	 Pd5VLiWUJPjhD/FW8lsnhZ7OKh5SbU+8eRnNvzdkHpbY3u8d8sHKAxrl1Ido4cRfvK2fP
-	 gKyHn8fMCUqbH+U5Bosr0/d9yDs7hQ8VURbDAhZFjjtrRiL1JFnB7gU22DJ4sBucgE2Jg
-	 lXmvNCUNib5HmcBaGciHTYv3wUUOeOSB4NvaTFXm65ltIlAGzXvqZ6CfRXpUwAlUtIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796817068;
+	b=EIuYNVASmHoZiIwfyxFWR46cKc3yLFbrxuGeA+iMlmKcwylbtVQZXYTYLWgK20B63/eA
+	 Vj3UPhIXe/lsAF3P3mHOWj7UDFeffWGiTZ4j3hP7Pm1+tdjx4UyzpAnVujTxTJZDD5du1
+	 NQqfsH7fWDS0+PUGZD9BU3a7oza9TWLGTywjOeQRgqlCpEEvVwxORyHeivGFofSKMu8AG
+	 pEXRMydjDYpS95b6TB7s+mkx0ebDinLzw+CGW+6s5foUYn6wRMYIWAdWTMpAUqckPQiWS
+	 XoRzNwMg09h0yR/aSl1RycleqUt37AteYL2PP/PDHyBlj59AweCwxv82US7XBM1TfGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817068;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
+	b=esRE+d+zp03V27zwA1H8QnX2Cck0PPrUGpDP1dIaeFm4Wzvw7XbzXocCx9qiH22nNWlv
+	 jCVQFZ6iwknSYMYkXGnRx6YOu2iAxFgFOHy/AbNtoPd1H19FafPMZnz6dCpJ7kHRoXoyu
+	 Spe5UF0lITrho1etdtM2L6f5kYxlX7H2pTTISa0SZBW1IAT67l8h2MXW89kNJqm81fh0C
+	 3Jyn3JNpFBz6RkX2ID5Ewy72Hpkik6HdwI7YGpFR/unazHK+qIcpe4yEcQnugKT3Hxpm0
+	 A6d78aTeVYpotr/onM5qTIucxnR4ehPXFM+HUryed5i1D1aolMZr5WPOPVfCp6/QCJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XTXMamPo;
+	arc=fail smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCB8606A68A;
-	Wed,  9 Dec 2026 11:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE6B606A338
+	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 11:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE6B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdszHvqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD13D1F00A07;
-	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815207;
-	bh=k3PWBNez34huDx1z12M48HXevRm7ScCTurbVt9DyHOI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SdszHvqbsdesaT0cCF2t3PwAfTbmTTnndXznePpIvs+q8UNwmyJS+Xh6E3YxPlqJ7
-	 GjPPp13e2DNB1JTYVlZhft+QucSedGh8WL1x300mjiFsLaagGTtHY2PxgznIOOudjg
-	 j1NY8hwR7MGJZ1mVT/cGTomTFUaYigFUsNmQSHxyKkpY68CIv6JyKlq6qZC93kBMyc
-	 ziEKEVB5VvLeF3h/MjV2XeBlAiRtCwqTnrD3AbaGFc+0yT9HrkT0KWjhJ4LoXdSaEc
-	 v5w/XH6hUHU3SlG8SkPR+THLi7eYLGrOI7NQ9o0Pp/yh1xzyXGHPpk8ApQHY6URg6k
-	 XmvZLpEIDH5Rg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C193808236;
-	Wed,  9 Dec 2026 11:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XTXMamPo
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 08A1E205B83;
+	Wed, 09 Dec 2026 12:51:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796817065;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
+	b=XTXMamPoFDriP9qrtGZTpmg6BdSLlO5e7EVn/Nahf1cyTWEpW+PzeVngKTW6yXRwDRWbPt
+	F0maLKjGXtr4v5GB73nHZl7PTkcJE0XtVLPZj+4muKtQ3SI/Qou8RCIuHvDWwfQYgVIilX
+	yaf/VcTyNm8ckU9Fyv/yU59FAshbw3Tfz4u+Vat8xGTsP/U3M0UUO0pUzftD779DPvMINC
+	ESVSn+kX3x0Tiy3qSLONtXJVw4lFFQTQqsUOkmt+7hAgYmbT9rOTmhXMBkcUikWRm0e2tC
+	8SJRclTxV+N9Q0l4aRsKz1DMrN8DbwwprwsZSzw/BIM/d7Vczi7sOtLGAvbV4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796817065;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CSgl6iHxBtAUygIAS1Qt25EpQbzGyIHGtf37/o2XV8Q=;
+	b=JmoAoRmiSoyFxCEceiBkafSzRXLQ8yVb4XoIYtBaaapLLQOqy08QO51+y+GSUksqb9pQ8n
+	sIkfM/F1rMYMDzEYqxqNMXNoTzEftGEDox1RT2T9DcAIwG1q9cD0ihlPiFhRpCSvxiRx8W
+	raUw8kXF5Kqa0Cd+k4pO4ZAirFNVQhLPk/Ml1V9lUPggXRsGlePeZI9IwuM7uolyasKebt
+	0g0g93vOZQxz5MMMq9CuTAIAik76SSIOXarZNnzHlDZdmXH9LdTmr3vWGJqcSm6KlQLoGg
+	6QPt3WvcvKeWuCRt0ABBKVw3R7OUp9BsWdhInCPpSZ+OuiOmxnw0M/7d1vt07A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796817065; a=rsa-sha256;
+	cv=none;
+	b=KuIgGd/MnVsCh/ocXr2zxY3wmtTaj2OxEFs+YsVm53bUDHImJ5vbO3hgytK00ecJDKm3Q6
+	hNdSToBidPqUuo8Dm4/tEYC3Ir3JtIYDec6JkkC2Ax+bDpwysyXGDLDNYZ/XidBFB5RvHF
+	GdQqqjYxbU+hiJdRmRPkDHdRRYhkvSWkD9QJlrRGaMarC9rxW2uV4r8nr2wjL0OfnUqM6d
+	d6Z/CFlkCOkXc5OrqbyUQEHURmHN8cwspnPRW6UZZaLutMcuNTqL/FKFyyPieoV2uwBGyC
+	DVK/EFiMwTU64anqTywS699cd98XfJ7HgsDru66Gxj3rjApn1kgquIU8CDOuHA==
+Date: Wed, 9 Dec 2026 12:51:04 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de, 
+	woojung.huh@microchip.com, andrew@lunn.ch, willemb@google.com, f.fainelli@gmail.com, 
+	kernel@pengutronix.de, idosch@nvidia.com, razor@blackwall.org, daniel@makrotopia.org, 
+	bridge@lists.linux.dev, UNGLinuxDriver@microchip.com, edumazet@kernel.org, 
+	horms@kernel.org, netdev@vger.kernel.org, kuba@kernel.org, olteanv@gmail.com, 
+	davem@davemloft.net
+Subject: Re: [PATCH net-next v2 5/7] net: dsa: microchip: ksz9477: do not
+ learn addresses on the CPU port
+Message-ID: <20261209-falcon-of-uncanny-resistance-ef5e41-mkl@pengutronix.de>
+References: <20261201-ksz-stp-link-local-v2-5-5dd1201d67c6@pengutronix.de>
+ <179638565405.3146.5813472222670938710@kernel.org>
+ <93ed92ea-e840-45fd-9006-5d71c4c70e1d@redhat.com>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -53,59 +93,63 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/7] net: dsa: microchip: let the bridge
- decide
- about link-local frames
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179681520665.1811267.14036304695674159150.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 11:20:06 +0000
-References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-To: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: woojung.huh@microchip.com, UNGLinuxDriver@microchip.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, daniel@makrotopia.org,
- horms@kernel.org, f.fainelli@gmail.com, razor@blackwall.org,
- idosch@nvidia.com, netdev@vger.kernel.org, bridge@lists.linux.dev,
- kernel@pengutronix.de
-
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 01 Dec 2026 12:59:43 +0100 you wrote:
-> On networks of KSZ9893-based devices, we saw frames take unexpected
-> paths and suspected a loop. With STP off, the KSZ bridges could not
-> help to find it: unlike a software bridge, they did not relay BPDUs,
-> so other bridges could not detect a loop through them. With STP on, we
-> hit other problems, fixed in net-next by the series merged in
-> 6e0542a18a75 ("Merge branch
-> 'net-dsa-make-a-shorter-bridge-ageing-time-take-effect'").
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v2,1/7] net: dsa: add dsa_link_local_offload_fwd_mark()
-    https://git.kernel.org/netdev/net-next/c/f423add7ed49
-  - [net-next,v2,2/7] net: dsa: tag_mxl862xx: use dsa_link_local_offload_fwd_mark()
-    https://git.kernel.org/netdev/net-next/c/8a5d855c0a49
-  - [net-next,v2,3/7] net: dsa: tag_ksz: do not mark trapped link-local frames as forwarded
-    https://git.kernel.org/netdev/net-next/c/c64749be9950
-  - [net-next,v2,4/7] net: dsa: microchip: ksz9477: do not keep the learned port in FDB entries
-    https://git.kernel.org/netdev/net-next/c/b463d49d4c1f
-  - [net-next,v2,5/7] net: dsa: microchip: ksz9477: do not learn addresses on the CPU port
-    https://git.kernel.org/netdev/net-next/c/924c9eb13abf
-  - [net-next,v2,6/7] net: dsa: microchip: ksz9477: refuse FDB/MDB entries for trapped groups
-    https://git.kernel.org/netdev/net-next/c/77778ca764c9
-  - [net-next,v2,7/7] net: dsa: microchip: ksz9477: report the trapped link-local groups
-    https://git.kernel.org/netdev/net-next/c/89f60efc4f95
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rkjfwfmsvv24lqj2"
+Content-Disposition: inline
+In-Reply-To: <93ed92ea-e840-45fd-9006-5d71c4c70e1d@redhat.com>
 
 
+--rkjfwfmsvv24lqj2
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next v2 5/7] net: dsa: microchip: ksz9477: do not
+ learn addresses on the CPU port
+MIME-Version: 1.0
+
+On 09.12.2026 12:14:37, Paolo Abeni wrote:
+> On 12/4/26 13:00, netdev-bot+sashiko@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 4 potential
+> > issue(s) to consider.
+> >
+> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
+> >
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >
+> > - [Medium] This patch adds a new refusal path to ksz9477_hsr_join()
+> >    (drivers/net/dsa/microchip/ksz9477.c:1959-1965).
+> The above looks like material for a follow-up to me, not blocking
+> this series.
+>
+> @Oleksij: please note that you are expected to handle/reply to
+> sashiko nipa comments.
+
+FYI: Oleksij already left the office for End-of-Year vacation :)
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--rkjfwfmsvv24lqj2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxlApgAKCRDMOmT6rpmt
+0uO6APsHEC5p+SHhHX9cjdUBUkmkTLmKJ1Z+hURGwJJ8nCP3pAD/V3IYeKLwTXzP
+HQmNwlu8DCibxI8lkZJ3FqCtm2V+7Q4=
+=X6WD
+-----END PGP SIGNATURE-----
+
+--rkjfwfmsvv24lqj2--
