@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848475;
-	b=qSkhrYLGNvXx23nL1a/zM6v4G7b9jLwmN6nnGJB9n94H+yYshi/a/NkrZz3DOvqKWpZ6
-	 hIGbB37VcJRyEBvk8T5JvccbmeCp1K6no3sXaaxoyAIVoibek7671vWXcDehgDRS3p22K
-	 D4l52fNW1asJKqUSvCz3NoLa+7xae7rQ5EKjmvIVrZ8fBrByVQCm6BDRwvBfV6HyaFmNm
-	 A5UTNTSPCnCoCEBmB89IBxwCCJ5x5jumBw7XL1ENhkBson+TDCNU5jBJM151wKBf6vE8k
-	 5SL+MMQbKXaVQURPjgoVtRmTWn286nWnp5TKU4AN0s0vojSCGiYZ9aAnSdlTtn58xpg==
+	t=1796848482;
+	b=4dxPA0V5YmUTIH04UZsth3lqzjsHl4TVMp5GLgxHFi6/w+xR1zb9QviQQyff9CUiAjh1
+	 mMZiae1mQBVq/eD+hbsZ3CC9vHXImJBKtva5gLoMcYa6BFJ5dvFYU2ON7D1JgO7ddFzAs
+	 2HzoCb13Ll7227n1p0KouCHC510m+WhSF2wZn91+gHAuvILSpSEBzVaHyvLmwfpZQDPca
+	 6wM9nnrfYpUZebeoTVzynpIAq0PqVES343HwmfJYsi9xE3VY/QQaw7PjexR2rGpvb74UO
+	 FxmSPmUEzxdNxqD/jAM/UcpGmqvaQBIKGfVqb7+l0Ytnp3n9IPnEGJBVWS+hvkwBAYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848482;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=hQFY3xYQ0GzP5joGPEitkLvgCoLWAUvu5jTIiG+4vKs=;
-	b=Krirbf6jK0rCUhZDcK+1h78hIwnhgqbegVpJzzyosY9CD19G0MGJ58RKnSbp8/x80EZl
-	 cZ+gjYl9UfumKDAwEYhuhT6bq5nxbq9OGHTXPiha7iAazvkQeqbFQN71LL/zXzq1NghuO
-	 A6Z/4BGBokpI8YQfg/RvzKgOduMeRjQZnscvoK9BWFe+lyjGFP8QwUpa3XusYQbrWIMAf
-	 H//7xkR18evPNIpaR/zSj1g594uRN556gLNTGYdOIWF5vijnv7B4c6KfG/GPahhRNph97
-	 wHVUoaPc9rKgAbvyIJdGg1N+yNyil+3zlEWc8gajyDh2+BETHVYmHW9UxhBkL9Phagg==
+	bh=bSqqy8y9iCcey9nu3ILyM7fbpXGhJuxksNox5msiRns=;
+	b=b0HmRWH/ZoytXYQcCaylbYKb2cD/zVjt+xek83ZDImZke7IrZKfasFlXl6I9IZOzfTX5
+	 MHqZlxgh49DJhG4pIp4TWsDdICAjgcFWDjCff8Pg1iWJRf+ZeilTpjFkbhdTtsudA5I66
+	 EQ87axvcIVE1wkGTQPb3oB6gJ+gTzlmA+54nyJpIhFc+kbBavOX1ffSFDlduJ+5vxP+qs
+	 4gjrNZ6CYUzMl+87pvvX/hc9HwvlxkItIBkb2fefpH4IlWnEykW0V5Ly7KznY8zR87Opa
+	 cSio9V1QK7cpZJ6rLCVpGugMSGBYb1pk8JlZdBfFPj4L9CcWOJ0iuKXz4KRcWDpLyBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AcZ9cH2n;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=aJfBaBdv;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F51160A2603
-	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 20:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F51160A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3789606A32D
+	for <bridge@lists.linux.dev>; Wed,  9 Dec 2026 20:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3789606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AcZ9cH2n
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f03f3631b2so9565375ad.2
-        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 12:34:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=aJfBaBdv
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3874cf7625cso1848412eec.0
+        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 12:34:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848474; x=1797453274;
+        d=1e100.net; s=20260707; t=1796848479; x=1797453279;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hQFY3xYQ0GzP5joGPEitkLvgCoLWAUvu5jTIiG+4vKs=;
-        b=FQ+SLSepcG46/a1lAx+SpkSuMeW+WcJmKgywb36CuEaKZFSz6V9s71wMHhR30mMAub
-         nactXGSZiAKI5k3h4hkRYw+mCBjciWLUYMYmiySzJQoKel6rdCv1DqexLOWazz8DMB/V
-         mnHISH0nCNBxuKt1Vs1GtEfeaKXZsXqjiVi4IgKJtKqEvYxxEM+7+PgQMudWyWL4IsI1
-         ilsHZ5J+Dks/BaQ19L8WkwqnAqMgt7AzhIWtWr/YZe7O1aI/dKDUAixscMLSaJaUu3EP
-         MMMylUKdY9C9hstm5UBFGU5DajBcR5FFUqrcONQKrED/mXvfmMQVAldpAPNEGnd7dNV2
-         8wbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQFiFmj6IaYdhzZozsulc4q5XBrIyYmVErBHdrdv0f4yY30E2HAgT42CwLFGY8g6LDZb8N3yo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEfWx3rJ+Jt7fMVGBXlC+0iQ4jPzp+vz0sd42qyG5G/AG9TM0ge
-	gK8enf553EQ4i6UPE5hJ15Ug2nNlNOU9lwrUr/AVcDEaxThTZ62sBPFxY7nt4GHLejJ5Ee3I9Yf
-	zldJe8su22skRKfQmsVvZda5EBejvBPe44f9AKMHzHOH0dXF0zM63cNpWXmSvUZhYcjmrJlGqNU
-	5sWazL3S2d8J3Gigmc2TmpAPgSLvnJVjRdZ/p58nc/1HgurvGZhM8Em/R7wqFeZL4Zn70l1LcWM
-	X4q3Vxs/gNWx04q
-X-Gm-Gg: AZFdTZcD1ma29Bwck6615QepyrfbbD6x/donV4TeJiG54Wa20TN010iuzEchUkc7gwi
-	VySawd6Z5hG7Qwq3DEFeO9cE+ARCwr201vD3IGKmfojxmSXsyFJX3aV15fidYLr479vsus+0y85
-	sP5E6djnLBAP0AUagB6SEBaJ/XYx7V2I9UlkF1ESCDMBf8EUWWKpEiWPBKep8VkLf7tJg/gXu3I
-	Ev3/LYZ/ilaDJya3F3n60NnB5/qP9EG6kYPTNPtSBm3359mwmhMljCvsP0CUDOuWYhMpDa90N+P
-	bkv4h2Wh3i2z/0PhWan7L0AT8vVxxRAlJ2adxLlkZpzuDrnHBdDPYv/FI12cRSAOIW1xuyEYOWf
-	mLcqxNIW5i8pKRwgPJxELCmqFM5BNG7KXoesAx3r9HidfO7c9BbgO3avevqlmiDdcK5Q95XeU3G
-	LhYWTNaGztd7/Ig8HcILsgcU29q+iEqyb6OgOPtefx
-X-Received: by 2002:a17:903:32c5:b0:2ef:e0a1:1015 with SMTP id d9443c01a7336-2f42c5362a4mr35333665ad.27.1796848474221;
-        Wed, 09 Dec 2026 12:34:34 -0800 (PST)
+        bh=bSqqy8y9iCcey9nu3ILyM7fbpXGhJuxksNox5msiRns=;
+        b=P7vTCz4Ja76E+Z2uSn+vZSIqPGREENeXaHZ/rxHvAqRVVmXbloOYAIKZSyeq+AsNai
+         4FJvwRt9idZvFUvgeJmuWJay93t997RKifGT7SJIommZNoZjj5KP4AvJfoCYlpBgZYcA
+         kDQtwu9X+XiXyAIoTFxbsonYXR7EitTG1EBiUweWF8gRMJSMFirTMP48Klqagz8w9X0G
+         j+YixpoZnptb1r/TzOukmBBp0/GSu+mXkBLri/vfMcd3JoF13hSnOQgDNqc1fokgNZiw
+         GTQsKrfvAUTURThiPUcp8f6F4I9PbouIdn1TPvXwrfCcdl5W38ciVPFkV4dxuzUQU8qn
+         ohbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHM9Ck5teCjnwyiMFo2F6YG/M/g4b1TpcKoD6OsXgkIq6RjZ6f6Ps6J8jp2Qx2JVVn/Kyxi4xA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFeFFQHb1JlG5EGZ9Wndj+1B+pVXLaMB8/C7gEjtPy+miGR2DVS
+	e30I3UXp9DYvoMsrloSrIbIBXD7oVpouDDNpbAvIwwo4FltaF2gLxbD/qwYVGriboFo/vuEfyyA
+	IMmnYcMsAZEiefNuc0uR14ZJL2hWeMXjWz2X3wcsL5FYtjC6Plp2oNnYFpFHNb3IZmDPcTi4iZ8
+	qjBc7TyDXu76O5JzB1q4B1+n1G4Wmrx6lO9x7yfG3O3QxhjDFow/Oa0E55OTD8ANEsLVPRU35my
+	ce6t9eNKnZHABVN
+X-Gm-Gg: AZFdTZeOkjTBc7JGH8JATfH8JrahDEHeovgCug0kdvmMCgyoySXh+wQwaYq1RA6pO4W
+	AUbYJrbQBGxP2umbJ6w+PXYETGVm36Xnnk2pYo2dn2w5/Gfdw5g7F+Pl2IP6Q9STalkk7u1Ew8e
+	2G8uP+POyAXFkDac8At6vYFkberZP2qGsTuU0zNIOYh9rn3UmA9rZLLAEzjriTI69SVEmgPBhvs
+	OoQZ1PGjtrrc5GvfWlD2dOACvVZY6+i9fCqZGvmPsPSuWw69X6E9l+o0XQimxkWb3Qb0tQjhlaS
+	tCK/U3vrhCbwnPCBC/faEsuL1rO51sT6hjFwjvsVkSQ+JZvmyx+KCj6A5c981M+/hEWc5X2/fF9
+	TMZsS1h7Ll6/pMJ9Kg4Xmkh4HClwJg5FXXRmlKjSu5QCikXSst4+Dwn2fXUItCs0yU/8E8l4hr/
+	TOROiFYKp/bAh1VmBhJG27kEKoxhIm079/Luu9rYSc
+X-Received: by 2002:a05:7301:6482:b0:386:c960:278 with SMTP id 5a478bee46e88-389bc579df3mr3810232eec.17.1796848478545;
+        Wed, 09 Dec 2026 12:34:38 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f42c3fbd6csm1217865ad.45.2026.12.09.12.34.33
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389bee6a476sm554020eec.14.2026.12.09.12.34.38
         for <bridge@lists.linux.dev>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 09 Dec 2026 12:34:34 -0800 (PST)
+        Wed, 09 Dec 2026 12:34:38 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d3e7ba879so28875471cf.2
-        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 12:34:33 -0800 (PST)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53639e47be2so23897051cf.3
+        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 12:34:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796848473; x=1797453273; darn=lists.linux.dev;
+        d=broadcom.com; s=google; t=1796848477; x=1797453277; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hQFY3xYQ0GzP5joGPEitkLvgCoLWAUvu5jTIiG+4vKs=;
-        b=AcZ9cH2nkWUDdVY2OY03zBbIRTH/BVIHMjCW2ZZ/3S1GjHN9XpuGBpucGFY+cjfZt8
-         dojnDN8DUry3gkNSQI8S61GTQnFEDeS5NGoacMzqfSAMY0IE2Q/VyJ/NmHRY5Z/odIbR
-         IJuO1WnmCDbuB/g+ShHM8bYwpIiQ609hwzCfM=
-X-Forwarded-Encrypted: i=1; AL+hErFeBt74tjgEgmSBpD/AgmmgxMk5m1iMMi6k0solpGOku8SGvJoiMr+jytLECb0vxUiY2Mam0Yc=@lists.linux.dev
-X-Received: by 2002:a05:622a:228a:b0:536:699d:9a1c with SMTP id d75a77b69052e-55e7d91100amr62204811cf.2.1796848472821;
-        Wed, 09 Dec 2026 12:34:32 -0800 (PST)
-X-Received: by 2002:a05:622a:228a:b0:536:699d:9a1c with SMTP id d75a77b69052e-55e7d91100amr62204191cf.2.1796848472314;
-        Wed, 09 Dec 2026 12:34:32 -0800 (PST)
+        bh=bSqqy8y9iCcey9nu3ILyM7fbpXGhJuxksNox5msiRns=;
+        b=aJfBaBdv05XaTiZ8kZVdx8oMXDm04BFzZX+KbVOGZjj0KQGp0kdhvmjB5l5dubHep1
+         M+IdFVaGdrRQqArMltQBTgt6VtuhdiekEbbba9JNDkLK0n51/qmIBPml2D6ZBiOAhBTm
+         /yNqdfujL01NqGZkMpFwZMt7/kQdm5nGmqM0U=
+X-Forwarded-Encrypted: i=1; AL+hErGGpfBQ8i/w1psLyhWmOCaOjELlH/Npeb0njqdxOLR4Nha9GDLolEhHbrB3IUYqgXHuVtEz8Nw=@lists.linux.dev
+X-Received: by 2002:ac8:5f0f:0:b0:532:9282:ea51 with SMTP id d75a77b69052e-55e7da31c62mr57506881cf.38.1796848476799;
+        Wed, 09 Dec 2026 12:34:36 -0800 (PST)
+X-Received: by 2002:ac8:5f0f:0:b0:532:9282:ea51 with SMTP id d75a77b69052e-55e7da31c62mr57506411cf.38.1796848476280;
+        Wed, 09 Dec 2026 12:34:36 -0800 (PST)
 Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.29
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:34:31 -0800 (PST)
+        Wed, 09 Dec 2026 12:34:35 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -124,9 +124,9 @@ Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
 	rdunlap@infradead.org,
 	robh@kernel.org,
 	skhan@linuxfoundation.org
-Subject: [PATCH net-next v3 3/8] net: flow_offload: allow drivers to validate and invalidate cached paths
-Date: Wed,  9 Dec 2026 12:34:06 -0800
-Message-ID: <20261209203411.1103378-4-florian.fainelli@broadcom.com>
+Subject: [PATCH net-next v3 4/8] netfilter: flowtable: revalidate cached bridge destinations during GC
+Date: Wed,  9 Dec 2026 12:34:07 -0800
+Message-ID: <20261209203411.1103378-5-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
 References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
@@ -142,271 +142,444 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-A classifier can lack the mark, DSCP and output-interface context used
-to select its forwarding path. Provide optional owner validation and
-invalidation callbacks so an accelerator can validate the actual cached
-routes and Ethernet peers without mistaking a partial FIB lookup for
-proof that a software path is stale.
+A direct flowtable cache keeps using its resolved bridge port after a
+client moves or its FDB entry disappears. Software-only and hardware-
+capacity fallback owners also need to retire; walking only a driver's
+installed hardware entries cannot fix them.
 
-Retain direct-path dst references for hardware consumers and mark those
-held only for driver validation. Keep the existing automatic route-check
-policy for direct, neighbour, tunnel and XFRM paths. Validate without
-creating a neighbour; missing or unsupported context is unavailable
-validation rather than a stale software owner. Optionally return the
-authoritative peer MAC from the reverse direct Ethernet path.
+Retain route references for software bridge caches and reuse the cached
+bridge-neighbour MAC to resolve the current untagged FDB path under RCU.
+Revalidate each connection during GC and before admission. Retire only
+flows whose cached egress moved, disappeared or changed its router MAC.
+Other MACs and bridges do not affect the cache. Do not add a bridge
+notification, namespace generation, or per-packet FDB lookup.
 
-Invalidation marks the owning connection for teardown. Owners retain
-cookies through an RCU grace period after DESTROY and drivers stop new
-callbacks when rules are destroyed. Keep conntrack ownership until the
-asynchronous deletion completes.
+Recovery is asynchronous, normally one GC interval plus queued hardware
+deletion. Recheck construction and pending hardware admission; changes
+which race publication are caught by GC. Preserve unsupported stacked
+paths and non-bridge cache semantics. Keep retained direct-route
+references validation-only so unrelated route-generation changes do not
+enable new packet or GC dst checks.
 
+Exercise real GC removal and conntrack ownership release, unaffected
+bridges and MACs, construction races, IPv6 lookup context, unsupported
+paths and balanced route references in the standalone flowtable suite.
+
+Fixes: 7a27f6ab4135 ("netfilter: flowtable: use dev_fill_forward_path() to obtain egress device")
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
 Changes in v3:
-  - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
-    cache validation, and bridge STP accessor preparation. Keep this patch
-    independent of bridge, netevent and network-namespace changes.
+  - Replace v2's global bridge-FDB notification and namespace-wide
+    generation with per-flow cached FDB revalidation during GC and
+    admission, as suggested by Nikolay Aleksandrov. Do not modify bridge
+    learning or packet lookup.
+  - Retain validation-only routes for software bridge caches. Leave other
+    MACs and bridges undisturbed and preserve unsupported-path semantics.
+    Document asynchronous convergence through GC and hardware deletion.
+  - Include standalone tests for actual GC removal, ownership and reference
+    release, unaffected paths, construction races and unsupported context.
 
- include/net/flow_offload.h            | 14 ++++
- include/net/netfilter/nf_flow_table.h |  8 ++-
- net/netfilter/nf_flow_table_core.c    | 12 ++--
- net/netfilter/nf_flow_table_offload.c | 97 +++++++++++++++++++++++++++
- net/netfilter/nft_flow_offload.c      |  6 +-
- 5 files changed, 128 insertions(+), 9 deletions(-)
+ include/net/netfilter/nf_flow_table.h   |   3 +
+ net/netfilter/nf_flow_table_core.c      |  10 ++
+ net/netfilter/nf_flow_table_core_test.c | 182 ++++++++++++++++++++++++
+ net/netfilter/nf_flow_table_offload.c   |  77 +++++++++-
+ net/netfilter/nf_flow_table_path.c      |   3 +
+ 5 files changed, 273 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-index 70a02ee143080..ab5c0677debb4 100644
---- a/include/net/flow_offload.h
-+++ b/include/net/flow_offload.h
-@@ -697,6 +697,20 @@ struct flow_cls_offload {
- 	bool use_act_stats;
- 	unsigned long cookie;
- 	struct flow_rule *rule;
-+	/* Optional owner notification when a rule no longer represents the path.
-+	 * Call under RCU; the owner retains the cookie and callback until a
-+	 * grace period after DESTROY. Drivers must stop new calls at DESTROY.
-+	 * The callback must not sleep or call back into the offload driver.
-+	 */
-+	void (*invalidate)(unsigned long cookie);
-+	/* Optional cached-path validation, called under RCU during REPLACE.
-+	 * Return 0 for a valid path, -ESTALE for a demonstrably stale path,
-+	 * or -EOPNOTSUPP when validation is unavailable. Do not sleep or
-+	 * call back into the driver. The callback does not invalidate its owner.
-+	 * If ingress_mac is non-NULL, also return the peer MAC from the cached
-+	 * reverse Ethernet path, or -EOPNOTSUPP if it is unavailable.
-+	 */
-+	int (*validate)(unsigned long cookie, u8 *ingress_mac);
- 	struct flow_stats stats;
- 	u32 classid;
- };
 diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 5b22d31cb1407..99cb087ff0b2b 100644
+index 99cb087ff0b2b..d5e1c3713d642 100644
 --- a/include/net/netfilter/nf_flow_table.h
 +++ b/include/net/netfilter/nf_flow_table.h
-@@ -154,7 +154,8 @@ struct flow_offload_tuple {
- 					encap_num:2,
- 					needs_gso_segment:1,
- 					tun_num:2,
--					in_vlan_ingress:2;
-+					in_vlan_ingress:2,
-+					dst_validation_only:1;
- 	u16				mtu;
- 	u32				dst_cookie;
- 	struct dst_entry		*dst_cache;
-@@ -305,7 +306,7 @@ nf_flow_table_offload_del_cb(struct nf_flowtable *flow_table,
+@@ -191,6 +191,7 @@ enum nf_flow_flags {
+ 	NF_FLOW_HW_DEAD,
+ 	NF_FLOW_HW_BIDIRECTIONAL,
+ 	NF_FLOW_HW_ESTABLISHED,
++	NF_FLOW_BRIDGE,
+ };
+ 
+ enum flow_offload_type {
+@@ -211,6 +212,7 @@ struct flow_offload {
+ #define nf_flowtable_time_stamp	(u32)jiffies
+ 
+ unsigned long flow_offload_get_timeout(struct flow_offload *flow);
++bool nf_flow_bridge_stale(const struct flow_offload *flow);
+ 
+ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
+ {
+@@ -218,6 +220,7 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
  }
  
- void flow_offload_route_init(struct flow_offload *flow,
--			     struct nf_flow_route *route);
-+			     struct nf_flow_route *route, bool keep_dst);
- 
- int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow);
- void flow_offload_refresh(struct nf_flowtable *flow_table,
-@@ -313,7 +314,8 @@ void flow_offload_refresh(struct nf_flowtable *flow_table,
- 
- static inline bool nf_flow_dst_check(struct flow_offload_tuple *tuple)
- {
--	if (!tuple->dst_cache)
-+	/* A driver-only reference must not change direct-path/GC semantics. */
-+	if (!tuple->dst_cache || tuple->dst_validation_only)
- 		return true;
- 
- 	return dst_check(tuple->dst_cache, tuple->dst_cookie);
+ struct nf_flow_route {
++	bool uses_bridge;
+ 	struct {
+ 		struct dst_entry		*dst;
+ 		struct {
 diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 0efa55de878ee..43dacdcdd5979 100644
+index 43dacdcdd5979..2d3a3670cc9b1 100644
 --- a/net/netfilter/nf_flow_table_core.c
 +++ b/net/netfilter/nf_flow_table_core.c
-@@ -96,7 +96,7 @@ static struct dst_entry *nft_route_dst_fetch(struct nf_flow_route *route,
- 
- static int flow_offload_fill_route(struct flow_offload *flow,
- 				   struct nf_flow_route *route,
--				   enum flow_offload_tuple_dir dir)
-+				   enum flow_offload_tuple_dir dir, bool keep_dst)
- {
- 	struct flow_offload_tuple *flow_tuple = &flow->tuplehash[dir].tuple;
- 	struct dst_entry *dst = nft_route_dst_fetch(route, dir);
-@@ -127,7 +127,9 @@ static int flow_offload_fill_route(struct flow_offload *flow,
- 
- 	switch (route->tuple[dir].xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
--		if (route->tuple[!dir].in.num_tuns) {
-+		flow_tuple->dst_validation_only = keep_dst &&
-+			!route->tuple[!dir].in.num_tuns;
-+		if (keep_dst || route->tuple[!dir].in.num_tuns) {
- 			flow_tuple->dst_cache = dst;
- 			flow_tuple->dst_cookie =
- 				flow_offload_dst_cookie(flow_tuple);
-@@ -162,10 +164,10 @@ static void nft_flow_dst_release(struct flow_offload *flow,
- }
- 
+@@ -166,9 +166,15 @@ static void nft_flow_dst_release(struct flow_offload *flow,
  void flow_offload_route_init(struct flow_offload *flow,
--			     struct nf_flow_route *route)
-+			     struct nf_flow_route *route, bool keep_dst)
+ 			     struct nf_flow_route *route, bool keep_dst)
  {
--	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_ORIGINAL);
--	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_REPLY);
-+	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_ORIGINAL, keep_dst);
-+	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_REPLY, keep_dst);
++	/* Software bridge caches also need their L3 device for FDB validation.
++	 * Retaining these references must not change direct-route checks.
++	 */
++	keep_dst |= route->uses_bridge;
+ 	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_ORIGINAL, keep_dst);
+ 	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_REPLY, keep_dst);
  	flow->type = NF_FLOW_OFFLOAD_ROUTE;
++	if (route->uses_bridge)
++		__set_bit(NF_FLOW_BRIDGE, &flow->flags);
  }
  EXPORT_SYMBOL_GPL(flow_offload_route_init);
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 4365859220e6a..7e36a037eb891 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -7,7 +7,10 @@
- #include <linux/netdevice.h>
- #include <linux/tc_act/tc_csum.h>
- #include <net/flow_offload.h>
-+#include <kunit/static_stub.h>
-+#include <net/arp.h>
- #include <net/ip_tunnels.h>
-+#include <net/route.h>
- #include <net/netfilter/nf_flow_table.h>
- #include <net/netfilter/nf_tables.h>
- #include <net/netfilter/nf_conntrack.h>
-@@ -885,6 +888,98 @@ static int nf_flow_offload_alloc(const struct flow_offload_work *offload,
- 	return 0;
+ 
+@@ -338,6 +344,9 @@ int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow)
+ {
+ 	int err;
+ 
++	if (nf_flow_bridge_stale(flow))
++		return -ESTALE;
++
+ 	flow->timeout = nf_flowtable_time_stamp + flow_offload_get_timeout(flow);
+ 
+ 	err = rhashtable_insert_fast(&flow_table->rhashtable,
+@@ -597,6 +606,7 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 
+ 	if (nf_flow_has_expired(flow) ||
+ 	    nf_ct_is_dying(flow->ct) ||
++	    nf_flow_bridge_stale(flow) ||
+ 	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
+ 	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
+ 	    nf_flow_custom_gc(flow_table, flow)) {
+diff --git a/net/netfilter/nf_flow_table_core_test.c b/net/netfilter/nf_flow_table_core_test.c
+index 9bc7338add82d..4659462c319a4 100644
+--- a/net/netfilter/nf_flow_table_core_test.c
++++ b/net/netfilter/nf_flow_table_core_test.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #include <kunit/test.h>
++#include <linux/etherdevice.h>
+ 
+ static void nf_flow_test_teardown_repeat(struct kunit *test)
+ {
+@@ -110,10 +111,191 @@ static void nf_flow_test_extend_after_teardown(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, refcount_read(&ct->ct_general.use), 2);
  }
  
-+static struct flow_offload *nf_flow_offload_cookie_flow(unsigned long cookie)
-+{
-+	struct flow_offload_tuple *tuple = (struct flow_offload_tuple *)cookie;
-+	struct flow_offload_tuple_rhash *tuplehash;
++struct nf_flow_test_fdb {
++	struct net_device bridge;
++	struct net_device port[2];
++	struct net_device *destination[2];
++	struct nf_conn ct;
++	struct rtable route[FLOW_OFFLOAD_DIR_MAX];
 +	struct flow_offload *flow;
++	u8 address[ETH_ALEN];
++	unsigned int lookups;
++	__be16 ether_type;
++	bool vlan;
++};
 +
-+	tuplehash = container_of(tuple, struct flow_offload_tuple_rhash, tuple);
-+	flow = container_of(tuplehash, struct flow_offload, tuplehash[tuple->dir]);
-+	return flow;
-+}
-+
-+static void nf_flow_offload_invalidate(unsigned long cookie)
++static int nf_flow_test_fdb_path(struct net_device_path_ctx *ctx,
++				 struct net_device_path *path)
 +{
-+	flow_offload_teardown(nf_flow_offload_cookie_flow(cookie));
-+}
++	struct nf_flow_test_fdb *fdb = container_of(ctx->dev, struct nf_flow_test_fdb, bridge);
++	struct net_device *port = fdb->destination[ctx->daddr[5] & 1];
 +
-+/* Look up the next hop of a cached IPv4 route without creating an entry:
-+ * a neighbour which was garbage collected does not make the path stale.
-+ * Must be called under RCU.
-+ */
-+static struct neighbour *nf_flow_offload_neigh(const struct dst_entry *dst,
-+					       struct net_device *dev,
-+					       const struct flow_offload_tuple *other)
-+{
-+	KUNIT_STATIC_STUB_REDIRECT(nf_flow_offload_neigh, dst, dev, other);
-+	return __ipv4_neigh_lookup_noref(dev,
-+					 (__force u32)rt_nexthop(dst_rtable(dst),
-+								 other->src_v4.s_addr));
-+}
-+
-+static int __nf_flow_offload_validate(unsigned long cookie)
-+{
-+	struct flow_offload *flow = nf_flow_offload_cookie_flow(cookie);
-+	unsigned int dir;
-+
-+	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
-+		struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
-+		struct flow_offload_tuple *other = &flow->tuplehash[!dir].tuple;
-+		struct dst_entry *dst = tuple->dst_cache;
-+		struct net_device *dev;
-+		struct neighbour *neigh;
-+		u8 mac[ETH_ALEN];
-+
-+		if (!dst)
-+			return -EOPNOTSUPP;
-+		/* This is the actual route selected with the packet's policy
-+		 * context, including mark, DSCP and the reverse lookup's oif.
-+		 */
-+		if (!dst_check(dst, tuple->dst_cookie))
-+			return -ESTALE;
-+		if (tuple->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT)
-+			continue;
-+		/* A stacked path may have a different final Ethernet neighbour.
-+		 * Do not mistake that unsupported context for a stale owner.
-+		 */
-+		dev = dst_dev_rcu(dst);
-+		if (tuple->l3proto != NFPROTO_IPV4)
-+			return -EOPNOTSUPP;
-+		/* Without an entry the path is not proven stale. */
-+		neigh = nf_flow_offload_neigh(dst, dev, other);
-+		if (!neigh)
-+			return -EOPNOTSUPP;
-+		neigh_ha_snapshot(mac, neigh, dev);
-+		if (!(READ_ONCE(neigh->nud_state) & NUD_VALID) ||
-+		    !ether_addr_equal(mac, tuple->out.h_dest))
-+			return -ESTALE;
-+		if (dev->ifindex != tuple->out.ifidx)
-+			return -EOPNOTSUPP;
-+	}
++	fdb->lookups++;
++	fdb->ether_type = ctx->ether_type;
++	if (!port)
++		return -ENOENT;
++	path->type = DEV_PATH_BRIDGE;
++	path->dev = ctx->dev;
++	path->bridge.vlan_id = fdb->vlan;
++	path->bridge.vlan_mode = DEV_PATH_BR_VLAN_KEEP;
++	ctx->dev = port;
 +	return 0;
 +}
 +
-+static int nf_flow_offload_validate(unsigned long cookie, u8 *ingress_mac)
++static struct nf_flow_test_fdb *nf_flow_test_fdb_alloc(struct kunit *test)
 +{
++	static const struct net_device_ops bridge_ops = {
++		.ndo_fill_forward_path = nf_flow_test_fdb_path,
++	};
++	static const struct net_device_ops port_ops;
++	static struct dst_ops dst_ops = { .family = AF_INET };
++	struct nf_flow_route route = { .uses_bridge = true };
++	const u8 address[ETH_ALEN] = { 2, 0, 0, 0, 0, 1 };
++	struct nf_flow_test_fdb *fdb;
++	unsigned int dir;
++
++	fdb = kunit_kzalloc(test, sizeof(*fdb), GFP_KERNEL);
++	if (!fdb)
++		return NULL;
++	fdb->flow = kzalloc_obj(*fdb->flow);
++	if (!fdb->flow)
++		return NULL;
++	ether_addr_copy(fdb->address, address);
++	fdb->bridge.dev_addr = fdb->address;
++	fdb->bridge.priv_flags = IFF_EBRIDGE;
++	fdb->bridge.netdev_ops = &bridge_ops;
++	fdb->bridge.mtu = 1500;
++	dev_net_set(&fdb->bridge, &init_net);
++	write_pnet(&fdb->ct.ct_net, &init_net);
++	fdb->ct.tuplehash[0].tuple.dst.protonum = IPPROTO_ICMP;
++	refcount_set(&fdb->ct.ct_general.use, 2);
++	set_bit(IPS_OFFLOAD_BIT, &fdb->ct.status);
++	fdb->flow->ct = &fdb->ct;
++	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
++		struct flow_offload_tuple *tuple = &fdb->flow->tuplehash[dir].tuple;
++		struct dst_entry *dst = &fdb->route[dir].dst;
++
++		fdb->port[dir].ifindex = 10 + dir;
++		fdb->port[dir].mtu = 1500;
++		fdb->port[dir].netdev_ops = &port_ops;
++		dev_net_set(&fdb->port[dir], &init_net);
++		fdb->destination[dir] = &fdb->port[0];
++		dst->dev = dir ? &fdb->port[0] : &fdb->bridge;
++		dst->ops = &dst_ops;
++		dst_init_metrics(dst, dst_default_metrics.metrics, true);
++		/* One fixture reference and one transferred route reference. */
++		rcuref_init(&dst->__rcuref, 2);
++		route.tuple[dir].dst = dst;
++		route.tuple[dir].xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
++		route.tuple[dir].out.ifindex = fdb->port[0].ifindex;
++		ether_addr_copy(route.tuple[dir].out.h_source, address);
++		eth_zero_addr(route.tuple[dir].out.h_dest);
++		tuple->dir = dir;
++		tuple->src_port = htons(10000 + dir);
++		tuple->l3proto = NFPROTO_IPV4;
++	}
++	flow_offload_route_init(fdb->flow, &route, false);
++	return fdb;
++}
++
++static void nf_flow_test_bridge_cache(struct kunit *test)
++{
++	static struct nf_flowtable_type type;
++	unsigned int i;
++
++	for (i = 0; i < 3; i++) {
++		struct nf_flowtable table = { .type = &type };
++		struct nf_flow_test_fdb *fdb, *other;
++		struct flow_offload *flow;
++		int err;
++
++		fdb = nf_flow_test_fdb_alloc(test);
++		other = nf_flow_test_fdb_alloc(test);
++		KUNIT_ASSERT_NOT_NULL(test, fdb);
++		KUNIT_ASSERT_NOT_NULL(test, other);
++		flow = fdb->flow;
++		KUNIT_EXPECT_TRUE(test, test_bit(NF_FLOW_BRIDGE, &flow->flags));
++		KUNIT_EXPECT_PTR_EQ(test, flow->tuplehash[0].tuple.dst_cache, &fdb->route[0].dst);
++		err = rhashtable_init(&table.rhashtable, &nf_flow_offload_rhash_params);
++		KUNIT_ASSERT_EQ(test, err, 0);
++		KUNIT_ASSERT_EQ(test, flow_offload_add(&table, flow), 0);
++		/* A different bridge and a different MAC on this bridge can change
++		 * without retiring this cached connection or walking global listeners.
++		 */
++		other->destination[0] = NULL;
++		fdb->destination[1] = NULL;
++		rcu_read_lock();
++		nf_flow_offload_gc_step(&table, flow, NULL);
++		KUNIT_EXPECT_FALSE(test, test_bit(NF_FLOW_TEARDOWN, &flow->flags));
++		KUNIT_EXPECT_NOT_NULL(test, flow_offload_lookup(&table, &flow->tuplehash[1].tuple));
++		KUNIT_EXPECT_EQ(test, other->lookups, 0);
++		/* Move, delete or change the router MAC of this cached path. */
++		if (i == 0)
++			fdb->destination[0] = &fdb->port[1];
++		else if (i == 1)
++			fdb->destination[0] = NULL;
++		else
++			fdb->address[5]++;
++		KUNIT_EXPECT_TRUE(test, nf_flow_bridge_stale(flow));
++		/* Packet lookup does not repeat FDB resolution; GC bounds recovery. */
++		KUNIT_EXPECT_NOT_NULL(test, flow_offload_lookup(&table, &flow->tuplehash[1].tuple));
++		nf_flow_offload_gc_step(&table, flow, NULL);
++		KUNIT_EXPECT_FALSE(test, test_bit(IPS_OFFLOAD_BIT, &fdb->ct.status));
++		KUNIT_EXPECT_PTR_EQ(test,
++				    flow_offload_lookup(&table, &flow->tuplehash[1].tuple), NULL);
++		rcu_read_unlock();
++		flow_offload_free(other->flow);
++		rcu_barrier();
++		KUNIT_EXPECT_EQ(test, refcount_read(&fdb->ct.ct_general.use), 1);
++		KUNIT_EXPECT_EQ(test, rcuref_read(&fdb->route[0].dst.__rcuref), 1);
++		KUNIT_EXPECT_EQ(test, rcuref_read(&fdb->route[1].dst.__rcuref), 1);
++		rhashtable_destroy(&table.rhashtable);
++	}
++}
++
++static void nf_flow_test_bridge_construction_race(struct kunit *test)
++{
++	struct nf_flowtable table = {};
++	struct nf_flow_test_fdb *fdb;
++
++	fdb = nf_flow_test_fdb_alloc(test);
++	KUNIT_ASSERT_NOT_NULL(test, fdb);
++	fdb->destination[0] = &fdb->port[1];
++	/* Recheck a resolved path before publishing either cached direction. */
++	KUNIT_EXPECT_EQ(test, flow_offload_add(&table, fdb->flow), -ESTALE);
++	flow_offload_free(fdb->flow);
++	rcu_barrier();
++	KUNIT_EXPECT_EQ(test, rcuref_read(&fdb->route[0].dst.__rcuref), 1);
++}
++
++static void nf_flow_test_bridge_validation_scope(struct kunit *test)
++{
++	struct nf_flow_test_fdb *fdb;
++
++	fdb = nf_flow_test_fdb_alloc(test);
++	KUNIT_ASSERT_NOT_NULL(test, fdb);
++	fdb->flow->tuplehash[0].tuple.l3proto = NFPROTO_IPV6;
++	KUNIT_EXPECT_FALSE(test, nf_flow_bridge_stale(fdb->flow));
++	KUNIT_EXPECT_EQ(test, fdb->ether_type, htons(ETH_P_IPV6));
++	/* Do not mistake unsupported VLAN context for a proven client move. */
++	fdb->vlan = true;
++	KUNIT_EXPECT_FALSE(test, nf_flow_bridge_stale(fdb->flow));
++	clear_bit(NF_FLOW_BRIDGE, &fdb->flow->flags);
++	fdb->destination[0] = NULL;
++	fdb->lookups = 0;
++	KUNIT_EXPECT_FALSE(test, nf_flow_bridge_stale(fdb->flow));
++	KUNIT_EXPECT_EQ(test, fdb->lookups, 0);
++	flow_offload_free(fdb->flow);
++	rcu_barrier();
++}
++
+ static struct kunit_case nf_flow_lifetime_cases[] = {
+ 	KUNIT_CASE(nf_flow_test_teardown_repeat),
+ 	KUNIT_CASE(nf_flow_test_hardware_retirement),
+ 	KUNIT_CASE(nf_flow_test_extend_after_teardown),
++	KUNIT_CASE(nf_flow_test_bridge_cache),
++	KUNIT_CASE(nf_flow_test_bridge_construction_race),
++	KUNIT_CASE(nf_flow_test_bridge_validation_scope),
+ 	{}
+ };
+ 
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 7e36a037eb891..b931d23eb54e7 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -918,11 +918,80 @@ static struct neighbour *nf_flow_offload_neigh(const struct dst_entry *dst,
+ 								 other->src_v4.s_addr));
+ }
+ 
++/* A bridge route retains its L3 neighbour on the bridge, while the direct
++ * transmit cache names a bridge port. Resolve that same neighbour through the
++ * current FDB instead of treating the different devices as unavailable context.
++ */
++static int nf_flow_offload_bridge_path(const struct flow_offload_tuple *tuple,
++				       struct net_device *dev, const u8 *mac)
++{
++	struct net_device_path_ctx ctx = {
++		.dev = dev,
++		.ether_type = htons(tuple->l3proto == NFPROTO_IPV4 ? ETH_P_IP : ETH_P_IPV6),
++		.ieee80211 = true,
++	};
++	struct net_device_path_stack stack;
++	const struct net_device_path *path;
 +	int err;
 +
-+	rcu_read_lock();
-+	err = __nf_flow_offload_validate(cookie);
-+	if (!err && ingress_mac) {
-+		const struct flow_offload_tuple *tuple = (void *)cookie;
-+		struct flow_offload *flow = nf_flow_offload_cookie_flow(cookie);
-+		const struct flow_offload_tuple *other = &flow->tuplehash[!tuple->dir].tuple;
-+
-+		if (other->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT)
-+			err = -EOPNOTSUPP;
-+		else
-+			ether_addr_copy(ingress_mac, other->out.h_dest);
-+	}
-+	rcu_read_unlock();
++	if (!netif_is_bridge_master(dev))
++		return -EOPNOTSUPP;
++	ether_addr_copy(ctx.daddr, mac);
++	if (dev_fill_forward_path(&ctx, &stack) < 0)
++		return -ESTALE;
++	err = -EOPNOTSUPP;
++	path = &stack.path[0];
++	if (stack.num_paths != 2 || path->type != DEV_PATH_BRIDGE ||
++	    path->bridge.vlan_mode != DEV_PATH_BR_VLAN_KEEP || path->bridge.vlan_id)
++		goto out;
++	path = &stack.path[1];
++	if (path->type != DEV_PATH_ETHERNET && path->type != DEV_PATH_DSA &&
++	    path->type != DEV_PATH_IEEE80211)
++		goto out;
++	err = path->dev->ifindex == tuple->out.ifidx &&
++	      ether_addr_equal(dev->dev_addr, tuple->out.h_source) ? 0 : -ESTALE;
++out:
++	dev_fill_forward_path_release(&stack);
 +	return err;
 +}
 +
- static void nf_flow_offload_init(struct flow_cls_offload *cls_flow,
- 				 __be16 proto, int priority,
- 				 enum flow_cls_command cmd,
-@@ -896,6 +991,8 @@ static void nf_flow_offload_init(struct flow_cls_offload *cls_flow,
- 	cls_flow->common.extack = extack;
- 	cls_flow->command = cmd;
- 	cls_flow->cookie = (unsigned long)tuple;
-+	cls_flow->invalidate = nf_flow_offload_invalidate;
-+	cls_flow->validate = nf_flow_offload_validate;
++/* Revalidate only this flow's bridge paths, once per GC pass rather than
++ * every packet or on unrelated FDB activity. Unsupported stacked paths keep
++ * their existing cache semantics; hardware admission validates them separately.
++ */
++bool nf_flow_bridge_stale(const struct flow_offload *flow)
++{
++	bool stale = false;
++	unsigned int dir;
++
++	if (!test_bit(NF_FLOW_BRIDGE, &flow->flags))
++		return false;
++
++	rcu_read_lock();
++	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
++		const struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
++		struct net_device *dev;
++
++		if (!tuple->dst_cache || tuple->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT)
++			continue;
++		dev = dst_dev_rcu(tuple->dst_cache);
++		if (nf_flow_offload_bridge_path(tuple, dev, tuple->out.h_dest) == -ESTALE) {
++			stale = true;
++			break;
++		}
++	}
++	rcu_read_unlock();
++	return stale;
++}
++
+ static int __nf_flow_offload_validate(unsigned long cookie)
+ {
+ 	struct flow_offload *flow = nf_flow_offload_cookie_flow(cookie);
+ 	unsigned int dir;
+ 
++	if (nf_flow_bridge_stale(flow))
++		return -ESTALE;
++
+ 	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
+ 		struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
+ 		struct flow_offload_tuple *other = &flow->tuplehash[!dir].tuple;
+@@ -954,8 +1023,12 @@ static int __nf_flow_offload_validate(unsigned long cookie)
+ 		if (!(READ_ONCE(neigh->nud_state) & NUD_VALID) ||
+ 		    !ether_addr_equal(mac, tuple->out.h_dest))
+ 			return -ESTALE;
+-		if (dev->ifindex != tuple->out.ifidx)
+-			return -EOPNOTSUPP;
++		if (dev->ifindex != tuple->out.ifidx) {
++			int err = nf_flow_offload_bridge_path(tuple, dev, mac);
++
++			if (err)
++				return err;
++		}
+ 	}
+ 	return 0;
  }
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 841f099434d98..e28f110686067 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -96,6 +96,7 @@ struct nft_forward_info {
+ 	u8 h_source[ETH_ALEN];
+ 	u8 h_dest[ETH_ALEN];
+ 	bool needs_gso_segment;
++	bool uses_bridge;
+ 	enum flow_offload_xmit_type xmit_type;
+ };
  
- static int nf_flow_offload_tuple(struct nf_flowtable *flowtable,
-diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
-index d3c5651dd6997..05207ca808ee7 100644
---- a/net/netfilter/nft_flow_offload.c
-+++ b/net/netfilter/nft_flow_offload.c
-@@ -113,7 +113,11 @@ static void nft_flow_offload_eval(const struct nft_expr *expr,
- 	if (!flow)
- 		goto err_flow_alloc;
+@@ -157,6 +158,7 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 			}
+ 			break;
+ 		case DEV_PATH_BRIDGE:
++			info->uses_bridge = true;
+ 			if (is_zero_ether_addr(info->h_source))
+ 				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
  
--	flow_offload_route_init(flow, &route);
-+	/* Hardware admission may validate the route used to build a direct path.
-+	 * Keep its reference and cookie instead of reconstructing a lookup with
-+	 * incomplete policy-routing inputs in the driver.
-+	 */
-+	flow_offload_route_init(flow, &route, nf_flowtable_hw_offload(flowtable));
- 	if (tcph)
- 		flow_offload_ct_tcp(ct);
+@@ -265,6 +267,7 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 		route->tuple[dir].xmit_type = info.xmit_type;
+ 	}
+ 	route->tuple[dir].out.needs_gso_segment = info.needs_gso_segment;
++	route->uses_bridge |= info.uses_bridge;
  
+ 	return 0;
+ }
