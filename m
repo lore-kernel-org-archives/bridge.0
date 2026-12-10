@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862413;
-	b=w1XVUzS3ibmZ53u7gnH/VsT9Z5I2iwcV0zlU79QvuFI77iZhzJDy0xXe2Sz3608jBt0J
-	 ypQIdnxhAliiHUm9FPwUe2YEutsg7RUU0ZFJGVhEqfhMg+F60/YchIGN8+i0LLM/3my/m
-	 P4DK9K4y6DfI6Eoj7M4gejRwBHSajQESjHSnVGYOXj523A+xyR9rWQECp+0AXLqoi8jib
-	 Fe+7QkqDDzIusNz33MUfLUbct2wrW64XkOyGNQwA/fwoLM/QLSfYwRQCaZEr/hBLCJR3h
-	 SAoIZEPyEL/JerAuha0UAYwRzkt7Ww6dkLy39EigASjmcWRPO2GUJoR7w8DdLBlrVlQ==
+	t=1796863354;
+	b=gWIvzqtYMbx/2I3oexVoiaqd1g7vCBgOPhttjEpNdQ76WiELXnTtTUJ/XX4Ks0OPsnvR
+	 7ta4ZBHRNx2f9EBkFiTFmhBQsvcSsDiscG1NqK5nL/MZuo0wa6ehuMz9e5PRT/OFZvdBU
+	 ciMuhwP1YG6j5LWZaqcJt6ts1OfPh8WnNJxj9iMZbvR2DBnJvbtS3732TlNxkMUxyNfZH
+	 stc4AJKVfcLnFWflw92lnnkty0DgV+x8DoPXcJ2R52j564en3K0u/lsIV90Dvz/7tq+qq
+	 MVb68YpH1y6OeD+LKXkIg3CQzph3C17riqhNNloH4EZFk60t5UZ/CCnqUcreZdcjPHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862413;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=apAUFR/bDZt4Ln3ELFqmsZv6iEOUZDH0UMaFUp9c4xo=;
-	b=qEf0GlUGxcG2u5iE+VvyxCvKu32vBt3/HblZ5AR+oogFa7Gd9h4eynLlxdn+j/rZzVVY
-	 Yh7U1FJw4LlcVMwTOji2+tI/uEoREdSvRbKOBEr8eMLrATikqAP0YXQA9tp3IKcfxCKwO
-	 Fng3+6a2EkkHxAqVGsLJNj5Yaxm6HDpy8A1ZmJTtTl00NbAyemqOWEV7RuhWEiLr8Xe+a
-	 p6buThVd5KDMFLT1nlg7/5ESLJ+9HaCcG/NK/w5TDS3OB7OaBb8kTk03us4tWmUcFaEtQ
-	 3qVg+UKD20vQzg+i12Z8JzWW+qPDNU+YmlpyguTnmqPZtnc2oNsSZmjJ0KbsQydiQNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863354;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=I5quzatOQq2ICSMxvyfrS5ebPNuXNKDEnc6QpwSGXkc=;
+	b=MvLSW+3s/5rQTspiZKqtMCCMoDlxGhYQUhi6dlYPVUXpcaAy2Kdp2vAmyrlmrsbSr8sb
+	 1ZYigUnFB0xUm1qbKzUFxoW2e5ayeyNgvVAxmlWbpxb8JWtHqGa+0Tz6CiKJ47JBJsTlt
+	 Zh6Xt2DtTNOkFzGqvzR2wQ8WeafZdD0OK9fX04ZMS3QwKAkC7Rk9ArJtLO6tTSFgN/31z
+	 4Wc0CEx63o97Ox/9V3SlV5Xi7NGTMaUvMsz973rUR1h/Kz7gRbvI71/ejOT5mDK9iZEDV
+	 3lMgd/yjTOwBylsVWDbmnigW4Q+aOi3qr4byJ2k6UgTr+kZDL0p1bTki1PcFh0yS4dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYcklMWc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d4mxli0t;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720B2606A335;
-	Thu, 10 Dec 2026 00:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34F7606A31D
+	for <bridge@lists.linux.dev>; Thu, 10 Dec 2026 00:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F34F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYcklMWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AF171F00936;
-	Thu, 10 Dec 2026 00:26:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796862413;
-	bh=apAUFR/bDZt4Ln3ELFqmsZv6iEOUZDH0UMaFUp9c4xo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AYcklMWcQ+NpNCEpqlSyCzo+JTljAPYxF1c03y32D2ulHhOA5GUhOhjm/3ah5WudM
-	 BnFMrXc5qK1QTY7p8xAw/kUa/o8fvc2MWwNgABqqTphI2WHM9f5SwhPYcThRIeRloW
-	 JTTu092ZecBVURassjy/SHB2bJNoK5Dc1X2dlV2esgFVHMqU+B93wIDse/a1oVvBgT
-	 s7UzH28F2yHZhF1TSQxV6pJVLg8+0xnlnjcehUEvYXKGdAcHX0hZTmxku+dMPnv244
-	 b2BIj21tZ+i5YCWAvh44UAYiRXfF1n01ge1qERDO/jlrjqHEZbXW1tBNg3HzKYlARA
-	 mHNEzXe7afqCQ==
-Subject: Re: [PATCH net v4 3/3] net: dsa: forward a marked frame only while
- its port is in a bridge
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: andrew@lunn.ch, olteanv@gmail.com, netdev@vger.kernel.org,
- bridge@lists.linux.dev, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- razor@blackwall.org, idosch@nvidia.com, alvin.sipraga@analog.com,
- f.fainelli@gmail.com, tobias@waldekranz.com, linusw@kernel.org,
- paweldembicki@gmail.com
-Date: Thu, 10 Dec 2026 00:26:51 +0000
-Message-ID: <179686241175.3148.9713262205629675693@kernel.org>
-In-Reply-To: <20261206092438.95580-4-julius@bairaktaris.de>
-References: <20261206092438.95580-4-julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d4mxli0t
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38747f42472so2494466eec.0
+        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 16:42:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796863353; x=1797468153; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I5quzatOQq2ICSMxvyfrS5ebPNuXNKDEnc6QpwSGXkc=;
+        b=d4mxli0t260PfmxSzHroidNGEWB4851ceYAubb5SoOyVdXWjEJK2Oaq/cVdI3Z9+Xi
+         urRQv2md7OSAOhLwXDFbswbYGP7u9A3MwdRNHEc33TrV0V3mEyxXYI6n8odaAZcgRzLV
+         mYnmnCG1BoKSOv9qTREjgX8FCtIG7bUf7QdIiU2YPyeNbwmKf1Gq8T0aaN9D9G2PL/9c
+         6IIeGWppJWeAMT80yDn6JZ2+zJ3Upde4BcEAXP7Ye+zhDUN9qU2BAJgS/hkhHB8ge/oG
+         rl3yp5XSqfE9kBQbfeu1St5kgwNI9z6mGYlBfWDhbJJrAJjB9yY4xUKk5FYhkFTdFyEP
+         h46w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796863353; x=1797468153;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I5quzatOQq2ICSMxvyfrS5ebPNuXNKDEnc6QpwSGXkc=;
+        b=ie4Z2fHbM5G2whpMxFANi+SVVnXW9KTpf578LYkyCAPg/CPDsx+4qxJgod5HBCwa1m
+         rCC273cBg0En2y4q5nW4AaWwvfewikwMYMXJJWFTrqlo7KToq+dfmvpR6r8cSQhBW2Fh
+         gIyIEivC7tYBLss2Fv5X2pBH9oNSptesSnMKJr2/rvAZr9BvVvYzl77ICbJUnTACSO8n
+         MYDRPjjJK+3et4VLCQOK/P8lFAhCYQ0EXI3Juoh2lCJhNc5Omy0i+sN7Cd0Ow4KKxZOC
+         elGxOKTCDD+F7dZ5Lg2X/tz+UM9cjgu0PqxLxKgKIIBXQOx0C7JSpaYQ4syfYlp2MtR5
+         IwNw==
+X-Forwarded-Encrypted: i=1; AL+hErG3Es9r/lfrXHubOo+o9JoC4GxW0wMlABl7QaljoM0rlUMaWejQdp/XybUSfG9DgyKzmeBtng4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGwF9w3uc97vEPLEQh2rrjJyaZo6Jx3etjf5FecPPZSgpvZ4Z/Y
+	80quQX8Z/+zk555Djt3qqiPccKdIZklIjteESt0m3cd7DZNi6qMNNqPO
+X-Gm-Gg: AZFdTZfJ/Bjw4hEMDDe+i2lzLUAN8YAdK1BNqWmAgUPSZvbaFGPptF6qsZEPu/TWUS+
+	aUuU6eFUrjaeGq89QuPyTWrC6i+g+VkTtM9dIruhLF4Y5UaW9fJqtA5DpVJWxRyMCUjceEZ+qDm
+	3/IiAJaApMV7HWLiTdfXY0U66lpbg8SCy/fQwZ3EVMvDv7GF0aEEus2IWWiYW+OTYTA/d9+Q9wc
+	nTFwikMgavJdl44VgtG+jNoub929MH4AvxvHsCtaDSOfkNwmqLxX5AQF+qSg07BzdSBrCXbhs4R
+	xN6cNNNI8qX7jocfT7BkSTKTpU08Ji0VpygdUNe2jVdSs3TBqnO7MbgKbF5YxM6stlJckuhE+jv
+	bH9mgziwppVNsKKwvdr0PBXLyPNRGj8EwyHdS+Ms5q9SkTTcv34CI3PR+QvUMsyGT0esQy+s5bs
+	cuMXkvl8ZzGm5OGET6kyMGG6hGk0IsgfEZRS8yreKyjFwD4nHcKEngAXRXhkLSIQH+wZGigas3E
+	URnTO8Gq9A96KlxHCbO2e0Xf47AT/F5n1nC+7z5igr2RqXECT8vMUPaEAcweN3IVIDT+x02o7Dj
+	AzS9VzQKKOe1HKoq/cdOexiEeiUA2Zx8ciDkjr8S5lv7ZtEdSZUmAYGld4RdardjwoQegMuHnZV
+	JxouGQpEBVrP3ySK86+mfXoxwl/dqfW9f6949gaAzkdttAg==
+X-Received: by 2002:a05:7300:d10f:b0:386:9ffb:33b4 with SMTP id 5a478bee46e88-389bc39c3d3mr4212015eec.33.1796863351859;
+        Wed, 09 Dec 2026 16:42:31 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:938c:785e:de19:4304])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2683fsm13741808eec.9.2026.12.09.16.42.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:42:31 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	David Ahern <dsahern@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	bridge@lists.linux.dev
+Subject: [PATCH iproute2-next v3 0/2] bridge: fdb: do not truncate the brport ifindex on flush
+Date: Wed,  9 Dec 2026 16:42:28 -0800
+Message-ID: <20261210004230.600248-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -66,134 +99,27 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+bridge fdb flush keeps the brport ifindex in a short, so on a host
+with an ifindex above 32767 it can flush every port or the wrong port.
+Patch 2 fixes that.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+v2 also refused an ifindex above INT_MAX in fdb_flush(). Stephen
+suggested checking that where the "ifN" name is parsed, which is
+patch 1. It also stops names like "if5x" being taken as interface 5.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v3: move the range check into ll_idx_a2n() (Stephen); new patch 1.
+v2: keep the declarations in reverse xmas tree order (Nikolay).
 
-- [Medium] On some mv88e6xxx topologies, this patch stops the host's
-  flooded bridge traffic (broadcast, multicast, unknown unicast) from…
+Dave Seddon (2):
+  ll_map: parse "ifN" interface indices strictly
+  bridge: fdb: do not truncate the brport ifindex on flush
 
---
-
-net: dsa: forward a marked frame only while its port is in a bridge
-
-This patch changes three taggers: tag_dsa, tag_sja1105 and
-tag_vsc73xx_8021q. Each now reads dp->bridge once and builds a
-bridge-domain forwarding tag only when the skb carries offload_fwd_mark
-and the port is in a bridge with a non-zero number. The check is done by a
-new helper, dsa_xmit_fwd_offload(). Otherwise the frame takes the unmarked
-path to the port the stack chose.
-
-Link: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/ [1]
-
-> diff --git a/net/dsa/tag.h b/net/dsa/tag.h
-> index 0e1be1da4537e..b092c5605bdf8 100644
-> --- a/net/dsa/tag.h
-> +++ b/net/dsa/tag.h
-> @@ -241,6 +241,22 @@ static inline void dsa_default_offload_fwd_mark(struct sk_buff *skb)
->  	skb->offload_fwd_mark = !!READ_ONCE(dp->bridge);
->  }
->  
-> +/* Whether the switch is to forward @skb on behalf of @bridge, the bridge of
-> + * the user port as the tagger read it, once: only when the frame is marked
-> + * and the port is in a bridge that has a number. Besides the bridge's mark for
-> + * TX forwarding offload, the frame can carry one set before its port left the
-> + * bridge, or one set on reception and kept by a redirect. A frame that is not
-> + * forwarded on behalf of the bridge goes to the port the stack chose. This
-> + * does not cover a driver that grants TX forwarding offload for a bridge
-> + * without a number: the bridge sends one marked copy for all of the tree's
-> + * ports in that bridge, and it reaches only this port.
-> + */
-> +static inline bool dsa_xmit_fwd_offload(const struct sk_buff *skb,
-> +					const struct dsa_bridge *bridge)
-> +{
-> +	return skb->offload_fwd_mark && bridge && bridge->num;
-> +}
-
-[Severity: Medium]
-On some mv88e6xxx topologies, can this new bridge->num check stop the
-host's flooded traffic from reaching all but one port of a bridge?
-
-mv88e6xxx_port_bridge_join() still grants TX forwarding offload whenever
-the chip has a PVT. It does not look at bridge.num:
-
-drivers/net/dsa/mv88e6xxx/chip.c:mv88e6xxx_port_bridge_join() {
-    ...
-	if (mv88e6xxx_has_pvt(chip)) {
-		err = mv88e6xxx_map_virtual_bridge_to_pvt(ds, bridge.num);
-		if (err)
-			goto unlock;
-
-		*tx_fwd_offload = true;
-	}
-    ...
-}
-
-dsa_port_bridge_join() then passes the grant to the bridge without
-checking dp->bridge->num:
-
-	dp->bridge->tx_fwd_offload = info.tx_fwd_offload;
-
-There are two cases where bridge->num is 0 while offload is granted:
-
-- last_switch == 31. Here mv88e6xxx_setup() computes
-  ds->max_num_bridges = MV88E6XXX_MAX_PVT_SWITCHES - last_switch - 1,
-  which is 0, so dsa_bridge_num_get() returns 0.
-
-- A tree that mixes chips with and without a PVT, where the bridge was
-  first created from a chip without one. dsa_port_bridge_create() reuses
-  the existing dsa_bridge for later joiners. Its rejection check only runs
-  when the bridge is created:
-
-	if (ds->max_num_bridges && !bridge->num) {
-
-When offload is granted, the bridge sends one marked skb per hardware
-domain and does not clone it for the other ports in that domain. All
-ports of a DSA tree share one domain.
-
-With this patch, dsa_xmit_fwd_offload() returns false for that skb, so
-dsa_xmit_ll() takes the unmarked branch:
-
-	} else {
-		cmd = DSA_CMD_FROM_CPU;
-		tag_dev = dp->ds->index;
-		tag_port = dp->index;
-	}
-
-The single copy then goes only to the port the bridge picked. Would the
-other ports of the bridge stop getting the host's broadcast, multicast
-and unknown unicast frames, such as ARP requests and IPv6 ND?
-
-The old FORWARD tag for bridge 0 did not always reach the bridge's ports.
-mv88e6xxx_map_virtual_bridge_to_pvt(ds, 0) rewrites the PVT entry for
-source (last_switch, port 0). mv88e6xxx_port_vlan() builds that entry from
-the role of physical port 0 on the last switch, not from the bridge.
-
-Even so, the old path did flood the bridge's ports in some
-configurations, such as port 0 being a CPU or DSA port, or port 0 being in
-the same bridge. In those setups this change turns working delivery into
-delivery to a single port.
-
-The commit message says:
-
-    A grant of TX forwarding offload for a bridge without a number is a
-    driver matter outside what this change covers.
-
-This patch carries Fixes: tags and is likely to be backported. Could the
-companion change be part of the same series? It would grant TX forwarding
-offload only when bridge.num != 0, either in mv88e6xxx_port_bridge_join()
-or in dsa_port_bridge_join().
-
-The bridge would then send one copy per port, and the new FROM_CPU path
-delivers each copy to its port.
+ bridge/fdb.c |  5 +++--
+ lib/ll_map.c | 14 +++++++++++---
+ 2 files changed, 14 insertions(+), 5 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206092438.95580-1-julius%40bairaktaris.de
+2.56.0
+
