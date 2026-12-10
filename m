@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863355;
-	b=R/vIk5MZ++5a0b0zez7V3btJM0BlsBdkPhU8LlChwYWCvjj70IHH15jIWdWSiTQ5/gK4
-	 f4ezkTnsPZz7ffx/ZWRcyIK4xa5Us8dmsRRyjZKu+G/HCiAYmcJTgTbBGcwL92R9rOJBa
-	 5DiWAH67bTEr8GsxVb7EeWV4w+nxmEIrzeUHUWD4epMo6xIV1FBdiIlp/hT3WcV26wjsM
-	 PAm8UIUz9FII8xLjSq7hc8O08epIyMxYglf+RImv5M5CCx25HyI3VWWXHgP6O0C898I5z
-	 XXqZNGWV9I9HtDN4PAXxJQb9uuCt0onfgsqC8cLcuc3fa+zgpWBEFgmlGJXr4V41LjA==
+	t=1796863354;
+	b=4iVhpxaFYTlT0gbPWqvkgvLQ58mgeMQK/dI9Zlz9d51AZdVaXqGJ1ffZEzOm1MXL1voj
+	 AnqTDVr2L7kaRG7FEqL5KQla4ncibcyh9QevAxhHh2wAVBw6K9w2viOjTdQrWdp9vxgQL
+	 Y65NTYL+b8kGLQhrEK4hvlC3IsKh1gkfqi3EMsJCaCd1lQ6nu25Y/uBZFoybxIAgculi4
+	 bylPnfW33M3ljDbrQQH0ue2bk737pdE2fQHG8xFov8BbnItQMdwjkGBAmHitJEuX2tnUw
+	 Miiuzea+HtrXv7WHXF/Qnt6srLUxkpo9ZfKYD2wy91W58KXeZgod3m0+7r6ZkhXutTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863354;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2BxkLMTv/XjyWMekQ1slX2M7flcFF7EVQWNA54Rtm94=;
-	b=Djv4T57HcUd7uRPX/FTO8bBWj7odEfT9MNgJEYNPjRSNUcxtlE9G4Aec0NxQc3HzUy/M
-	 lfmmHdtbNPU5wjMR+paKaofBJd1XmpT4V7UmstsvUM6wjgWNyd5eFLZWNJ2karSSOmrIc
-	 V55uX17MPjQHuBLkgQ4mOreihlMEHDve3CsQR+DpDSUvIg9NpiKmepFpT9xylLE3ppiI7
-	 7/d8IK5tl68XkVLQkbq1pUKiTDdWB9CBJ5fOJ0AcCarBJbJScXtw0EvhJ3ddV2XCCupDB
-	 gqOWDiB+XHdiJTXO1pBCIhsHPWP7Q5CsBrA9pGV/dD7kQv7NAEs05dNGJ5fgn1LvtdQ==
+	bh=llpPIarkhThJgjcxARA2Y3Uzz8J4NmHKgxoQIRQtvKY=;
+	b=PWN0TvjjWVvoJoL0ifS8SpILxi0NT11TJns+/IByZ9EwEDrs6RA0eLfwK9T8lr2MNjgZ
+	 9cXFntmUzt8vU7Ni3Z1PIQTPzQ4VbwlWsF63sgzDH+NAmKYFD1aYLNOQYQAE2NQKwQe4X
+	 M8oiF+3K2+nTKTAC6ohoUHIR1mczOmEsDgGJ1oNw1Qno168faZ/e89EUvl2+VUTDEIpzt
+	 YBOtyGFLbHhRQmULhIqBfFtibdawYW/SUjj3od1cpiGpRFA7+ELt1XQBV3UlNoEwghmXS
+	 qTyVqiL8DiSiNnB3bYsXx5hX1XCtAhgN6W6eyVuhoZNxIIOPuinzDR5rKN+yPYA3AGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EpCeJJPB;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxYnnC+J;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2D7606A31D
-	for <bridge@lists.linux.dev>; Thu, 10 Dec 2026 00:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2D7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CB9606A329
+	for <bridge@lists.linux.dev>; Thu, 10 Dec 2026 00:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CB9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EpCeJJPB
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386bd881d39so3078231eec.1
-        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 16:42:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxYnnC+J
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so3154759eec.0
+        for <bridge@lists.linux.dev>; Wed, 09 Dec 2026 16:42:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796863354; x=1797468154; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796863353; x=1797468153; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2BxkLMTv/XjyWMekQ1slX2M7flcFF7EVQWNA54Rtm94=;
-        b=EpCeJJPBKPPh1wrWAvolI2P5AIQ4VvSjy5BJt5o/+/aWeifnna6FZrbpe71znOKCsl
-         E1YaXquirhta7PvOGUDdrkTKDHrX969S6x+NShjSJvKMEdqQmFrT/GnjXhZqpVaWyQ7j
-         nRgZTcHIvv768uoE7p5KDvKrK7VSv0Y9LMIvXBoo3Olq0ywcXjnHqzEIXIoeJ/XtWDjJ
-         CzaLYq6iAS3CEUFD7WvCm9L7kCIpygKnt0zZK/nFomTSLSETp1O7tnbzQd1doxf5Q7Xy
-         8V7pPqKX32pb4rf5lO4M7zi+sJU4EdAHEqTV68ieHpI/s7UCbU/WtZUSLJaduEkjjZ/R
-         aUsg==
+        bh=llpPIarkhThJgjcxARA2Y3Uzz8J4NmHKgxoQIRQtvKY=;
+        b=TxYnnC+JtpKIRWqP98HEPGLpHzic1ggAcmQYRrSzewIhJw3tFsk/4TIdNU8gcmL7jy
+         k2KczzZ6PIUlSTig/yK908GY2EmUJUcun0AmGfigen5pnihXb4ETYvX3TCcYNmafI+mr
+         RUQVoFfp1s3xVl4ZsbYjm21LbBaaW0NOCKdxyaM4djrznZ4u/bv6DQcCsNmSGSlhl0Xv
+         cGWyD3kghsN3LY3lagK8KimV0WGBFZLnHfQlU+KmKn+RbOTBSpig9h09jXKN9UHA/41v
+         37ipno8SwaHijw/BMOioMsxrBb5QjClJQ+Cv0Fc6bpektp/pN5FWUSQfug2c2AhmF2Hl
+         zv8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796863354; x=1797468154;
+        d=1e100.net; s=20260707; t=1796863353; x=1797468153;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2BxkLMTv/XjyWMekQ1slX2M7flcFF7EVQWNA54Rtm94=;
-        b=KJTIZXEJDZwiCmyENBWikbowTEmVp8Tn9KwuFJccaUuwTj5cBBoJDrbhBxVZgALwdk
-         /B+Jg1g6ruqNJ9JHlo5jVbk6KHEym/XQ0MkidRmUCkdWb64YD+JUj3gtBOd1JH4NG3wX
-         EenDfxhpVYJrfECW0xcKp+kQp8KDC4fbMs1f/sMYSZLj2knubBhIbJnIVp5ouxkdnlyj
-         wJPr5exXZu0odjX5WhiiQmFEXDCQCrp1604G0tHOTL+nfINtwB5B2ujTTo04XWLAn2/B
-         5xq8a72k6jVugbAMaao3MOaojrUtuJvF7aMwSQetLFxZUDhr9sP/OFixTgkMeMFCc8zs
-         sHIw==
-X-Forwarded-Encrypted: i=1; AL+hErENy924HX1QlQv0fLePj0/3XbiBVh2y6/4cn+UjCep50/qQEv4Kxy5mbUoEZIIPcMg7WN29GlQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIhOEE2dEf4XAWME5NpSyrbJtySvvU/QVXsLe0O+TcExK88owH
-	QiqzgFb+TDiBN5eiWY3fDhDID1PP+9G809UpSSZPcFXsQ+TW2pctOlwK
-X-Gm-Gg: AZFdTZd/wwn4f4vuQRs2TW2OgOEmkZnaPQo0wGnGKXhlx9zZ5RkueX1mOGKFMN8SihT
-	atPziv39zwgWRtKit6Zl+tsfU0nrhGNDaaL+HjGkBAT2KOLc8NFHxX/lT1ts00pwxT8iJjjignA
-	eTO2ch1ShvLPHgHzUY89RQDfU8R6cbxxRye94pnWLHRexFJz/0kJqeMSUAcsafdbY8UZuuHmhxn
-	NvnGYohgZqs9oZYslEg9Ybp/E61eSSufhcBRqTnx5T2JAK4Pit7JeY8o8o4mCgG8BWggHwQKTfY
-	6ZAuKpYkw3GiS1OAUKnT17+KXRS175ip82Ul73vN34Uz27Q7dXoNAIdBtKO49Q+GcxfUsHwMqi7
-	WguKzQMw1McsmZQkYRqC2wtVM/3fTax4VwTZNjw1z6Hx3gnrv/+Vl3Aymfm9WAXLAVTWODXnZbZ
-	rTRzaIFMkwWfDqtFsMkZkJ9Y9RlBUzeGQMqU73ri9g7y2/chSbFalVXKv1CPYTWHT83EJmRpW4q
-	nJFNfDOPuy6BGi6OBLpxRycBS3r5xlxLYB1q8Fyi6swcS1p864Lqyp+fThBSwRe74XOCdS9EUvB
-	n6S4PAZpMzZcaVQdOLpvkjw7KUG8ccueA8wUHyygsio8TWQubfri43FOWEh0ejIROywYqH5HotU
-	sIRG3u0KBUGMHoSAEpJBeAbfQDBGMaFfUAcI9vejKeR2COw==
-X-Received: by 2002:a05:693c:69dc:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-389bc548511mr4351613eec.12.1796863354279;
-        Wed, 09 Dec 2026 16:42:34 -0800 (PST)
+        bh=llpPIarkhThJgjcxARA2Y3Uzz8J4NmHKgxoQIRQtvKY=;
+        b=FD0OrUgS7xar2Df8+1ySuKW2wXNEagVADnQXPkXAZV25jH3hJvMwelIbMcjxB0VkDt
+         po9ExlrMNqsIzKw+pHncDrjoxozmpFGJK2/v2GwwMl1Y3Z2ESj5aDTHnfoR4scXnhpKq
+         a8JYaSxu1blY1w1Ciz9ZMksHKZVVfhH7XJ37WYachC5pgeWNBBLdtpiTcbxWsqpSXSuR
+         1fXwB0J5u9NV8xIniaRVwW2DohnBmMgIiHczjj7t0ZxmzwL8uy0CE8ohNvXI00BURqyW
+         4gE0JO6jmRNW/I4Zfd+ZxuWiTF39CG9FvY4OqEAjnMCueEc/VCNBwlMJl7d77nIvW46/
+         PSLg==
+X-Forwarded-Encrypted: i=1; AL+hErEROSut915/ZAj4Z33p5h8+rWLOSzPWHli0QGu6PP719pfpxf/2H9kOO47Mn41sbgqjBorEh5E=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGqRs5s72WzDDzr93mLXe8kCc49yH6OVNV7oxLgvtbXrwi+CN3m
+	Y0vR5Xcn4vHe/ovk1Gdi7I4TeOUzeSHdoCGuY3jaUIZZ30E/voYCJIv7wjDWOA==
+X-Gm-Gg: AZFdTZfN6hUf+BgR890GO3LTbWQmaM965rgVJXVCkZAXtM+yitnjnUEkw+ilfhj52+D
+	f24gpKn7Vg603GKT9iCDj/stIyZGCqWuiSKHjsqwjquTOYw3Fk9bnftm8XTDrFpD7+ZonFZ5tLq
+	YYjVWAAk1a8HzhxL0DwyMLn7ykkRNPJuJHDhgwE6VzDSrg1znLxdmv8pVM44PsCc4q8Y0nDGpqQ
+	B6LNcxqq1+q3Br6ABi9PlJgExAR8fiM9GbtaewmJqUoVooRxvkqg6OxEfwzUpwRt//3flzm48fg
+	5f74bk6KDOPgv2lMlvOHq4ZkI52/2+cFqc9FdF7yc0xEBHPsaSIiSa2ZNaIbuH5bJKT3YPCKvU3
+	6efRvk+Fk484M8yHuWuaPS6UC2j98TtUxBPizkStEZQNqVE+GLtvt0fBqIUk/5caVY0BZr7Dxse
+	sgmrAnn30nIZKkEuB/r6GtIVebsLWNBHWj6LhbuWrNXcBksROIyxx7Z326k2D8U5Lre2InJRfCB
+	EtM5YlEv2sKNJR8hmG8u3qx1fCeVdEEJiqvg0T7elu8lWXhXDtkiIo3L9hB8fJRESbfTU+h8929
+	Zxjfvfq89Ia/WgmEJsRYMbSbwWnS43rS4DB2d7nvhCMn7UwDyj4RzLvIEk8iDSMxTXMP6UpjohL
+	6oOrM7/mVy45vYhVT0QqIL7XGE+JHdDRJ0S6yYA3maZ7E4Q==
+X-Received: by 2002:a05:7300:f80a:b0:389:9f31:5600 with SMTP id 5a478bee46e88-389bc5926e4mr4335299eec.38.1796863352803;
+        Wed, 09 Dec 2026 16:42:32 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:938c:785e:de19:4304])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2683fsm13741808eec.9.2026.12.09.16.42.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:42:33 -0800 (PST)
+        Wed, 09 Dec 2026 16:42:32 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
@@ -87,9 +87,9 @@ Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Ido Schimmel <idosch@nvidia.com>,
 	Nikolay Aleksandrov <razor@blackwall.org>,
 	bridge@lists.linux.dev
-Subject: [PATCH iproute2-next v3 2/2] bridge: fdb: do not truncate the brport ifindex on flush
-Date: Wed,  9 Dec 2026 16:42:30 -0800
-Message-ID: <20261210004230.600248-3-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next v3 1/2] ll_map: parse "ifN" interface indices strictly
+Date: Wed,  9 Dec 2026 16:42:29 -0800
+Message-ID: <20261210004230.600248-2-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210004230.600248-1-dave.seddon.ca@gmail.com>
 References: <20261210004230.600248-1-dave.seddon.ca@gmail.com>
@@ -104,72 +104,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bridge fdb flush keeps the brport ifindex in a short, so an ifindex
-above 32767 is not sent correctly. The kernel hands out ifindexes in
-increasing order, so a host that creates many interfaces gets there.
-With pa at ifindex 32768
+When no interface has the given name, ll_name_to_index() reads it as
+"ifN", an interface index, with sscanf("if%u"). That stops at the first
+character that is not part of a number and does not check the range, so
+with an interface at index 5
 
-  # ip link add br0 type bridge
-  # ip link add pa index 32768 master br0 type dummy
-  # ip link add pb index 100 master br0 type dummy
-  # bridge fdb add 02:00:00:00:00:0b dev pb master static
-  # bridge fdb flush dev br0 brport pa static
+  # ip link set dev if5x up
+  # ip link set dev if4294967301 up
+  # ip link set dev if-4294967291 up
 
-leaves the port out of the request and flushes every port, including
-pb; with 65636 it flushes pb instead of pa.
+each brings up that interface, and a value above INT_MAX, which no
+interface can have, is returned to the caller.
 
-Keep the ifindex unsigned, as ll_name_to_index() returns it, and send
-it whenever brport is given.
+Parse the number with strtoul() and accept only decimal digits to the
+end of the name, with a value up to INT_MAX.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-v3: the check for a value above INT_MAX is now in patch 1.
-v2: keep the declarations in reverse xmas tree order (Nikolay).
+Tested with a table of 29 names: 14 failures on x86-64 and 15 on
+32-bit x86 before; none after. "if5", "if005" and "if2147483647" are
+read as before.
 
-Tested in a new netns per row, with one static entry on each of pa and
-pb, then "bridge fdb flush dev br0 brport pa static". Entries left:
+A name that is not all digits after "if" was taken as an interface
+index before and is "not found" now, in every caller of
+ll_name_to_index(). A real interface with such a name is not affected:
+it is looked up by name first.
 
-  ifindex of pa   before          after
-  32767           pb              pb
-  32768           none            pb
-  65536           pa pb (error)   pb
-  65636           pa              pb
-  2147483647      none            pb
+ lib/ll_map.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
- bridge/fdb.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/bridge/fdb.c b/bridge/fdb.c
-index 05f093b5..b6019c5d 100644
---- a/bridge/fdb.c
-+++ b/bridge/fdb.c
-@@ -758,8 +758,8 @@ static int fdb_flush(int argc, char **argv)
- 	};
- 	unsigned short ndm_state_mask = 0;
- 	unsigned short ndm_flags_mask = 0;
--	short vid = -1, brport_ifidx = -1;
- 	char *d = NULL, *brport = NULL;
-+	unsigned int brport_ifidx = 0;
- 	unsigned short ndm_flags = 0;
- 	unsigned short ndm_state = 0;
- 	unsigned long src_vni = ~0;
-@@ -767,6 +767,7 @@ static int fdb_flush(int argc, char **argv)
- 	unsigned long port = 0;
- 	inet_prefix dst;
- 	int dst_ok = 0;
-+	short vid = -1;
- 	__u32 nhid = 0;
- 	char *endptr;
+diff --git a/lib/ll_map.c b/lib/ll_map.c
+index 21dd1249..cd7d3a78 100644
+--- a/lib/ll_map.c
++++ b/lib/ll_map.c
+@@ -9,6 +9,8 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <fcntl.h>
++#include <errno.h>
++#include <limits.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <string.h>
+@@ -254,11 +256,17 @@ const char *ll_idx_n2a(unsigned int idx)
  
-@@ -912,7 +913,7 @@ static int fdb_flush(int argc, char **argv)
+ static unsigned int ll_idx_a2n(const char *name)
+ {
+-	unsigned int idx;
++	unsigned long idx;
++	char *end;
  
- 	req.ndm.ndm_flags = ndm_flags;
- 	req.ndm.ndm_state = ndm_state;
--	if (brport_ifidx > -1)
-+	if (brport)
- 		addattr32(&req.n, sizeof(req), NDA_IFINDEX, brport_ifidx);
- 	if (vid > -1)
- 		addattr16(&req.n, sizeof(req), NDA_VLAN, vid);
+-	if (sscanf(name, "if%u", &idx) != 1)
++	if (strncmp(name, "if", 2) != 0 || name[2] < '0' || name[2] > '9')
+ 		return 0;
+-	return idx;
++
++	errno = 0;
++	idx = strtoul(name + 2, &end, 10);
++	if (errno || *end || idx > INT_MAX)
++		return 0;
++	return (unsigned int)idx;
+ }
+ 
+ static int ll_link_get(const char *name, int index)
 -- 
 2.56.0
 
