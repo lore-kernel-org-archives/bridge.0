@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009504;
-	b=pkDJS95NQsTOk5icsIVc1ZT4nn5Hlp/9qOOaTGadMdvRh0YsWND9+ENt6sgmyo7nWkqB
-	 tTwzdLNNh3KwDmCNttiwF0lyEivpsmHSfJyqYRz8N+0fOzvnFbz/309ENPVnvQ9nMbVW2
-	 s5U8J8Cq4jXnuaKwvNghZqa/Y9QcjC7lJxYrvOT+fWt4CLQJcKFjW1Se+An+HPXSK2zzo
-	 ICuKDFddCBjgM/b26w24TNLZqiB3nKXrv9axw0FCXhOPqDENx+9m3ow+92mO7B9NDHdWp
-	 bBxqd2gZZ35UJck5t5s+djHpz3WRfO7erRP47pFQp0TGcs2gqvBiX8YnZY31W4+c+Bw==
+	t=1797009505;
+	b=LhPwZKzWaH3FN/X4sDMploLYkp03UaGAq+RRxkzBW6vDsnQ4qTzGTQQdTjjTGBU0W9b6
+	 CVUYHMompqnNuKsmtpawOk4wk8+YKcMoxOC+yFSgB7Bpqh5MgWtyADn/3TZxdPsntpGtw
+	 ocq+B5j2ZwTOkdzhBUx+IGHhWkL+MgYvep25EngNxXhZpaIRZDhAsqkNmhMZz7lUM5tN1
+	 4nJKdnSkVBu08UiAhxJw7a2PAgdZg7AP717KJxq8uDJVf9c4jwpN13mq6fka454qZFldU
+	 rkmF+QJrD6ZiQxMkKCd1QE2cBK53RQisMIZGPU+NX/eOzDwNNCxz3xlbh4fnoO9lVtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009504;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Fki0+Yi531hszRei7vT3X/3g+iqUIoVVeJts/GksgPI=;
-	b=uBo5U7khiMKMQl23x362qrV9CbRXiSL2R9rfKNgMu8SU1sUbo3V+R5wHkODUbQ09O4B0
-	 C5fmEM/zO33uyQnFLVS20xneJd55mHYPv9JL0bNexsnT2M9CpcUsJwUYHi7y47SloPss3
-	 anArC2qnF9z5WsE3D7nFzQQloQJJ6j8NMHCvyt7GYCKG/zbbZnbmEQKc+RXOwCeoxJ+ln
-	 4GcIGI6cY+whkIYZwxTv6xQv+6fS8aY3nlFJs6tFFH7VxsO6FWy96d0KleI1VaX0hh4V/
-	 hN2OXcTXdXMyv89qFYrwxAOJ2fQWKUAWpXwc7PQxH0Hs8qZrP/pE6utLDHgcZqqJn2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009505;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M/5losfA2jmWe8lckX+23pu3wFPFZbw9fMoogjmJxCo=;
+	b=DoXuZkaJrIXsX9jNMO6UetktCEkLhdc3xvc+W9K3l5FdCJFXC4qJgOG8q9dccxYra1io
+	 cz2OOeG4RMXScqHiOLxClSV7nlq/m6751Ocqjzmw0j7ztnk/+NUORuWGAm4jvdsHjA5Rc
+	 xEsIInJ4TSLSoFvkzr6fbtCgZNDuL1rU+6y2X8BT7MFJoHdPP9VYA2nPEyR1jSBD1PyzH
+	 I2pB0oi/NLQkjPBozNmupgct/EmK/4RQQa37Ve5zdnLT/XOTTgEkxl4bh8LFFE01Opc/3
+	 Eep6muprb3j9sIvVTifJcH40J9U2ILbxHKKzB/2+AS9bwd+Z2Wfx3CuZuuOeeJ3VcaA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMXRC8iO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EW7GFgyi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FECC606A31A;
-	Fri, 11 Dec 2026 17:18:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D541606A685;
+	Fri, 11 Dec 2026 17:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMXRC8iO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EW7GFgyi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797009504;
-	b=z9FNJCawg/Laty05mS9gIDvEB4B/pmGb4mxJh9XXaQ1GNxB6OY2VSixwJcv9L8lh7DOi
-	 qQC4P+9m6J6Mg3/T8Myb0Ttk1KqUEbLCyPHS6kIICWDYDEkKi46XEAaSpHhFzVyhXpjfv
-	 1uGLU5TlPA47MsdecQPcWrb4LWPf984BuhB2gd0IyX6ZLzudqkDIMmtDF9mCuvxbVlIHN
-	 mSpus8fbBp9G5P7ZRihimFUMIoAv81foZ+zPu5CT/7OzwI9QEoL6dN/6b5Whg1ynb9lkb
-	 ROpIxfUJbdY9DMGZXZ7vycDNqkIecUslwDPZOGoggUSGE1tUGgZILL82ryU23x5AolA==
+	t=1797009505;
+	b=tFohSaGmGJXKXEzXB8rCl3C0N9RrPTNu+7OsD1RFMPqH9+NsaOWA8pPvEtB5CHZeDwlM
+	 GDOADGdvGr1k3J7HGss36j1tUeaR7K48rZs0B8T9H82tbrL0pp5XpijzcemARjeFEhvCk
+	 Vglu0zASxr3ua3vEGfVdVakzHKkHR+0wP/WMaZrLk6MxjkKU9LXaskeCoOUiV9wQ4vpB0
+	 as6+LpCv3X4XqSW+EQ9Hw+ElfeYCgmWzIkwIv3949y6qq3Rd3eydKvCLUXR+czVkBwzA/
+	 tF5H/wSkr7Ga2ieREgkG5nDyI1MrO+rg8iH2/A/oW6n7ndDcFOOcSbigY8aKOqG5ZIw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797009504;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Fki0+Yi531hszRei7vT3X/3g+iqUIoVVeJts/GksgPI=;
-	b=Upk2frbM2OQN/fKOQoDkCq1/AFLB/UzxjsjuU1gM/NN9Xt8iNzfcvcBxXPgcUdGtpid8
-	 qDi+E83bUE31jwGMWD78TTT1t8TsYEPSEbe8a7PGfNplHSpVv4jynwe4bvvP3UGJRVDHT
-	 +91cCh6+37+ajtF1DN38wx2N+OS7oHiCTNwOVp1AUzgLlJmUuC74kYpMAF1B4MFO+leCl
-	 hO8h+w36SVdLOkYsPHE6ruEJ2ebp6rPVvGtGcmQoKyRVNnF+BUTCdcgNljrHgepRb00gu
-	 +3B5AmRHmRx79pdDpLz8ZL59cQXPBGVMiSHNKXDpcgzYzFbBT4UgmxiwfWtsePquspA==
+	c=relaxed/relaxed; t=1797009505;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M/5losfA2jmWe8lckX+23pu3wFPFZbw9fMoogjmJxCo=;
+	b=BZ2fSVFE6kDecVBpZ5GlFOn/4ewhOb9QX2lpvpIB3b5UyonLxABGgRqdkYFpkM6b7QyM
+	 xuqsfqFPchf7ZS+BUqtAr2KdjtyOBNHt5WS3uqLcCQc/wSgtzpdyGRUb7YQdQaF4yAf6L
+	 eNlfC7zqun9dcIyiu0a+nt0FyhADlF/9Kvxi2Cz2AX4H0jDMlWY0lg0F7/+OzLzC35DB2
+	 wju59V/uTwjcjMrKP8vLRvBqGJdfldvP8Gk6Sjii9XJa3pD+BdcfLsvVl8+niWZ74NpNj
+	 eCIuHpFu66Ua95u3QS7dCv2Eq5oAlJAJhEMOpJT+iRcCCuaQRb0hvccgnHMlQPS6O5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EE4C1F01562;
-	Fri, 11 Dec 2026 17:18:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 27C231F01567;
+	Fri, 11 Dec 2026 17:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009504;
-	bh=Fki0+Yi531hszRei7vT3X/3g+iqUIoVVeJts/GksgPI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=OMXRC8iOdb+RApxy28j6/8k/RWv3bLay5M4qkyxLMzux/N4UnRj6YBmCdo6chV9FF
-	 xyTB/8HJRhmkHytIfvlJFBGrKa+nV4flBSL7/Tecscf10J2soLIa3m55cTbMBdjzor
-	 7RsCdvFVzHq9NPnb8heCX7RV1OOhD1hU3V1LRdx1UyHatmkp1VZz9uGj75nVmZqMzX
-	 /QMH/R6vts0u+uzRrk+hsGI8GCWVBy/zFA52wxldcDdn4QIl8+XazuuwzYu/Z6Ninf
-	 Gkm3ZItBhVo/wCqAq1tzA0VVREUN3M6b+saDZbCHopeui48MlKQdxDuoIn2JmBrD7s
-	 JMj4k1tR5YuRw==
+	s=k20260515; t=1797009505;
+	bh=M/5losfA2jmWe8lckX+23pu3wFPFZbw9fMoogjmJxCo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EW7GFgyiXzaYbzoPbl8T7RmrFBHzRxrbVXtamR5bYTrU9+tFFwIR/WZiC2pygnX//
+	 V28HUfCW5/W5e3NTQpFctTzMzjeOrsij6bSPvl5z/H1XQObNxHxMeA0cg/eBLKwUSW
+	 PXWAyZDCpwqS7ryHfSYua1613v9XblVNYULx9a4sh6m61YTNtFYclCBMIng01r0Ce8
+	 9NopY5DsgKbwqg0okKUFIRnHeAJTLFGZHDn+ONutw+4+1SeOgGXYSI8T+IvwwxqrRz
+	 uZhQoB9T+1LSVz3VeusypcnPLHRVERlMH+NfTP3FtMRnSAcsqTsesUSSiyaeLBJtPJ
+	 zZ3ASgtPT2Sow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CC8B5293C;
+	by lkml.kernel.org (Postfix) with ESMTP id A5F655294F;
 	Fri, 11 Dec 2026 17:18:23 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Subject: [PATCH net-next v2 0/3] net: bridge, dsa: pair the MDB additions
- and deletions
-Date: Fri, 11 Dec 2026 17:18:20 +0000
-Message-Id: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+Date: Fri, 11 Dec 2026 17:18:23 +0000
+Subject: [PATCH net-next v2 3/3] net: dsa: count the MDB entries of user
+ ports
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -85,12 +84,9 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAFwwHGsC/2WOyw6CMBBFf4XM2mpbAj5W/odh0ZYBxkghbUWU8
- O+2uHR5Hzn3LuDREXq4ZAs4nMjTYKOQuwxMp2yLjOqoQXJZCslPrK81GxU5VhYyz3le6EYbiPX
- RYUPzhrqBxcAszgGqX+Kf+o4mJFLqauWRaaes6ZI1OGrJHnpFNqUd+TC49/ZpEhvvf34SjDPU4
- oxH3khR4/VFnwfuA0Zmta7rF5BwDOnbAAAA
-X-Change-ID: 20261208-mdb-pair-65233035bfbc
+Message-Id: <20261211-mdb-pair-v2-3-fff1f724b311@wizle.tech>
+References: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+In-Reply-To: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
@@ -104,147 +100,259 @@ Cc: "David S. Miller" <davem@davemloft.net>,
  bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797009502; l=6993;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797009502; l=9229;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=PxLtlePmMn/dDyRfPPK8eQzz1EcXOcIPt/49Rv54Dqk=;
- b=mi2gtABt1jJwrLEr2hpxH5rF0Q0Irt4YiRrHpl5cQtfNckCc7eOCGxsMDQX5XaIdirnE9btlV
- WPmy5YArex+Bcc2lhcol2WH49RF6lG5IUtp3NiI2bL7LmtcVFAdbYHQ
+ bh=QQu6BWGvNbvxfXuzsBS9cqzzoDxVPKm7HlTb0teIOh8=;
+ b=6JBkH8KWWnNtkqgSjB5Sqr/FfPn7KqUEUodEz6N8v7hsTHx2AH4nwhj8afW9Q70tkVk9g0oYk
+ RDk5BnkDhXhBzKA1f0fKkfBejBYBavWRhoG2CI1GJMjAWyOZQ94BF3x
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
  auth_id=1720
 X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
 Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-A switch whose multicast entries are keyed by MAC address and VID cannot
-tell apart IP groups that share a MAC address: when a port leaves one of
-them, its driver removes the port from the entry the other group still
-needs. Answering a review of the lan9645x driver that pointed this out
-[1], Jens Emil Schulz Østergaard showed that the driver cannot count its
-way out of it, as the bridge also notifies switchdev of changes to an
-existing port group, and that the fix belongs in the bridge: either
-notify switchdev only when a port group is created, or pass the group
-address in the object. This series takes the first way. The driver went
-in with a port mask per entry, as most DSA drivers have, and patch 3
-fixes it along with them.
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-Patch 1 notifies switchdev only when the host or a port joins or leaves
-a group. This also keeps the counts of DSA's CPU and DSA ports from
-growing on every change. Patch 2 replays the whole MDB of a port that
-joins or leaves the bridge, also with snooping disabled, and goes on
-with the deletions past a failed one. Patch 3 counts the MDB entries of
-DSA user ports, so that an entry stays on a port until its last group
-is left, and deletes what is left of them when the port leaves a
-bridge. A user port's deletion of an entry the driver refused returns
--EOPNOTSUPP, which switchdev does not report as a failure, and an entry
-the driver fails to delete is dropped all the same, as the bridge does
-not retry.
+IP groups that map to the same MAC address reach a port as additions of
+the same MDB entry, one for each group. DSA counts the entries of CPU and
+DSA ports, but passes those of user ports straight to the driver, so the
+deletion of one group removes the entry from the port while another
+group still needs it, and the switch stops forwarding that group there.
 
-What user space sees changes in one way: the notification of a replace
-carries the offload flags the entry already had, and a replace no longer
-retries an offload that failed.
+Count the entries of user ports too. The bridge notifies switchdev of
+each group joined and left, and replays them all when a port joins or
+leaves, so the additions and deletions pair up. An entry whose addition
+the driver refused is not counted, and its deletion on a user port
+returns -EOPNOTSUPP, as it is not offloaded there. An entry the driver
+fails to delete from a user port is dropped all the same: the bridge
+does not retry the deletion, and the entry kept would hide later
+additions from the driver.
 
-The problem showed up on an RTL9301 switch, with the rtl_otto DSA driver
-of OpenWrt, which is not upstream, and its MDB offload, which is not yet
-merged there [2]. The series was tested there, backported to 6.18. The
-port mask of 01:00:5e:01:01:01 in VLAN 3 was read from the switch after
-each step:
+For the same reason, a user port leaving a bridge deletes what is left
+of its entries there. The deletions the bridge replays do not cover an
+addition that the switchdev deferred queue delivers after them, and an
+addition replay that failed partway is not undone.
 
-- lan25 in 239.1.1.1 and 239.129.1.1, lan26 in 239.129.1.1, then lan25
-  leaves 239.1.1.1: lan25 stays in the entry and gets 100 of 100
-  datagrams sent to 239.129.1.1, against 0 of 100 before;
-- (*, G) and (S, G) on one port: the port stays after the (S, G) is
-  deleted and goes with the (*, G);
-- a port group replaced twice, then deleted: the entry goes;
-- a host join replaced, then deleted: the CPU port goes;
-- IGMPv3 reports EXCLUDE {}, BLOCK {S}, then TO_IN {}: the entry goes
-  after the last member queries;
-- a port in a group leaves the bridge, with snooping enabled and with
-  it disabled: the entry goes, and after the port is back, a group
-  joined and left again leaves nothing behind;
-- the host joins a group, snooping is disabled, a port leaves the
-  bridge and comes back, snooping is enabled again and the host leaves:
-  the entry goes, and no failed deletion is logged.
-
-These ran on v1. v2 drops v1's patch 3 and makes DSA delete what a port
-leaves behind; it has not been on the switch yet.
-
-In an arm64 VM without KVM, bridge_mdb, bridge_mdb_host, bridge_mdb_max
-and bridge_mdb_port_down pass with and without the series. In four runs
-of bridge_igmp and bridge_mld on each kernel, their exclude timeout
-tests failed every time, and their exclude -> block tests passed once or
-twice out of four, with and without the series alike, which I put down
-to the emulation being too slow for their timers. One run on v2 gave the
-same: the four bridge_mdb tests pass, and bridge_igmp and bridge_mld
-fail only their exclude timeout and exclude -> block tests.
-
-On veth, which reaches switchdev with no driver behind it, a port group
-added, replaced twice and deleted made 4 additions and 2 deletions
-before the series and 2 and 2 with it; a host join added, replaced and
-deleted made 2 and 1, then 1 and 1; and IGMPv3 reports EXCLUDE {},
-BLOCK {S1} and ALLOW {S2} followed by a deletion made 6 and 3, then 3
-and 3. v2 makes the same calls.
-
-The dropping of an entry in patch 3 came out of a review of the series
-with an LLM and was not seen at runtime. The deletion of what a port
-leaves behind was tested on dsa_loop, given MDB operations that return
-0 and a bridge knob that skips the deletion replay, both for the test
-only: with 239.1.1.1 and 239.129.1.1 on lan1, lan1 leaving the bridge
-deletes 01:00:5e:01:01:01 once, and after lan1 is back, adding
-239.1.1.1 reaches the driver. Without the deletion, that addition only
-raised the count to 3.
-
-Four cases stay as they were. The replay skips every group of a port
-whose MAC address and VID match an addition still in the deferred
-queue, so a port that joins a LAG already in the bridge can get one
-addition for two groups. It replays host joins of (S, G) entries, which
-are never notified, so the CPU port can get more additions than
-deletions. A replay of additions that fails partway is not undone, and
-an addition still deferred when a port leaves is delivered after the
-deletion replay, so the port gets an entry the bridge no longer pairs.
-Patch 3 deletes such entries from a DSA user port when it leaves the
-bridge; on the CPU and DSA ports they stay.
-
-The analysis, the code, the changelogs and this letter were drafted with
-Claude Opus 5.5 (Anthropic), which also ran the tests. I reviewed all of
-it and answer for it.
-
-[1] https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
-[2] https://github.com/openwrt/openwrt/pull/27138
-
-Changes in v2:
-- Drop v1's patch 3, which processed the deferred switchdev events
-  before the deletion replay instead of after it: a deletion queued
-  between that and the MDB scan reached the port only after it had
-  left, too late for its driver. Sashiko's review pointed this out.
-- Patch 3: delete what is left of a user port's MDB entries when it
-  leaves a bridge. Test it on dsa_loop. Update the comments on
-  dsa_port::mdbs and on the address tracepoints.
-- Link to v1: https://patch.msgid.link/20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech
-
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
-Anatoliy Oleinikov (3):
-      net: bridge: mdb: notify switchdev only when a group is joined or left
-      net: bridge: switchdev: replay the whole MDB of a port
-      net: dsa: count the MDB entries of user ports
-
  Documentation/networking/dsa/dsa.rst |  4 ++-
  include/net/dsa.h                    |  5 +--
- net/bridge/br_mdb.c                  | 35 ++++++++++++++-----
- net/bridge/br_multicast.c            |  8 ++---
- net/bridge/br_private.h              |  4 +--
- net/bridge/br_switchdev.c            |  8 ++---
  net/dsa/port.c                       |  1 +
  net/dsa/switch.c                     | 65 ++++++++++++++++++++++++++----------
  net/dsa/switch.h                     |  2 ++
  net/dsa/trace.h                      | 18 +++++-----
- 10 files changed, 100 insertions(+), 50 deletions(-)
----
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
-change-id: 20261208-mdb-pair-65233035bfbc
+ 6 files changed, 65 insertions(+), 30 deletions(-)
 
-Best regards,
---  
-Anatoliy Oleinikov <admin@wizle.tech>
+diff --git a/Documentation/networking/dsa/dsa.rst b/Documentation/networking/dsa/dsa.rst
+index 7edfdd555f05..ab3462496da8 100644
+--- a/Documentation/networking/dsa/dsa.rst
++++ b/Documentation/networking/dsa/dsa.rst
+@@ -1013,7 +1013,9 @@ Bridge VLAN filtering
+ - ``port_mdb_add``: bridge layer function invoked when the bridge wants to install
+   a multicast database entry. The switch hardware should be programmed with the
+   specified address in the specified VLAN ID in the forwarding database
+-  associated with this VLAN ID.
++  associated with this VLAN ID. DSA counts the entries of every port, so that
++  IP groups which map to the same address install it once and remove it with
++  the last of them.
+ 
+ - ``port_mdb_del``: bridge layer function invoked when the bridge wants to remove a
+   multicast database entry, the switch hardware should be programmed to delete
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 09f3043d57f0..097689b751c7 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -319,8 +319,9 @@ struct dsa_port {
+ 	 */
+ 	const struct ethtool_ops *orig_ethtool_ops;
+ 
+-	/* List of MAC addresses that must be forwarded on this port.
+-	 * These are only valid on CPU ports and DSA links.
++	/* MAC addresses that must be forwarded on this port, counted by
++	 * their users: unicast ones on CPU ports and DSA links, multicast
++	 * ones on every port.
+ 	 */
+ 	struct mutex		addr_lists_lock;
+ 	struct list_head	fdbs;
+diff --git a/net/dsa/port.c b/net/dsa/port.c
+index 54c970984095..75c07fe1069a 100644
+--- a/net/dsa/port.c
++++ b/net/dsa/port.c
+@@ -463,6 +463,7 @@ static void dsa_port_bridge_destroy(struct dsa_port *dp,
+ {
+ 	struct dsa_bridge *bridge = dp->bridge;
+ 
++	dsa_port_bridge_mdb_flush(dp);
+ 	dp->bridge = NULL;
+ 
+ 	if (!refcount_dec_and_test(&bridge->refcount))
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index e9bef66fea31..c8c9e260ea70 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -173,14 +173,9 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
+ 
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_add(ds, port, mdb, db);
+-		trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
+-
+-		return err;
+-	}
+-
++	/* Counted on user ports too: IP groups that share a MAC address each
++	 * add it.
++	 */
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+@@ -225,20 +220,13 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
+ 
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_del(ds, port, mdb, db);
+-		trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-
+-		return err;
+-	}
+-
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+ 	if (!a) {
+ 		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
+-		err = -ENOENT;
++		/* The driver may have refused to offload it to a user port */
++		err = dsa_port_is_user(dp) ? -EOPNOTSUPP : -ENOENT;
+ 		goto out;
+ 	}
+ 
+@@ -250,7 +238,10 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 
+ 	err = ds->ops->port_mdb_del(ds, port, mdb, db);
+ 	trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-	if (err) {
++	/* The bridge does not retry a deletion from a user port, and the entry
++	 * kept would hide its later additions from the driver.
++	 */
++	if (err && !dsa_port_is_user(dp)) {
+ 		refcount_set(&a->refcount, 1);
+ 		goto out;
+ 	}
+@@ -264,6 +255,44 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 	return err;
+ }
+ 
++/* Delete what is left of the MDB of a user port on its way out of a bridge.
++ * The deletions the bridge replays miss an addition that the switchdev
++ * deferred queue delivers after them, and an addition replay that failed
++ * partway is not undone.
++ */
++void dsa_port_bridge_mdb_flush(struct dsa_port *dp)
++{
++	struct dsa_db db = {
++		.type = DSA_DB_BRIDGE,
++		.bridge = *dp->bridge,
++	};
++	struct dsa_switch *ds = dp->ds;
++	struct dsa_mac_addr *a, *tmp;
++
++	if (!ds->fdb_isolation)
++		db.bridge.num = 0;
++
++	mutex_lock(&dp->addr_lists_lock);
++
++	list_for_each_entry_safe(a, tmp, &dp->mdbs, list) {
++		struct switchdev_obj_port_mdb mdb = {
++			.vid = a->vid,
++		};
++		int err;
++
++		if (!dsa_db_equal(&a->db, &db))
++			continue;
++
++		ether_addr_copy(mdb.addr, a->addr);
++		err = ds->ops->port_mdb_del(ds, dp->index, &mdb, db);
++		trace_dsa_mdb_del_hw(dp, a->addr, a->vid, &db, err);
++		list_del(&a->list);
++		kfree(a);
++	}
++
++	mutex_unlock(&dp->addr_lists_lock);
++}
++
+ static int dsa_port_do_fdb_add(struct dsa_port *dp, const unsigned char *addr,
+ 			       u16 vid, struct dsa_db db)
+ {
+diff --git a/net/dsa/switch.h b/net/dsa/switch.h
+index 5362ee9bfb68..b7ec11cfd00b 100644
+--- a/net/dsa/switch.h
++++ b/net/dsa/switch.h
+@@ -121,4 +121,6 @@ int dsa_broadcast(unsigned long e, void *v);
+ int dsa_switch_register_notifier(struct dsa_switch *ds);
+ void dsa_switch_unregister_notifier(struct dsa_switch *ds);
+ 
++void dsa_port_bridge_mdb_flush(struct dsa_port *dp);
++
+ #endif
+diff --git a/net/dsa/trace.h b/net/dsa/trace.h
+index 83f3e5f78491..9e556ca4cc67 100644
+--- a/net/dsa/trace.h
++++ b/net/dsa/trace.h
+@@ -53,9 +53,9 @@ DECLARE_EVENT_CLASS(dsa_port_addr_op_hw,
+ 		  __entry->vid, __entry->db_buf, __entry->err)
+ );
+ 
+-/* Add unicast/multicast address to hardware, either on user ports
+- * (where no refcounting is kept), or on shared ports when the entry
+- * is first seen and its refcount is 1.
++/* Add unicast/multicast address to hardware, either unicast on user ports
++ * (where no refcounting is kept), or when the entry is first seen and its
++ * refcount is 1.
+  */
+ DEFINE_EVENT(dsa_port_addr_op_hw, dsa_fdb_add_hw,
+ 	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
+@@ -67,8 +67,8 @@ DEFINE_EVENT(dsa_port_addr_op_hw, dsa_mdb_add_hw,
+ 		      u16 vid, const struct dsa_db *db, int err),
+ 	     TP_ARGS(dp, addr, vid, db, err));
+ 
+-/* Delete unicast/multicast address from hardware, either on user ports or
+- * when the refcount on shared ports reaches 0
++/* Delete unicast/multicast address from hardware, either unicast on user
++ * ports or when the refcount reaches 0
+  */
+ DEFINE_EVENT(dsa_port_addr_op_hw, dsa_fdb_del_hw,
+ 	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
+@@ -112,7 +112,9 @@ DECLARE_EVENT_CLASS(dsa_port_addr_op_refcount,
+ 		  __entry->vid, __entry->db_buf, __entry->refcount)
+ );
+ 
+-/* Bump the refcount of an existing unicast/multicast address on shared ports */
++/* Bump the refcount of an existing address: unicast on shared ports, or
++ * multicast on any port
++ */
+ DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_fdb_add_bump,
+ 	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
+ 		      u16 vid, const struct dsa_db *db,
+@@ -125,9 +127,7 @@ DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_mdb_add_bump,
+ 		      const refcount_t *refcount),
+ 	     TP_ARGS(dp, addr, vid, db, refcount));
+ 
+-/* Drop the refcount of a multicast address that we still keep on
+- * shared ports
+- */
++/* Drop the refcount of an address that we still keep on the port */
+ DEFINE_EVENT(dsa_port_addr_op_refcount, dsa_fdb_del_drop,
+ 	     TP_PROTO(const struct dsa_port *dp, const unsigned char *addr,
+ 		      u16 vid, const struct dsa_db *db,
+
+-- 
+2.39.5
 
 
