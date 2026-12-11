@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987872;
-	b=CumyUeucsuPB1fLl3LgQYDx4zsEVkHSx+VKIz0BqyqK/UKqJBbdIT3q1BNx06+kUWDP5
-	 qPOaBTdYAwKG5r+sG2rcIZFYC5/pHpvSW7nk24UzrkrKDg8gTQhUFbvBfWXOQKdrZ5hyM
-	 +eO81CRwUG6EaDn5O2w28oFjrA/oWbW3RGrdxfK1eyDtIjTr/AGZtX/o6lbUxk9nqIofN
-	 SSsl3xcwyJfjoLrwNYkDWS/6PBHgs4qBXDFLdH+A5damQCxc0c+2kNYFVkAItoAk83GQf
-	 OG9zgLJGg/DAADda8DGuNPFfEzdTsbBakrk8UXrrpgu/6Dyg0AkhoIk09AteRw3lWdw==
+	t=1796987874;
+	b=zs8ysBHWmiQh+ZRwifAWEqxGc8d9RuQ5LLLnTqiTA7qUBoqnHldtM5lfOHbd5m+YIjSm
+	 ohRVJKM2ab5bGNjNtYs7SIKZejP1aw5knpph5rPhWNru9tHYqT9EHYJ98pkjCSuRFjLOO
+	 C2rbE1f+KsnDMawZo0AdiIgUkkWHdFjvaaxyuM734Y/6yikpQjCwNYMWFvEabtvWRQ1qO
+	 mcDyFRA22QXQ4DufJFTfrumk+TlxfbSloZ7nMy1UOrVY8AjDExLsAzzwlbjRuV0ki4nmA
+	 j5o/ddhV76hs2oLUBUI9fRRn+AGCfV3oHEaKyiOCWg1KGLC7vwx108kvRqskTEW2PrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987874;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
-	b=Njl+/aupgjcayJUGQ536+B1qTeWghfTP7hL1uc5ZTTs1Sx1XTv5lM0eHbm9zRocUyGRz
-	 VU9js4hCXBR2T/US0q67Tbi6OUT6hLMir/WcAtxcEoaHrhhI9FivQpy0QZd6my/ic8ppW
-	 0DrYQ6zd6ttcgA8r/x/uKhERRE+0/96wGKuqOyQZiXzOqJgrXXF3OQbPc4p53DDTadE84
-	 5owyFdZv1TsA3CmbrFJU6nmw4T/L3d2zhmVIyqiz8G/dPlJIHYd53gX6YvabXWrNBWjNm
-	 DVRmJlsoBJITRm1SGj+xB60esB0gaXUBIWLpYw8+UUdWNKDGgqWkdMU2Mbr5aA7RZ/w==
+	bh=vGKbd6Pzxjn/mioMg4wqbkDs5Hzekjg94MjJfZJ1HVA=;
+	b=JYI6gNOuGhbJCPthG6LIQCIB1uBfR03/EusN4szQFE2LaMAM1tKr0gZwwK01qosvsejK
+	 JF4I65ysPz8OB1d8XUPbrpzj4SBcv+QdQZ+zaQ0X7gMvExfbEh+aW+oktn5/IpUdjPltS
+	 BW+aXB5bGoWmeTn6Ygu0teldVb8zYQ98k49xHdpM6ISRBCE4q42koWiD8bafB2ysDUk7n
+	 Jurm3Hshk2q6oe39GkXJi9LYO1RAoBO+iU6ElX/pSBmTTU4LxqoOCy1PaoNLUpcxNJIKp
+	 m9ntGOo2WYnf9hkkDQWVZlu6ZbNT3BVzwoLl3Zmx/Y9s7ywkPGMDlSwmZz6sy3WgNFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgL7lQh7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E159606A31A;
-	Fri, 11 Dec 2026 11:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C57606A327;
+	Fri, 11 Dec 2026 11:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA191F0092B;
-	Fri, 11 Dec 2026 11:17:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgL7lQh7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF8E1F0092B;
+	Fri, 11 Dec 2026 11:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987872;
-	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
+	s=k20260515; t=1796987874;
+	bh=vGKbd6Pzxjn/mioMg4wqbkDs5Hzekjg94MjJfZJ1HVA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RU7NMoMyuRZITblFB3jzoqkytCd1m5EEYsjjfWfQwJnCkBMEiNUoGyiEsHJewOhdN
-	 u2+d/lKJF93s6oyV2lDjbBhYf+Uerx3Un9mK1I1QAJqmAv/Zbsrz4PUyziaJ4Ut5rP
-	 xTzP11+celDH6yXCBmaw3CTVHmcBdBa6iDGquS4NOczAYQN0+9CyvzyH9T4QJmKT34
-	 a9Yr7z6hoh6VvLMQ+WxVzgRhKcJqT+UgRej5gn2T60en+BXMPVSPtEFTJnrms664nD
-	 r/xm2betzVCOFfX/rWHmxbayvXtL7fJhG+vAu/PncCF86tVPO31eJUXFqu4XW+c81+
-	 lGH0ZxaN9Ro4g==
-Subject: Re: [PATCH net-next 1/4] net: bridge: mdb: notify switchdev only when
- a group is joined or left
+	b=FgL7lQh7Axo8XOIbxxGAZEfRDo7TjyVMgvq6erZ88Cf96GVicuiGUGPbK0lhWiUGL
+	 DVrz3kCOMY87OUKE1nh/u7ivkLTuZiLMhxJMBAGoKTEGZkpmLE2XxxIEd0IiO3MkuY
+	 9hTDENMVCbXgHiQXQdlXohPByDY9RN45TGcAbd78RPJfjKJLRuLprhilfLef1IFmlC
+	 26ZAIMf2R6A4VnKplNx4NVj1K6NFOgx8oj8zNEQZwhcsjeNoS+058jF1tjze4F1PuK
+	 PSl0h2uzkqTPA1ng4VdJ+2ex3NVvef8LkbrHJowIlJMpim55sERQBxAscjagArPsiy
+	 jo4CcRwDHxPlQ==
+Subject: Re: [PATCH net-next 2/4] net: bridge: switchdev: replay the whole MDB
+ of a port
 From: netdev-bot+sashiko@kernel.org
 To: admin@wizle.tech
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
  linux-doc@vger.kernel.org
-Date: Fri, 11 Dec 2026 11:17:50 +0000
-Message-ID: <179698787079.3148.15080100016215654298@kernel.org>
-In-Reply-To: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
-References: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
-X-sashiko-severity: High
+Date: Fri, 11 Dec 2026 11:17:52 +0000
+Message-ID: <179698787250.3148.1576661175561181854@kernel.org>
+In-Reply-To: <20261208-mdb-pair-v1-2-eb19e70f21de@wizle.tech>
+References: <20261208-mdb-pair-v1-2-eb19e70f21de@wizle.tech>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
@@ -67,10 +67,10 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,147 +78,161 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch's stated aim is that switchdev additions and
-  deletions pair up.
-- [Low] The commit message describes a user-visible defect: MDB entries
-  on DSA CPU/DSA ports stay forever, because change events are sent to…
+- [Medium] Replaying the MDB while snooping is disabled now writes
+  multicast forwarding entries into switch hardware at a point where the…
+- [Medium] The deletion replay is still dropped completely when a
+  queueing allocation fails.
+- [Low] The commit fixes a user-visible bug but has no Fixes: tag.
 
 --
 
-net: bridge: mdb: notify switchdev only when a group is joined or left
+net: bridge: switchdev: replay the whole MDB of a port
 
-This patch stops passing MDB changes to switchdev, so switchdev is only
-told when the host or a port joins or leaves a group. Changes to an
-entry, such as a replace, IGMPv3/MLDv2 source or filter mode changes,
-group expiry to INCLUDE and (S, G) block/unblock, are now reported to
-user space only. A replace keeps the offload flags the entry already had.
+This commit removes the early return in br_switchdev_mdb_replay() that
+skipped the MDB replay while multicast snooping is disabled. It also
+makes the deletion replay continue past notifier failures instead of
+stopping at the first one.
 
-Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
-
-> Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-> Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> Replay the MDB also with snooping disabled. There is nothing to roll
+> back on a deletion, so go on past the ones that fail.
+>
 > Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 
 [Severity: Low]
-The commit message describes a defect users can see: "an entry added more
-often than deleted stays there for good". Should it carry a Fixes: tag,
-and possibly a stable Cc?
+Should this have a Fixes: tag?
 
-Before this patch, every call site changed here sent
-br_switchdev_mdb_notify(RTM_NEWMDB):
+The commit message describes user-visible effects:
 
-  - the IGMPv3/MLDv2 changed path
-  - (S, G) block/unblock
-  - port group expiry
-  - netlink replace
-  - host join replace
+- a port that joins with snooping disabled misses additions
+- a port that leaves keeps entries its driver was given
 
-Could the tag name the commits that started sending these events to
-switchdev, such as the MDB replace support and the IGMPv3/MLDv2 source
-and filter mode notifications?
+The check being removed was moved into br_switchdev.c by commit
+9776457c784f ("net: bridge: mdb: move all switchdev logic to
+br_switchdev.c"). It was carried over from the original replay helper in
+br_mdb.c.
 
-> diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
-> index be65976c2f32f..783551842abec 100644
-> --- a/net/bridge/br_mdb.c
-> +++ b/net/bridge/br_mdb.c
-> @@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
->  	__br_mdb_notify(dev, mp, pg, type, true);
->  }
+Without the tag, stable maintainers can't tell which kernels this applies
+to. The other fixes in the series that depend on it are missing the same
+information.
+
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 908f11c98a36b..b9f653173a023 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
 >  
-> -void br_mdb_flag_change_notify(struct net_device *dev,
-> -			       struct net_bridge_mdb_entry *mp,
-> -			       struct net_bridge_port_group *pg)
-> +/* Switchdev learns only that the host or a port joins or leaves a group, so
-> + * that its additions and deletions pair up: its MDB object has the MAC address
-> + * and the VID only. Other changes of an entry go to user space alone.
-> + */
-> +void br_mdb_change_notify(struct net_device *dev,
-> +			  struct net_bridge_mdb_entry *mp,
-> +			  struct net_bridge_port_group *pg)
+>  	br = netdev_priv(br_dev);
+>  
+> -	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> -		return 0;
+> -
 
-[Severity: High]
-Do host MDB additions and deletions really pair up after this change?
+[Severity: Medium]
+Without this check, a port that starts offloading while snooping is off
+gets SWITCHDEV_PORT_OBJ_ADD for every host-joined group and for every
+port group of its bridge port. Can that put multicast forwarding entries
+into hardware while the bridge expects flooding?
 
-An (S, G) entry can inherit host_joined from its (*, G) entry. None of
-the paths that set or clear the inherited flag notify switchdev:
+With snooping off, the software datapath ignores the MDB:
 
-net/bridge/br_multicast.c:br_multicast_sg_host_state() {
+net/bridge/br_multicast.c:br_mdb_entry_skb_get() {
     ...
-	sg_mp = br_mdb_ip_get(star_mp->br, &sg->key.addr);
-	if (!sg_mp)
-		return;
-	sg_mp->host_joined = true;
-}
-
-net/bridge/br_multicast.c:br_multicast_star_g_host_state() {
-    ...
-			sg_mp->host_joined = star_mp->host_joined;
+	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED) ||
+	    br_multicast_ctx_vlan_global_disabled(brmctx))
+		return NULL;
     ...
 }
 
-br_multicast_sg_del_exclude_ports() also sets sgmp->host_joined = false
-without notifying.
+Documentation/networking/switchdev.rst also says "when IGMP snooping is
+turned off, multicast traffic must be flooded to all ports within the
+same bridge that have mcast_flood=true".
 
-br_switchdev_mdb_populate() drops the source. So any HOST_MDB event for an
-(S, G) entry carries the same MAC/VID as the (*, G) host entry.
+On lan966x, lan966x_port_mc_set(port, false) clears all hardware MDB
+entries when MC_DISABLED arrives. However, lan966x_mdb_ip_add() and
+lan966x_mdb_l2_add() never check port->mcast_ena, and they always write
+the shared MAC table.
 
-Some paths send a deletion that has no matching addition. The "Groups
-with sources cannot be manually host joined" check is only in
-br_mdb_add(). For a request like "bridge mdb del dev br0 port br0 grp G
-src S", __br_mdb_del() acts on the inherited flag:
+For a direct br_add_if(), the deferred MC_DISABLED queued by
+br_multicast_add_port() runs after the replay and clears the entries
+again. When a lan966x port joins a LAG that is already a bridge port, no
+MC_DISABLED follows:
 
-net/bridge/br_mdb.c:__br_mdb_del() {
-    ...
-	if (entry->ifindex == mp->br->dev->ifindex && mp->host_joined) {
-		br_multicast_host_leave(mp, false);
-		err = 0;
-		br_mdb_notify(br->dev, mp, NULL, RTM_DELMDB);
-    ...
-}
+lan966x_lag_port_join()
+  switchdev_bridge_port_offload()
+    br_switchdev_port_offload()
+      nbp_switchdev_sync_objs()
+        br_switchdev_mdb_replay(adding=true)
+          lan966x_handle_port_mdb_add()
+            lan966x_mdb_ip_add()
+              lan966x_mac_ip_learn()
 
-Won't this drop the CPU port entry that DSA added once for the (*, G)
-host join, while (*, G) is still host joined? A later host join of (*, G)
-sends nothing, because host_joined is already set. So the entry is not
-restored.
+Wouldn't the switch then forward the affected group/VID only to
+mdb_entry->ports (plus a CPU copy) instead of flooding it? Listeners on
+other lan966x ports would lose that group's traffic.
 
-br_mdb_flush_host() looks affected in the same way.
-br_multicast_new_group() adds entries with hlist_add_head_rcu(), so the
-(S, G) entries created after their (*, G) are walked first. They still
-carry the inherited flag, and each br_multicast_host_leave(mp, true) on
-them sends one more deletion for the shared MAC/VID.
+DSA drivers have no handler for SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED.
+When DSA ports join after snooping was disabled, the replayed HOST_MDB
+and PORT_MDB objects become static multicast entries, for example on the
+CPU port. That limits forwarding where the hardware used to flood.
 
-In the other direction, some additions are never deleted.
-br_switchdev_mdb_replay() queues a HOST_MDB for every entry with
-host_joined set:
+The bridge already leaves host-joined and permanent entries in switchdev
+for ports that were offloading when snooping was turned off. This change
+also applies that state to ports that join later.
 
-net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
-    ...
-		if (mp->host_joined) {
+>  	if (adding)
+>  		action = SWITCHDEV_PORT_OBJ_ADD;
+>  	else
+> @@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>  		err = br_switchdev_mdb_replay_one(nb, dev,
+>  						  SWITCHDEV_OBJ_PORT_MDB(obj),
+>  						  action, ctx, extack);
+> -		if (err == -EOPNOTSUPP)
+> +		/* A deletion has nothing to roll back, so go on with the others */
+> +		if (err == -EOPNOTSUPP || !adding)
+>  			err = 0;
+>  		if (err)
+>  			goto out_free_mdb;
+
+[Severity: Medium]
+This lets the delivery loop continue past failed deletions. Can the
+deletion replay still be dropped completely before the delivery loop
+runs?
+
+br->mdb_list is scanned under multicast_lock, and during the scan
+br_switchdev_mdb_queue_one() allocates with GFP_ATOMIC:
+
+	pmdb = kmemdup(&mdb, sizeof(mdb), GFP_ATOMIC);
+	if (!pmdb)
+		return -ENOMEM;
+
+Both callers in the scan, for host-joined entries and for port groups,
+jump to out_free_mdb on failure:
+
 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
-							 SWITCHDEV_OBJ_ID_HOST_MDB,
-							 mp, br_dev);
-    ...
-}
+							 SWITCHDEV_OBJ_ID_PORT_MDB,
+							 mp, dev);
+			if (err) {
+				spin_unlock_bh(&br->multicast_lock);
+				goto out_free_mdb;
+			}
 
-With N installed (S, G) entries, a replay adds the same MAC/VID 1+N times.
-At runtime the (*, G) host leave sends one deletion.
-br_multicast_star_g_host_state() then clears the (S, G) flags without
-notifying, so N references stay on the CPU port.
+out_free_mdb frees every object queued so far without delivering any of
+them, so the new !adding check is never reached.
+nbp_switchdev_unsync_objs() ignores the return value:
 
-This is the same "an entry added more often than deleted stays there for
-good" symptom the commit message sets out to fix. The later patches in
-the series do not touch this (S, G) host_joined handling. The later patch
-"net: dsa: count the MDB entries of user ports" also seems to depend on
-complete pairing.
+	br_switchdev_mdb_replay(br_dev, dev, ctx, false, blocking_nb, NULL);
 
-Should the inherited (S, G) host_joined state be kept out of switchdev
-notifications and the replay?
+The port is then unoffloaded without any SWITCHDEV_PORT_OBJ_DEL being
+sent. Its driver keeps every MDB entry it had, including the DSA
+refcounts on CPU and user ports. Isn't that the same stale state the
+commit message sets out to remove?
 
->  {
->  	__br_mdb_notify(dev, mp, pg, RTM_NEWMDB, false);
->  }
+The later patch in the series ("net: dsa: count the MDB entries of user
+ports") relies on additions and deletions pairing up through these
+replays.
 
-[ ... ]
+For deletions, could the objects that were already queued still be
+delivered, or the allocation be moved outside the spinlock?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-mdb-pair-v1-0-eb19e70f21de%40wizle.tech
