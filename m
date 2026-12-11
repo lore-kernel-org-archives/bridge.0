@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952995;
-	b=d2bTPVhKIb8vD+ile4Vw+C3gT2ESclOEUJU6l/KwFaDlf3j1kWqRRekBPXCfFPjj7YdU
-	 8s8FQF6BO1uDCLS8K+KTDYZ/Q17/65QwGw0VJrgtR3iAcp320IwzQRZO0Hhy+loMM3/bC
-	 3y7ojbCmjjbNfEnOYF3PXNwdbxzHyDbXupFDkurDv6Gp+nrgkwjN1GPxuU3BNBlf8DRsf
-	 SIhG1I5MiM+4K2ZcKWpQTN6bqEF9hHnQtPBNeE6bgszG8JAo4GN6lEOq4I58SkfKxQzNr
-	 Id6nUWFkNZNdmQMKbmdYkE98hEAwSnqDjrbpEAba5NYamG7KVYz8+9GIB57+USdmczA==
+	t=1796952998;
+	b=dI3FHExVk14vW4hQqTLzNOS8IjpkocaVtfdxW/hENa2CTzZOoVs6/6iA6zBZjViA+6YN
+	 GqT3JX7Cyj9jGYa8UKVwGZ+Bm0rukSYU4wOubgEE/RdXCBQON34LRQUxKLK7lXuYC5+nn
+	 HE5CWV5tRFg62ngykDdy6dm/+L5ULfngmE9N8XiZPgFV5IyQfo4UPe7KjW0CCVLI4vAuN
+	 YVhoz+MawiZYvM0qJO5qZwm0LC8mHYtYmvEvK+pqwHAwQQVYCKJEKwDvBwxVTWlxStBtR
+	 Cxy8qYv+0HzjovU3LgYJuTrUWUh1SEgDsca1hAVX68af+2Ow9HabVIfqm1UUGkq0+cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952998;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Vw6Z0M8UV+lMMCXqGj5tdE1WgJf0H731jN/z5uXHL2Y=;
-	b=D950TkiIBa7sogItmJ+tlq7UzMjHYeDEy/osaBK5w5sVMWj1YeX60lz4zVbZVFnea3hx
-	 fwIZeSs+MTTGAKcIczhiTsLhbe5bKoGFMgkeCuZZnGcw1w9iXBVw07K1dHVxxQNstp2mH
-	 TwMXJuacHiKd2NzKtBKQxV1hrAU+URtUs0I4DjzqxiSPuw/EVSqs2lFmrEL7fFd+A7ucj
-	 SJtTmPevXwKCnVq5rGx7CW5WKp9ydx3bX8ESeOZLMRw1xTbDFa7d4D0yUBGnTtjoUpiht
-	 WcJ3ddzv+WQCuXXUwBv26UdcXdp3gVqCJP4b5S1K3ShThPDZF6IicsRlpIsCDlxBb3Q==
+	bh=HjKU6wPX4BPgLgQfX3UTVQacKmGXwNPU6BUUy/HC4lo=;
+	b=QPvZxs6UIpumzhD5EWCQfPCJmSvXuBtjytZSsHb9I5mBlZZjOPqXXZNwlJH8E3PtwTk+
+	 3i5W1ZwJv2OjTUH37Aja9BYVniv9kI8IWG9U5gFfzTF2Kpf9bbEXwHwJs2mCHQYQQTOxg
+	 S0riUR4F8RUqV1FK91hNzOgZTeZh22J4/PTCwHmGRrWyhDeWpPuF9UjNg9ne3zKVh4FCR
+	 U5ztlBZmMwVQlmBAI6rkC/LwObJ2Q/5INIGk/Q7jLs8dOd6BWtDMUgdMJ4P5y+Anf4kdv
+	 RH0rAHrOooT5xhAhdL146rOubdom+MJLRWgepfYUbcSkh7hbjeG5UJW+iYEFVkV1xbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK79lKOD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URY+GJTB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CC3606A31A;
-	Fri, 11 Dec 2026 01:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65A8606A327;
+	Fri, 11 Dec 2026 01:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK79lKOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE781F0093B;
-	Fri, 11 Dec 2026 01:36:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URY+GJTB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6717A1F0092B;
+	Fri, 11 Dec 2026 01:36:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952995;
-	bh=Vw6Z0M8UV+lMMCXqGj5tdE1WgJf0H731jN/z5uXHL2Y=;
+	s=k20260515; t=1796952998;
+	bh=HjKU6wPX4BPgLgQfX3UTVQacKmGXwNPU6BUUy/HC4lo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lK79lKODK3BrWBOHOTwuMOlHqlhvOkUlvGEn1eGLbYnKZteFVJWzAdiThdFUOhFcq
-	 YOLFgpA2dbfoZa91aASU9useAzQ3g5eqgpzat9Phjxc7F70JaDkND6KEEzMHemV3ig
-	 jPGyg2myO45vrGC0WQLEuPZd0j52CgIM+CSYN6uh/Z/NOzJuCK3xuRdVcYaDjBdChG
-	 HpQRGK1M94/YTY+79T+yfnU7K1koiPM0/XspibeujxkbRfAaG7ZOsyMS702Cbcjo7G
-	 5t4kV/02FgMiTW3CWGHugz9ijWgEnKYdEtz11bRTAtIGvm/ksb2sCJhusgBmzRjncJ
-	 PbPO0/enYhMzA==
-Subject:
- Re: [PATCH net v4 1/4] rocker: fail the bridge join when the offload fails
+	b=URY+GJTB2tb5EpHekKk4MFOxG9s6PJmwcfV/OdhrhGznOsbORc6FKkRxCmLGjHRCF
+	 kcXbIxNKRo0+nMtr0j7H2Ilo2lEAl9oxRrCWD2g9Xm8s+2bByoIA6cd4sHXJzsFtua
+	 H22RcIlVyT4e31TbvSRkA9ALTJ6IRQdkbXuqTIsxQFWahKerEW3ttQHb4aYawh5zPL
+	 TnmHFBDPQM+cPHyTdpJQQBqCqampMQtcZa+Hu2XemYyHPLad9EqCFTg3fPjRJMJfQJ
+	 62Qjb5xbnkWai/HhVHLXXHZVn12jPi1yUg2qrynEzaEv7VQqOKWsTiYRcoc5MbGanJ
+	 bC0aDjfrPKYJg==
+Subject: Re: [PATCH net v4 4/4] net: bridge: switchdev: clear the hwdom of a
+ port that stops the offload
 From: netdev-bot+sashiko@kernel.org
 To: koralilgun@gmail.com
 Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
@@ -50,10 +50,10 @@ Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
  ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
  UNGLinuxDriver@microchip.com, alexandre.belloni@bootlin.com,
  bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Fri, 11 Dec 2026 01:36:33 +0000
-Message-ID: <179695299353.3148.10132850497569049083@kernel.org>
-In-Reply-To: <20261210010815.1596371-2-koralilgun@gmail.com>
-References: <20261210010815.1596371-2-koralilgun@gmail.com>
+Date: Fri, 11 Dec 2026 01:36:36 +0000
+Message-ID: <179695299693.3148.17639003811288701136@kernel.org>
+In-Reply-To: <20261210010815.1596371-5-koralilgun@gmail.com>
+References: <20261210010815.1596371-5-koralilgun@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,119 +78,121 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] rocker: bridge join rollback drops and reallocates
-  internal_vlan_id
-- [Medium] rocker: failed bridge join mutates ageing_time via deferred
-  switchdev
+- [Medium] The patch creates a window in which the bridge and DSA
+  disagree on whether a port is offloaded, and frames are misforwarded…
+- [Low] The commit message does not list every driver that gets the new
+  hwdom-0 window.
 
 --
 
-> diff --git a/drivers/net/ethernet/rocker/rocker_ofdpa.c b/drivers/net/ethernet/rocker/rocker_ofdpa.c
-> --- a/drivers/net/ethernet/rocker/rocker_ofdpa.c
-> +++ b/drivers/net/ethernet/rocker/rocker_ofdpa.c
-> @@ -2583,10 +2586,25 @@ static int ofdpa_port_bridge_join(struct ofdpa_port *ofdpa_port,
->  
->  	err = ofdpa_port_vlan_add(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
->  	if (err)
-> -		return err;
-> +		goto err_vlan_add;
-> +
-> +	err = switchdev_bridge_port_offload(dev, dev, NULL, NULL, NULL,
-> +					    false, extack);
-> +	if (err)
-> +		goto err_bridge_port_offload;
-> +
-> +	return 0;
->  
-> -	return switchdev_bridge_port_offload(dev, dev, NULL, NULL, NULL,
-> -					     false, extack);
-> +err_bridge_port_offload:
-> +	ofdpa_port_vlan_del(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
-> +err_vlan_add:
-> +	ofdpa_port_internal_vlan_id_put(ofdpa_port, bridge->ifindex);
-> +	ofdpa_port->internal_vlan_id =
-> +		ofdpa_port_internal_vlan_id_get(ofdpa_port,
-> +						ofdpa_port->dev->ifindex);
-> +	ofdpa_port->bridge_dev = NULL;
-> +	ofdpa_port_vlan_add(ofdpa_port, OFDPA_UNTAGGED_VID, 0);
-> +	return err;
->  }
->  
->  static int ofdpa_port_bridge_leave(struct ofdpa_port *ofdpa_port)
+net: bridge: switchdev: clear the hwdom of a port that stops the offload
 
-[Severity: Medium]
-On this error path the port gives back the internal VLAN of the
-bridge and then asks ofdpa_port_internal_vlan_id_get() for one for
-dev->ifindex. The earlier ofdpa_port_internal_vlan_id_put() in this
-function already dropped the entry of the port. So this is a fresh
-allocation, and two things can go wrong.
+This patch clears the hwdom of a bridge port when its last switchdev
+offload stops, so the hwdom is released even if the port stays in the
+bridge. nbp_switchdev_hwdom_set() now skips ports without a hwdom, and the
+forwarding helpers read the hwdom once with READ_ONCE(). It also replaces
+nbp_switchdev_can_offload_tx_fwd() with nbp_switchdev_tx_fwd_hwdom().
 
-First, ofdpa_port_internal_vlan_id_get() returns 0 when kzalloc_obj()
-fails. That is not unlikely here if ofdpa_port_vlan_add() itself just
-failed with -ENOMEM. The result goes into ofdpa_port->internal_vlan_id
-unchecked, and the following ofdpa_port_vlan_add() then programs the
-untagged VLAN on internal VLAN 0, which is not a valid internal VLAN.
-dev->ifindex is also missing from internal_vlan_tbl after that, so the
-next join logs that the ifindex is not found when it puts it.
+> ocelot has the same LAG leave
+> window, from ocelot_netdevice_pre_lag_leave() to
+> ocelot_netdevice_lag_leave(). The window lasts for one RTNL operation.
 
-Second, even when the allocation succeeds, the bitmap scan returns the
-lowest free bit. The port can come back with a different
-internal_vlan_id than it had before the join, for example on a
-multi-port switch where other ports have already moved to a bridge
-VLAN. Standalone IPv4 routes from ofdpa_port_fib_ipv4() and neighbour
-L3_UNICAST groups from ofdpa_port_ipv4_neigh() were programmed with
-the old internal_vlan_id. They keep pointing at the L2 interface group
-of the old VLAN, which the first ofdpa_port_vlan_del() removed. L3
-forwarding on the standalone port then breaks after a join that was
-supposed to have been undone.
+[Severity: Low]
+Earlier, the commit message lists dpaa2-switch with DSA and ocelot as a
+driver that unoffloads a LAG bridge port while the LAG stays in the bridge.
+The LAG leave window paragraph names only DSA and ocelot. Does dpaa2-switch
+have the same window?
 
-The changelog says the undo does not check the errors of its own calls
-because it returns the join error anyway. Here, though, the undo
-leaves the port in a state that differs from the one before the join,
-not just unprogrammed.
+dpaa2_switch_port_prechangeupper() unoffloads the port when it is unlinked
+from a LAG:
 
-Would it work to save the old internal_vlan_id and keep the reference
-on the dev->ifindex entry until the join has succeeded? The rollback
-could then restore the saved ID without any allocation.
+	} else if (netif_is_lag_master(upper_dev)) {
+		if (!info->linking) {
+			if (netif_is_bridge_port(upper_dev))
+				dpaa2_switch_port_pre_bridge_leave(netdev);
+			return 0;
+		}
+
+The hardware is reconfigured only later, from the NETDEV_CHANGEUPPER
+handler, through dpaa2_switch_port_bond_leave()->dpaa2_switch_set_lag_cfg()
+and dpaa2_switch_port_bridge_leave().
+
+Between those two points the LAG has hwdom 0. The switch still forwards
+between the trunk and its other bridged ports. dpaa2 RX still sets
+skb->offload_fwd_mark from port_priv->fdb->bridge_dev.
+
+In __bond_release_one(), bond_update_slave_arr() runs only after
+bond_upper_dev_unlink(). So a frame that the hardware already forwarded
+could also go out through the LAG.
+
+Should the message list dpaa2-switch as well, with a window from
+dpaa2_switch_port_prechangeupper() to dpaa2_switch_port_bond_leave()?
+
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 8de12d56452dc..52b51b8753f43 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
 
 [ ... ]
 
-> @@ -2471,6 +2471,9 @@ static int ofdpa_port_attr_stp_state_set(struct rocker_port *rocker_port,
->  {
->  	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
+> @@ -305,8 +330,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
+>  	if (p->offload_count)
+>  		return;
 >  
-> +	if (!ofdpa_port_is_bridged(ofdpa_port))
-> +		return 0;
-> +
->  	return ofdpa_port_stp_update(ofdpa_port, 0, state);
->  }
->  
+> -	if (p->hwdom)
+> +	if (p->hwdom) {
+>  		nbp_switchdev_hwdom_put(p);
+> +		WRITE_ONCE(p->hwdom, 0);
+> +	}
 
 [Severity: Medium]
-This check covers the deferred STP states that br_init_port() queues
-before the link. br_init_port() also queues
-SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME with SWITCHDEV_F_DEFER through
-__set_ageing_time(). After a failed join, that attribute still reaches
-ofdpa_port_attr_bridge_ageing_time_set().
+This clears the hwdom at unoffload time. Is there now a window where DSA
+still marks frames from the port, but the bridge has no hwdom for it?
 
-That handler does more than set the ageing time of the port, which is
-all the changelog says it does:
+dsa_port_change_conduit() does:
 
-- It lowers the switch-wide ofdpa->ageing_time when the port value is
-  smaller, and nothing raises it again.
-- It kicks ofdpa->fdb_cleanup_timer.
+	if (bridge_dev) {
+		dsa_port_pre_bridge_leave(dp, bridge_dev);
+		dsa_port_bridge_leave(dp, bridge_dev);
+	}
 
-ofdpa_fdb_cleanup() then rearms with ofdpa->ageing_time for the whole
-switch. So a rejected join to a bridge with a short ageing_time, or 0,
-changes the FDB cleanup cadence of every port on the switch. This
-happens because of a port that never joined the bridge.
+dsa_port_pre_bridge_leave() calls switchdev_bridge_port_unoffload(), which
+reaches nbp_switchdev_del() and clears the hwdom. It then runs
+dsa_flush_workqueue(). dp->bridge is cleared only later, in
+dsa_port_bridge_leave()->dsa_port_bridge_destroy().
 
-Should ofdpa_port_attr_bridge_ageing_time_set() get the same
-ofdpa_port_is_bridged() check? The deferred switchdev work takes rtnl,
-so on a successful join it should only run after bridge_dev is set.
-Please confirm that, though. Either way, the changelog sentence about
-the deferred ageing time should describe what happens to
-ofdpa->ageing_time.
+During that time, taggers that use dsa_default_offload_fwd_mark() still do:
+
+	skb->offload_fwd_mark = !!(dp->bridge);
+
+A frame received in the window has offload_fwd_mark set.
+nbp_switchdev_frame_mark() reads hwdom 0 and leaves src_hwdom at 0. Then
+nbp_switchdev_allowed_egress() evaluates:
+
+	return !test_bit(hwdom, &cb->fwd_hwdoms) &&
+		(!skb->offload_fwd_mark || cb->src_hwdom != hwdom);
+
+The result is false for every bridge port with hwdom 0, such as veth or tap
+ports. It is true for the other ports of the same switch, which the hardware
+has already forwarded the frame to.
+
+Does this drop the frame toward software-only bridge ports and send a
+duplicate to the other switch ports?
+
+The rejoin through dsa_port_bridge_join() looks like it has the same issue
+in the other direction. dp->bridge is set there before
+switchdev_bridge_port_offload() assigns a hwdom.
+
+Before this patch, the stale hwdom stayed set during these windows, so
+software forwarding still matched the hardware.
+
+The commit message describes this window and accepts it as a trade-off.
+Is the temporary misforwarding acceptable here? Or could the hwdom stay set
+until the driver stops marking frames from the port?
+
+>  
+>  	if (test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags)) {
+>  		clear_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210010815.1596371-1-koralilgun%40gmail.com
