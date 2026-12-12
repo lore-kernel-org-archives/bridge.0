@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037268;
-	b=dL0SiVM2npnMMijWX9TtYhxHxlvmNVSES9B/x78zwKk4W1H1h1bWYmNfFSKfUwXMzYHq
-	 48lwCPkK/KQ9TNYbiw7o9hc8EysOvTesTVIm8GP2tQW477kmDkFvD6FYgCAa3lBjEGZ99
-	 Iip+nmJevV3pkZbEZZrpHzgrl8+usM9EyjJQDax3XPJMKPlYBOeYCkuY6kkbgG4Lh+9mx
-	 tdNnwfadiIdWk2ykdCdtabdSMiYKoTPtzKYSKZLt4IDHWBqrWnanHTbxq3amEtBkvdEa2
-	 tMPI5+S3J7jjXtQ5E8kbO2YPJEpVJS24d4Qo/F/wjvxsefQTyST/vpsXtRV3eW+9wKg==
+	t=1797037271;
+	b=oDoc+H8KTTJ2atxjvBoKVZMUiF1ix7IzhP18wrYng5ghwie5MolZVxlegj1GiokUYBVY
+	 4oXkB++b3DpAVCmoEhY+og5f+P6+YCOMe0QEW2WCQAn4DgnHExe2ju7Ofbtbi/YW/uvI0
+	 g6Mgq+g1p+o6VQX4MaF/uxWxEs2nxk/MY8of9HUfyZCpO5NllsYID2YflJsINOjpVkuXY
+	 fyXQ6HRsqHgXCH5M5aSMs+GJoEKXl2WFn1w/tvwXqAYDrX6OTfED32SxAWmtkZfwdyZOh
+	 t0hn5pJ1PjbauSnYxzJR2sFXLSs4wfWvVImg1MREYsTPFY8lWwW5av0qb3QoOP5/W2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037271;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yD35bGpmCCgu/HLogIKGUw3I4XE9qUTJUY2+/2+nDCY=;
-	b=ft7NrHYNNQHTT0LxREN9+dC3oqLEsslOBS+HffBigo7jplpIe4o0g8HBKW5gpyZS3viR
-	 L8O/6gCDUUsE6QcHqGAOaMCrPq24Nj78FiC1cjtYMsiffw/q5nVJQcCL1L8t2yUsEw79f
-	 3FZLqlcpTnW62c7a5hZI6U0IsTx1IifSuCM98B51biqbEqBVGdKoqH7fHIoyQpKR2ZqlZ
-	 4Wf1rJwyVbpQT2E/aVMQE647EYNzRdKx9Vdq29/4+XvpOBfDv3APRrosQ/JdDbulSFo0i
-	 At4S9/CBfxzwB9658GBcayDrPsatGDDW3grGsuQsjOeEUSkmXR0WTkpLNFeSExhpg1Q==
+	bh=0eqyxtM2pYJpSoH2rF+6gkVSLxh8okD9bXeOy3YuoBY=;
+	b=4L2f+F6A3WRanSRxp7SyPOrd9Sbqpb8hdHF+knDXsO1txCEPh7dJDxvL+bt6AdBBiY//
+	 Bfb0pSWc5HwSy2wfie3rA2077mHZEcN0v389uNBmGwxBMFzfLZ9CSV4qMelTNTMMQ4E8f
+	 h/YfjM17y6Z+2nSkHzPL8khaMNeprSUuHV8XhSt/79qeExYRAMvu7k5i6lBkvP5NqTu+C
+	 pf0A9gPk7CHwg9tw5UE9a3UA/kpyhB3beBnqj3MANPptv5WKpYmAtG3kE1HOkJe3y3KsD
+	 FwoEfaIjRB5UB2YiWsPILh2tcc5sCUmocyc6AMrWDRFXxMb72A2pPLLLtrx43I8BAMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZjus4eb;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2E0Zc9t;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C14F606A31A
-	for <bridge@lists.linux.dev>; Sat, 12 Dec 2026 01:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C14F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95140606A31D
+	for <bridge@lists.linux.dev>; Sat, 12 Dec 2026 01:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95140606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZjus4eb
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386c336eab8so1214196eec.0
-        for <bridge@lists.linux.dev>; Fri, 11 Dec 2026 17:01:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2E0Zc9t
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389b2887035so1609964eec.1
+        for <bridge@lists.linux.dev>; Fri, 11 Dec 2026 17:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037267; x=1797642067; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797037270; x=1797642070; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yD35bGpmCCgu/HLogIKGUw3I4XE9qUTJUY2+/2+nDCY=;
-        b=lZjus4ebGw77oHUcslm6CcItakDuDjx5gVH7GGkHhnMcWH9ODWHLZYFoWRSi3yDLTJ
-         tOo+nqiSd8G6dd3r6TcBLmP0/dNPAXtM7YGxcFmSdqPJR46+2cky2wjXGXCYAX7MVPSf
-         f+5ly6vvetcKGr/Y7x/eS/63/rKeXo66F/Hy4F5Q8VXnJZ329McGnSSPB/u0H6qCgNQv
-         hP3N5B7qtEPpzl75leaPzQbEybDLIT2Y/NwauVJlj0LCwARRtLNoRakzzJCqFGlAwh3d
-         Vbcycc3nuUCBlhuthGiAJs0dNZ3KYyAWUkLFobzhCbhHxRPN7u3ZMbfSuUy2rP9Q2Z8i
-         oIlw==
+        bh=0eqyxtM2pYJpSoH2rF+6gkVSLxh8okD9bXeOy3YuoBY=;
+        b=r2E0Zc9tlWkF1xpmdADGCplCQDMOKVLnyeOiOy4p/s4RpSP+g40xT40VW1+Bt3uCNq
+         FomU0pfPEWskCthytB0UN0uKkog9Q244ltj87l5J9L4fN1oz7SKmD0FQOY2sH2gf/8+8
+         C5i2bFjYaGvdJ4IysNFB4enHZYea99pn9FP+596sGvb6yueO69kibRlV/NZ28fL6DA53
+         uj7GKJfsLLKUzJHKQKW7W0wdHl7EUdO5oKM03fVDEXBWAUgCtF8uktmJOpp3cOXWjcOb
+         718LL7yYqcUnC0q6tGrImtmQaJBw8Id5BCm63bQBTD7rlIwbt5YruzFvfuGNoLMpdv66
+         1gIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037267; x=1797642067;
+        d=1e100.net; s=20260707; t=1797037270; x=1797642070;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yD35bGpmCCgu/HLogIKGUw3I4XE9qUTJUY2+/2+nDCY=;
-        b=lZx2a+/AbvPFZuxpO7+IhXMCTkas3t9Hie52w3a6B7a9L0tPNs+GLaBUMzCNByWoeH
-         lAzjk3dYagACmN5mhlyUj4KVZ0RwQKYPr22V6HI1bBltt4jAogDX5uYfaVVOlZc7anG+
-         WCFWmeB3gEd1/6XYTO+emSHg0+4wKiw90/gGGpgH9/c8aKV0ahQnnU40a8WQWUEMDrHe
-         R+W1mPmQV8wbRJepOd0WBwk1F3AqZIAFeaM1bl1NJE0ADT5y8pIp2qf4FqtrFIqCYFBX
-         m2eToCBmLK4EI8JFvaqVmCY7rCwIgo+HEB6tE97ph8UlLM7BPpc2vCBYKo1QyWUmch6s
-         43Bw==
-X-Forwarded-Encrypted: i=1; AL+hErEWgO+5I2WIDZ3wFyyToGNwA0Jxp1BmtgQyM4izXUBu1u9OLr5s4xdTGwr2rNWsOK2V3F7hkLc=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/KzoT5QnhIaxsk+dJWSQmd9sTlOEhZKDAVb+Q0mUIK+rbS2kDH
-	LfNQuCe5XVSYb43Q5eKqufHVIl4qkaOeAKlcFb0W81XCRLMZojCFbTaE
-X-Gm-Gg: AZFdTZfKu1LVCtyEwPNvWkp2hoc/h2w2oSvRHi7Jgi/ylHvIBpiX2GJfYYX0GYWbi/n
-	hsLvikychKGLWJo7leakgGurX0/v1FuZ+0WhRDj8GF0RfEHIomUQqmg9juR9wHw8Gcqyt/8POAy
-	+Iw5wzzE0epxwK98jBs7rIH2XKr9OOquSXzp5aDF8J3E5ssj0UFxBkrfsoZDHWhRAJP04IFNv8C
-	KIoaDahFMbRrKTx4qQgnZW8FcfR/FbR2GAHFHah933wI9FoEuynKRaay0WlpUf5pdCjA+4AxK7X
-	jPwntcKod7cUz8r7bwk/Wf8XfGJYjW9+XXzO2yIwTx+wgtDvG2xJLgzU2Kt33z4HCC/+rQ/HDcg
-	p72G0VpGlJPZCYNEB7R4vZn1UxUxBY4jdVqfoZlkEdGaJOAwjrpsxu9/jGklt8a9uxv2Ro3Sh+k
-	6z8sQxjwXwaJqnYTBm0Rs9d96xi8cGcyJDyoDFQun0lu0dNM9dh7hyxw3biwCo4mj44vpai6tOm
-	B2To2hgCGivuYu1TeJUSWk5EQARC+Jx97WHLcRgW6TKHhig0Sqop2INzPaSYNBAnueoKBo5z6Nb
-	EZ52azjK73IThajOpYmjMRnNorAPk8v3SnBPYtVRczU00xUFg0uGGWND2i6QZVRDT96aqvJbLDA
-	9WBnno41u9dGOyzv5BmPLikU=
-X-Received: by 2002:a05:7300:f40c:b0:386:ab85:a011 with SMTP id 5a478bee46e88-389f49738cbmr470917eec.27.1797037267014;
-        Fri, 11 Dec 2026 17:01:07 -0800 (PST)
+        bh=0eqyxtM2pYJpSoH2rF+6gkVSLxh8okD9bXeOy3YuoBY=;
+        b=sc1jCONpDf85KUUQiJRoUS9HmgvbzqaUGuU7A/2AckxkjjI8t7ogg/RjgInuPIxEwI
+         6la7A4YxcnBPEbePb34+90fopqLbHJFFdGGQhOyQ7L4oKn4Y5SPY1jMnxdmNry9lGl1X
+         jA6hfRMPcs6UrXAIYYEdDILvdlVA66s6BwvbjrjtZ35xTrNGcCPktYIEiaAClnu4AYbX
+         J76fWRrh+hyjoXGQDkFxMKVF7Ick0XuAiv1oBKnfsbJG71pj8fol6bOKGA3jsZUPO0pY
+         azPm/bTJ5bdE5/kTIrL9Jjzb5+6DCeFD2HslOATuYFnpwAD7UVbI2puBn/p/EOoLpphD
+         JDdg==
+X-Forwarded-Encrypted: i=1; AL+hErEIPrSHufPJNr4kNPfkvljIcOtyOxl6FbWgILSWiVZFdjhJr6YrLbK301Qa8faSjJEyBFmPG8Y=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEiLUcnsIxyLPFsnzGPOp5y2JEzVqsB02n+/OZS/TEcJAHNn4g8
+	MQ2Cr8kpdYkHSSjYXEUeRrEqF7Dg+70l7bBaxVPdJvvHKA9QR4dgYxeJ
+X-Gm-Gg: AZFdTZfmjPJzY2VGVj3QurcHwopvqtcSTRX3/8TyRuZMZ2zqeaujnUSVtXx3Swx/+FB
+	eYk5vcCbPpbWXgLQI24NNlKjMzNROetId9VsxARKhB3TflZhUQsa3RzqMihLDSeT+3yLmHMvsxn
+	qtLmFOOqd8A8Cq4TcQ/mkw6QAVBzNhejGXytlMOP+17moJwUbY+iiPdtzJITC1twMFlcuqqBqNq
+	qfrNclhrcEt8G0HzBVJyDcB6ixm3ZwcVLbVAJWT0gG10Ajyt2m42G9i9Ol9USg0Vrg0tFS17EIf
+	GHkkjbBtTUG/x14f/56zIE9jFqNxTsT+luHaMn2GnzuAxPbuy4KBOQy6NsK9ShhuNmEtayFHw2J
+	M5VvXd1OkRggbd9VYiE43NPU/dZwPgjoXhnczKRZnDae4plLelPJyDhNHY0bbeqjnTLS8N8nesn
+	Rzc9iIUUzOB4eb9jPnY1BlOu5cDrOL5myeG6C4MNWJyky5wFNH5s7b9sCERmGb1jOAhqxRjTUM7
+	siBY68FoYZqj99uLy2zM0trlWMEm7ZEP/3yv4MKcdajGHV2fT2Q5IIC5wmtrEBR1IPyabA9nB0q
+	dCoftsS7l0GqcNYeBeyv95oj7f9UbLg4G4RInGK8XmXTew+ugMs4fcf8IryDzRs02yeUQpQ8yrr
+	7Tt4mNTe0kKnj/9JuMCMajgoo0Z2Nj3y/ltA4ebez67eO
+X-Received: by 2002:a05:7300:4312:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-389e34ca652mr4065958eec.3.1797037269510;
+        Fri, 11 Dec 2026 17:01:09 -0800 (PST)
 Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm1130183eec.3.2026.12.11.17.01.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm917732eec.11.2026.12.11.17.01.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:01:06 -0800 (PST)
+        Fri, 11 Dec 2026 17:01:09 -0800 (PST)
 From: Koral Ilgun <koralilgun@gmail.com>
 To: koralilgun@gmail.com
 Cc: jiri@resnulli.us,
@@ -96,12 +96,12 @@ Cc: jiri@resnulli.us,
 	daniel.machon@microchip.com,
 	bridge@lists.linux.dev,
 	netdev@vger.kernel.org
-Subject: Re: [PATCH net v4 1/4] rocker: fail the bridge join when the offload fails
-Date: Fri, 11 Dec 2026 17:01:04 -0800
-Message-ID: <20261212010104.3569496-1-koralilgun@gmail.com>
+Subject: Re: [PATCH net v4 2/4] net: mscc: ocelot: fix the error check of the bridged LAG join
+Date: Fri, 11 Dec 2026 17:01:07 -0800
+Message-ID: <20261212010107.3569639-1-koralilgun@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179695299353.3148.10132850497569049083@kernel.org>
-References: <20261210010815.1596371-1-koralilgun@gmail.com> <20261210010815.1596371-2-koralilgun@gmail.com> <179695299353.3148.10132850497569049083@kernel.org>
+In-Reply-To: <179695299519.3148.12469764889460580676@kernel.org>
+References: <20261210010815.1596371-1-koralilgun@gmail.com> <20261210010815.1596371-3-koralilgun@gmail.com> <179695299519.3148.12469764889460580676@kernel.org>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -113,31 +113,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 01:36:33AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> On this error path the port gives back the internal VLAN of the
-> bridge and then asks ofdpa_port_internal_vlan_id_get() for one for
-> dev->ifindex.
+On Fri, Dec 11, 2026 at 01:36:35AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> The loop now goes past the first lower. Can it read a lower that is not
+> an ocelot port through the wrong private type?
 
-[...]
+Yes, and on net/main the loop already does that for the first lower. v5
+keeps the end of the loop after the first port, so this patch reaches no
+later lower, and the ocelot series that goes after this one skips the
+lowers that are not ocelot ports. Your software LAG case is right too,
+and v5 fixes it: ocelot_netdevice_pre_lag_leave() now unoffloads the LAG
+only for a port that joined the bridge, which a port of a software LAG
+never does.
 
-> Would it work to save the old internal_vlan_id and keep the reference
-> on the dev->ifindex entry until the join has succeeded? The rollback
-> could then restore the saved ID without any allocation.
+> Before this patch the loop always returned after the first lower, so a
+> later member never got to fail here. Now later members run
+> ocelot_netdevice_bridge_join(). If member k >= 2 fails, what undoes the
+> members that already joined?
 
-The undo does the same put and get as ofdpa_port_bridge_leave(). So
-after each leave that succeeds, the port can also come back with
-another internal VLAN ID, or with ID 0 when the allocation fails, and
-the join itself takes ID 0 on that failure too. Whatever a new ID does
-to the routes, it does after each leave already. A fix belongs in the
-ID handling of the join and the leave together, so v5 keeps the undo as
-it is and states the limit in the changelog.
+Nothing, you are right. v5 drops the walk over all ports from this
+patch, so only the first port joins, as on net/main, and the patch
+passes its error on. The walk comes back in the ocelot series, with an
+undo of the joined ports.
 
-> That handler does more than set the ageing time of the port, which is
-> all the changelog says it does:
+> Since an unlink can't be vetoed, should the unlink direction keep walking
+> all members and only report the error at the end?
 
-Right, the sentence was wrong. A join and a leave that succeed leave the
-same ofdpa->ageing_time, because the leave restores neither ageing
-time, so v5 keeps the handler and fixes the changelog.
+Yes. With v5 only the first port leaves, as on net/main. The ocelot
+series walks all ports on the unlink and returns the first error at the
+end.
 
 Claude Code (Anthropic) drafted this reply under my direction, and I
 reviewed it.
+
+pw-bot: cr
