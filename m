@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124048;
-	b=Dts6DTum4VP5F7QYdfyudih8TEaefKwE6kW8UU6JCIxATRuPLzCErlBOl7GQrguXekLV
-	 0vSgMmvVSqOc+e/0W3ewAcfihy9IuA8L43WlOzXaoybT34MTZK1unCGB+XFRwF0qYdAVm
-	 /m7UyTcjoDNl2dkWmlS1kunPjdlW+oWsbEet9qXp2FZo38Nffo21ink787axmPCH7upL3
-	 grXrc6LXFq7XKirl4lG2aBu+zc2ewYlKU+Mrrq8/yWpbAPlEDRkWPFDgrgEgjbVwDSLi4
-	 9SqZtxBoAEyuKO5G4u3XTOeCcZweK2wFg/EkkW94Nn4TUfzK1FOqznk3Hf+yhNyrr7Q==
+	t=1797124050;
+	b=tYeZ8k/nqDUxdWLiIrbFsrqvWSICyYuzYe9IV2Ex6IGuuQqnYIUwu2FW3bv8gScrhAeA
+	 V9HmFrDMaavSSfI3zd2vhKzk9ypgZ2dzOlBMkSffdtvSYoHOGWYearljhDRTFdtYST7wc
+	 1MarLkRanllV+wPkQc5SQV9NvXqhNXKZ+0UEkvouKbEDFHQZcFQkhaLI0/DQlnuMInNc0
+	 UUx3IsQOVmLRnT4xdVqYwdMw2oay03Q2RV8MjHoPbKhAWiFpYR1u/jg3BpwqFMFgn/jXh
+	 8B4azBtkMhBz1GIAjFrFlomE7F6wdNTKYUXV35IMg+Xa750/PYMH/yk7OMfxyCU2gWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124050;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Yzjk4q4u/Um/heInOIcBj7T5sxPItjW6GC8E14N19yA=;
-	b=KhOQVykW45ixBwbVMNxYhNc5Noh/fJLFbcOKAuqi4qaqdIMd5lPSb0LX2VRf41h1/K0i
-	 r6beE0eRNR42Gwvp+7FvCtj1WnNkw9hQ2jVmAQSi7IDLVj8u7eNPCGnIZTrv9xMOT4LoX
-	 dyizVL0qca1O7AmqbrmWfmGB/qi4mMv6rt5ztdN286H64vCnEL4qGSdiJQHgEiSvu9A5P
-	 9xmFUHXY2rvB1xswmTKuceLkO9ng75A/NsvTSl5kbJ45xQiFienxm8nI1HMD0WfPN4Gdc
-	 DOCZUDejI0aXZKIElQoGCQZmh3soWUJDVcn6gKtZKPcuZMo3RUut0AxiogjaXoFhTAA==
+	bh=++7TSw2wd+kkna0eztQ6MgINC69kJlIgZQQWFf37oJw=;
+	b=y77X0VRY9yZxD3kOerX903FjxgPmU1yu06NtALVomszSjBIHluJTFGHSwKPR/0JFdnP1
+	 g4ku21ziKZHRhVEQ9ON78r9gUVkVquzFqQQUw4j5xJjqMcUSF0VHzfasypCgWxubefPek
+	 xnbQNKmcXfgvLU9YarQnsjaTxJ/2aZDBQ5iKXoOsyPCtC35LUsFESmMBtTRJWEdOi6UlS
+	 780KmVmIjCQP7i7bodqb5TGDeijqKNLBM9KRtoLj5TRJ3uMCH9Pak8lP59RXcnXfQnzYE
+	 iGD6RGPQx3+af+VUvkDPtqRRghlR49h+EhJJ5T2W+yDZTnc3Po/1Z9SUPIM4Xn31WNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CI8gkwbj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTqZuzHM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A630606A329;
-	Sun, 13 Dec 2026 01:07:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A73606A325;
+	Sun, 13 Dec 2026 01:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CI8gkwbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4101F00936;
-	Sun, 13 Dec 2026 01:07:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTqZuzHM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C102E1F01562;
+	Sun, 13 Dec 2026 01:07:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124048;
-	bh=Yzjk4q4u/Um/heInOIcBj7T5sxPItjW6GC8E14N19yA=;
+	s=k20260515; t=1797124049;
+	bh=++7TSw2wd+kkna0eztQ6MgINC69kJlIgZQQWFf37oJw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CI8gkwbjCO0YWo12vg3hOSkQ/YPVu9BgXTjTWyFk6kZCy6EZo7kl3axdrkNvWgbVV
-	 8b6Lfs2W9HcpcCkqoufzbG6SMAWjXEvCtQYOIWJfm1TrVcV+l7syB57mHXRUU7rWGP
-	 nm+hwTvuPl/LrRTBvcRIBBhf7SipY1/BiC5OTonFRJ6Zs7kBzTAxjALIzES2/+KhA/
-	 vrTnRWM7Wb/KTDbcW1CpGTHNfVQ9li23m3cK68XNI+j2E6+/ijBWMPAcgZ+9hd8+WM
-	 16SYUHLsxU6TnjEv6+WCLH9KTt6A1Jpjp1Tm8y9a/6p/bu2aTn8KccTWzFX48eoX1y
-	 XBjnfRSTjqDoQ==
-Subject: Re: [PATCH net v5 2/4] net: mscc: ocelot: fix the offload count of a
- bridged LAG
+	b=mTqZuzHMsEas++HFvgmehJEAvzzJ9tZaqEAuhKkJxE3Jed+Y5I8UdTYW1s+/osFtH
+	 xlHrD6Q6RVDlAsaj3FeRFRKUnQmCnGfAvuP1sQqsBv1umizc7di5UfNvCMQFKe0zYM
+	 QByEPU87bjMWEkmjfW2vw8oeuGHX2dgEys454aBHHR+I2TgYHa/C9vX5DQl3uZ68gN
+	 hwQChVBf2BG9j70e+z8N+ffxnREoA6cN0DyTIqXDPRPDUFv4Q0EBGQ5+tMW+ZUcTzn
+	 GRUoRhvd8e/PD52erwoXjy1ENmZlN/snRWCTKOrFiPvpdYGTENmHpBWUQZZmiu00Aj
+	 DJqc4fVrG5JhA==
+Subject: Re: [PATCH net v5 4/4] net: bridge: switchdev: clear the hwdom of a
+ port that stops the offload
 From: netdev-bot+sashiko@kernel.org
 To: koralilgun@gmail.com
 Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
@@ -50,11 +50,11 @@ Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
  ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
  UNGLinuxDriver@microchip.com, alexandre.belloni@bootlin.com,
  bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Sun, 13 Dec 2026 01:07:26 +0000
-Message-ID: <179712404664.3136.4680133366098754123@kernel.org>
-In-Reply-To: <20261212010142.3570196-3-koralilgun@gmail.com>
-References: <20261212010142.3570196-3-koralilgun@gmail.com>
-X-sashiko-severity: High
+Date: Sun, 13 Dec 2026 01:07:28 +0000
+Message-ID: <179712404832.3136.9283087684890856251@kernel.org>
+In-Reply-To: <20261212010142.3570196-5-koralilgun@gmail.com>
+References: <20261212010142.3570196-5-koralilgun@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
@@ -67,10 +67,10 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,263 +78,99 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When a bridged ocelot LAG leaves the bridge, the LAG is never
-  unoffloaded, so offload_count is never dropped and the hwdom bit leaks.
-- [Medium] The new gate in ocelot_netdevice_pre_lag_leave(), `if
-  (priv->port.bridge != bridge_dev) return;`, relies on…
-- [Low] net: ocelot: type-confused read in
-  ocelot_netdevice_pre_lag_leave()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  ocelot_bridge_num_put() (drivers/net/ethernet/mscc/ocelot_net.c:1376)…
-- [High] This problem wasn't introduced by this patch, but the early loop
-  exit it keeps in ocelot_netdevice_lag_changeupper()…
+- [Medium] The patch makes the DSA RX tagger and the bridge disagree on
+  whether a DSA port is offloaded, and the disagreement now opens inside…
 
 --
 
-net: mscc: ocelot: fix the offload count of a bridged LAG
+net: bridge: switchdev: clear the hwdom of a port that stops the offload
 
-ocelot_netdevice_changeupper() already returns a notifier value. This patch
-stops ocelot_netdevice_lag_changeupper() from passing that value through
-notifier_from_errno() a second time, so bridge join errors now reach
-__netdev_upper_dev_link(). It also makes ocelot_netdevice_pre_lag_leave()
-unoffload the LAG only for a port whose ocelot_port->bridge matches the
-LAG's bridge.
+This patch clears the hwdom of a bridge port when its last switchdev
+offload stops, so a port that stays in the bridge no longer leaks a busy
+hwdom. nbp_switchdev_hwdom_set() now skips ports without a hwdom. The
+forwarding path helpers now read p->hwdom only once, with READ_ONCE().
 
-> diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
-> index 4d45e136f08f5..35fe6c2e82741 100644
-> --- a/drivers/net/ethernet/mscc/ocelot_net.c
-> +++ b/drivers/net/ethernet/mscc/ocelot_net.c
-> @@ -1485,12 +1485,17 @@ static int ocelot_netdevice_lag_join(struct net_device *dev,
->  static void ocelot_netdevice_pre_lag_leave(struct net_device *dev,
->  					   struct net_device *bond)
->  {
-> +	struct ocelot_port_private *priv = netdev_priv(dev);
->  	struct net_device *bridge_dev;
->
->  	bridge_dev = netdev_master_upper_dev_get(bond);
->  	if (!bridge_dev || !netif_is_bridge_master(bridge_dev))
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 8de12d56452dc..52b51b8753f43 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+
+[ ... ]
+
+> @@ -305,8 +330,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
+>  	if (p->offload_count)
 >  		return;
->
-> +	/* Only the ports that joined the bridge offload the LAG */
-> +	if (priv->port.bridge != bridge_dev)
-> +		return;
-
-[Severity: Low]
-Is dev always an ocelot port here?
-
-When a LAG of ocelot ports leaves an outer LAG that is a bridge port,
-ocelot_netdevice_lag_prechangeupper() calls
-ocelot_netdevice_prechangeupper(dev, lower, info) with dev set to the
-inner LAG. This netdev_priv(dev) is then a struct bonding or a struct
-team, not a struct ocelot_port_private, and priv->port.bridge reads
-whatever sits at that offset in the other driver's private data.
-
-The commit message says the read is in bounds and never matches the
-bridge. On current layouts it lands on bonding::primary_slave or on a
-field of struct team, and none of those can equal bridge_dev. That
-still makes the control flow here depend on the private layout of
-the bonding and team drivers, and nothing in ocelot enforces it.
-
-Before this patch, netdev_priv(dev) was only passed as an opaque ctx
-to switchdev_bridge_port_unoffload(), so this is the first place that
-actually dereferences it as an ocelot port.
-
-Would it be better to return early when ocelot_netdevice_dev_check(dev)
-fails, before reading priv? Or should the argument order in
-ocelot_netdevice_lag_prechangeupper() be fixed so that dev is always
-an ocelot port here? Either way, skipping the unoffload of the outer
-LAG would be explicit instead of a side effect of struct bonding and
-struct team happening to keep a non-matching pointer at that offset.
+>  
+> -	if (p->hwdom)
+> +	if (p->hwdom) {
+>  		nbp_switchdev_hwdom_put(p);
+> +		WRITE_ONCE(p->hwdom, 0);
+> +	}
 
 [Severity: Medium]
-Can ocelot_port->bridge still be stale here after a plain sequence of
-commands, so that the unoffloads still don't match the joins?
+The hwdom is now cleared here. If a DSA port changes conduit while it
+stays a forwarding bridge port, can its frames be lost toward software
+ports and duplicated toward the other ports of the same switch?
 
-ocelot_netdevice_lag_changeupper() still returns after the first lower on
-NOTIFY_OK. So when the LAG leaves the bridge, only the first port runs
-ocelot_netdevice_bridge_leave(). Tracing this sequence:
+DSA taggers mark RX frames based only on dp->bridge:
 
-1. swp0 master bond0; bond0 master br0
-   Only swp0 runs ocelot_netdevice_bridge_join(), offload_count = 1.
-
-2. swp1 master bond0
-   ocelot_netdevice_lag_join() joins swp1 to the bridge, offload_count = 2,
-   swp1->bridge = br0.
-
-3. bond0 nomaster
-   The PRECHANGEUPPER unoffload is lost (see the comment on
-   ocelot_netdevice_lag_prechangeupper() below). On CHANGEUPPER only swp0
-   runs the bridge leave, so swp1->bridge stays br0 and swp1 keeps its
-   hardware bridge state.
-
-4. bond0 master br0
-   Only swp0 joins, and the new bridge port has offload_count = 1.
-
-5. swp1 nomaster
-   The new test passes because swp1->bridge == br0.
-   switchdev_bridge_port_unoffload(bond0, priv1) drops offload_count to 0
-   and releases the hwdom while swp0 still forwards in hardware and marks
-   frames with offload_fwd_mark.
-
-6. swp0 nomaster
-   The test passes again, and nbp_switchdev_del() hits:
-
-	if (WARN_ON(!p->offload_count))
-
-There is a second way to get a stale pointer. If ocelot_add_vlan_unaware_pvid()
-fails in ocelot_port_bridge_join() after ocelot_port->bridge = bridge, the
-pointer stays set, because the err_join path in
-ocelot_netdevice_bridge_join() does not clear it.
-
-The commit message notes that stale pointers are not covered. This sequence
-needs no error path, though. Does the stated goal "so that the unoffloads
-match the joins" hold for a bridged LAG?
-
-Step 5 also interacts with the series patch that clears the hwdom of a port
-that stops the offload. The bridge would then refuse frames toward ports
-without a hwdom and send copies to the other ocelot ports.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the new test only gates the
-unoffload. ocelot_netdevice_lag_leave() still calls
-ocelot_netdevice_bridge_leave() for a LAG member that never joined the
-bridge, and that call ends in ocelot_bridge_num_put():
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_bridge_num_put() {
+net/dsa/tag.h:dsa_default_offload_fwd_mark() {
 	...
-	if (!ocelot_bridge_num_find(ocelot, bridge_dev))
-		clear_bit(bridge_num, &ocelot->bridges);
+	skb->offload_fwd_mark = !!(dp->bridge);
 }
 
-Is this test inverted? ocelot_bridge_num_find() returns the bridge_num of a
-port still on the bridge, or -1 if there is none.
+The comment above that helper says frames are marked "if the ingress port
+offloads the bridge".
 
-When the last port leaves, !(-1) is false and the bit leaks. The bit is
-cleared only when another port still on the bridge holds bridge_num 0.
+In dsa_port_change_conduit() the port never leaves the bridge. Its RX
+handler stays registered and its STP state stays forwarding. The ordering
+is:
 
-After num_phys_ports bridge lifetimes, find_first_zero_bit() returns
-num_phys_ports for every new bridge. Coexisting VLAN-unaware bridges would
-then share a bridge_num and the same reserved PVID.
+dsa_port_change_conduit()
+  dsa_port_pre_bridge_leave()
+    switchdev_bridge_port_unoffload()
+      nbp_switchdev_del()
+        WRITE_ONCE(p->hwdom, 0)
+    dsa_flush_workqueue()
+  dsa_port_bridge_leave()
+    dsa_port_bridge_destroy()     <- dp->bridge cleared only here
+  ...
+  dsa_port_bridge_join()
+    dsa_port_bridge_create()      <- dp->bridge set here
+    dsa_broadcast(DSA_NOTIFIER_BRIDGE_JOIN, ...)
+    switchdev_bridge_port_offload()
+      nbp_switchdev_hwdom_set()   <- hwdom given back only here
 
-Can this also reach clear_bit(-1, &ocelot->bridges)?
-ocelot_port_bridge_leave() sets bridge_num = -1, and a member that never
-joined passes its own bridge_num:
+In both windows, a frame from the port gets offload_fwd_mark set.
+nbp_switchdev_frame_mark() then leaves src_hwdom at 0, and
+nbp_switchdev_allowed_egress() evaluates:
 
-1. swp0,swp1 master bond0; bond0 master br0
-   swp0 gets bridge_num 0.
+	return !test_bit(hwdom, &cb->fwd_hwdoms) &&
+		(!skb->offload_fwd_mark || cb->src_hwdom != hwdom);
 
-2. swp1 nomaster
-   clear_bit(0) runs too early, and swp1->bridge_num becomes -1.
+This refuses every egress port with hwdom 0, such as veth and other
+ports that are not offloaded. It allows the other ports of the same
+switch, which then get a software copy of a frame the hardware already
+forwarded.
 
-3. bond0 nomaster; swp1 master bond0; bond0 master br0
-   swp0 gets bridge_num 0 again.
+The other direction looks affected too. Frames from the other switch
+ports (src_hwdom N) are now allowed toward the port that is changing
+conduit, because that port has hwdom 0.
 
-4. swp1 nomaster
-   ocelot_bridge_num_put(ocelot, br0, -1) runs. ocelot_bridge_num_find()
-   returns 0, so clear_bit(-1, &ocelot->bridges) runs outside the bitmap
-   word.
+Before this patch the stale hwdom stayed on the port, and on rejoin
+nbp_switchdev_hwdom_set() found the port itself in the list. The DSA
+mark and the bridge hwdom therefore agreed in both windows.
 
-> +
->  	ocelot_netdevice_pre_bridge_leave(dev, bond);
->  }
->
-> @@ -1564,7 +1569,7 @@ ocelot_netdevice_lag_changeupper(struct net_device *dev,
->
->  		err = ocelot_netdevice_changeupper(lower, dev, info);
->  		if (err)
-> -			return notifier_from_errno(err);
-> +			return err;
+The changelog describes this window and accepts it. Even so, the comment
+on dsa_default_offload_fwd_mark() no longer matches the bridge state.
 
-[Severity: High]
-Now that -EBUSY propagates, does the LAG bridge join start to fail outright
-after repeated leave/rejoin cycles?
+Would it be better for DSA to mark frames only once the bridge port is
+actually offloaded, instead of checking dp->bridge? Or could the bridge
+keep the hwdom across this short unoffload and reoffload?
 
-When a bridged LAG leaves its bridge (ip link set bond0 nomaster), the
-unoffload goes through ocelot_netdevice_lag_prechangeupper():
-
-	err = ocelot_netdevice_prechangeupper(dev, lower, info);
-
-Here dev is the LAG and lower is the physical port. That is the reverse of
-the order used by the join path above:
-
-	err = ocelot_netdevice_changeupper(lower, dev, info);
-
-ocelot_netdevice_pre_bridge_leave(bond0, swpX) therefore calls
-switchdev_bridge_port_unoffload(swpX, netdev_priv(bond0), ...). In
-br_switchdev_blocking_event(), a bond slave has no bridge port, so the
-SWITCHDEV_BRPORT_UNOFFLOADED event is dropped:
-
-	p = br_port_get_rtnl(dev);
-	if (!p)
-		goto out;
-
-The CHANGEUPPER path, ocelot_netdevice_bridge_leave(), never unoffloads.
-del_nbp() only calls switchdev_deferred_process().
-
-So none of these run for the LAG's bridge port:
-
-  br_switchdev_port_unoffload()
-  nbp_switchdev_unsync_objs()
-  nbp_switchdev_del()
-  nbp_switchdev_hwdom_put()
-
-As a result, its bit in br->busy_hwdoms stays set after the port is freed.
-
-If the LAG is the only port of that switch in the bridge, each leave/rejoin
-cycle takes a new bit in nbp_switchdev_hwdom_set():
-
-	hwdom = find_next_zero_bit(&br->busy_hwdoms, BR_HWDOM_MAX, 1);
-	if (hwdom >= BR_HWDOM_MAX)
-		return -EBUSY;
-
-After BR_HWDOM_MAX - 1 cycles, every new switchdev offload on that bridge
-fails with -EBUSY. With this change, ip link set bond0 master br0 then fails
-instead of having the error swallowed.
-
-The swapped arguments come from 2f5dc00f7a3e, which is in the Fixes tags.
-The commit message mentions the swap only for the outer LAG case.
-
-Should ocelot_netdevice_lag_prechangeupper() call
-ocelot_netdevice_prechangeupper(lower, dev, info) instead, so that the
-bridged LAG's unoffloads match its joins?
-
-[Severity: High]
-This is a pre-existing issue, but the early return kept here on NOTIFY_OK
-can cause a hardware forwarding blackhole.
-
-Take a LAG that already has several ocelot members (swp0 and swp1) when it
-joins a bridge with ip link set bond0 master br0. Only swp0 runs
-ocelot_port_bridge_join(). swp1 keeps ocelot_port->bridge == NULL but stays
-in the LAG's bond_mask.
-
-For another bridged ocelot port A:
-
-- ocelot_get_bridge_fwd_mask() only includes ports with
-  ocelot_port->bridge == bridge. PGID_SRC + A therefore has swp0 but not
-  swp1.
-
-- ocelot_set_aggr_pgids() writes the full bond_mask as the LAG destination.
-  It also spreads the aggregation codes over all active members, including
-  swp1:
-
-	if (num_active_ports)
-		ac |= BIT(aggr_idx[i % num_active_ports]);
-
-The analyzer ANDs these masks. Take a frame from A toward the LAG whose
-aggregation code selects swp1. Won't it end up with an empty port set and
-be dropped?
-
-A CPU copy would carry offload_fwd_mark because A is bridged, so the
-software bridge would not forward it to the LAG either.
-
-The commit message says that only the first port joins and leaves the full
-loop to a later series. This behavior dates back to 41e66fa28fef.
-
->  	}
->
->  	return NOTIFY_DONE;
+>  
+>  	if (test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags)) {
+>  		clear_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212010142.3570196-1-koralilgun%40gmail.com
