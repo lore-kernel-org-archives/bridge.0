@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797309323;
-	b=W/iEhAMEyAosY3N7+A2BcWxjYl9vPyeVFPujm6Ff4c4918I515Im/5LixdjoSfxfMk/S
-	 N6vjtmY+Mfcg0+9fQZYmf16XB4QGQbOPhw4zd3bgs96ALoFRK9TfB3YqCQU3uLq/Ytzx7
-	 rPHAO/qyh8IQ0yjNv0sNoFvrv6+qPbvPw3AAtKozQwCuVecW9/+tjTWjxf96XK6/fmIym
-	 UZeBA4pUkGq2DpqINwRl03YAspefjFRFT2T6/nddASZ1csu96ksAHWBsW7liAyZ2DHIN3
-	 MJXpwckKFa5swahlVrt6Z3S3+QkQE5u9bVN8IlqvvPO+z2PAcYxHBhLbbom8ZaT5Htg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309323;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	b=aKGyka5+rAhVuyBsAxHGGW9p+aZ4gJL7D9yxh/1CqFgeDFNgeK6NwCXGqxBLXsHOAAcW
-	 lb4uEqLaFOpe2lADvBGTJS02ZcVwJ+w5TFJ7n5K943nTF9lme74DuRmURwbDbXYYIF/4q
-	 nBg7fCqFN9odErehbBXHpjunmU03UHvfO+ZlNabg17fEN5B6RH1tGNYnvH4Sb2kvMvUwv
-	 A3JxSlaBY4qw7CM/gackrTchiJVV7JLhhRdpomEPasVUsbmetLtJ8Y6+eZWpgLUMu7tGd
-	 jAr6LWs4A+yvzUU+gAjVRLhVriZCm9x9T0xW+o4AwCU2rI8xs9NWW0Y1XieK/cMYnbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKRXfPDU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30628606A31D;
-	Tue, 15 Dec 2026 04:35:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKRXfPDU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797309323;
-	b=n1qGJNe7bIzjxjeIblImNzkvl57yOCRnKKyaD6QnxZE/Wpd+cmsIzZOTgUbmdQD/qQD0
-	 Gzfk50XPSvwP/oTPETCnF5leChOY4CGVDmk85JwNsHL2Eu2SnwakSFL1PcPiJfRWZaI1P
-	 qI6tvEAvpjhE/55bH1IudwAgW9iHJdLXjQ2gj7AjHxLL47o5Lji6ft86FaL2x1WkOPIZd
-	 qtq1m8F0DoNznSy0jT52tMOig4thWRZxpaMo9Dirle3tyoeqQRoSr8IYw+atdsaEZLhLS
-	 fNuSIkc/KkrQs5FcayYRiGtdsS+6ueJGTnJLdZsjTW/ekb0p4SVvpkwg8rU3QTGiGHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797309323;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	b=mV9PEB5rWQB9WVkfR7ysmQSOqndlYrxKE6ixQr3qBtroAAlzgM6zxbi3jvq6Q0G84LnI
-	 pPq8Ne/6IoRmygzQxl89EdqNlIOuCYYZ2RbYFBTa4wS82kKCr3JSgRItox2XRPfG140Ly
-	 F+0y9Ekpn8yFwMZTAEBIVhFtEPEEYS6PefGuzL5nHr0UvT9MH/LDgvfTPkHS5OC8KbemA
-	 6yHVN4ieoZC312nkaakSc62KX+dYMa3fJ20kyM0ZVgwBTiUyWphT7Vv7WzkATnpOIfExt
-	 fRbXGWVy3aN+QdM675v+krpMaHoo/TlM99CzljWTU8RYfr9r0g0Sf6ZBHN7zo58ZhMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324705;
+	b=FUS1c7DQuTsjZNqoaGtypcYqjiccIZ2pZCT0RSeX+GLnYyEXjhLyGsUcOgvm19tjQS8j
+	 qGDhVHHrvMTIthdb2lITomThVZpslZMd6axu8C2Esu/mJOHkmJIV0mUG4+zZuhLTLBYjr
+	 Q0rbOf4QXySn+Da0J+/+a5VcOCQwTqBAgP3zIXn6x1exwZ/K8UTYTnAdQeg0YuFYnx+Zl
+	 ho50Epv2q7ln7U7iZzOY3zlAiqEb4Hzo4YMq/gKq+vFICIJet7hIaErePV8CYXB5OrLs4
+	 x/fftjjdTV5oD34oJrgQGH0Y0P5vi7E2hwFQbTRc7svE9HuTj7OP8HykaJ8gWv6t1yw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=v77UgAGgEdcYazYILAM5+CfU6DLzN1XiCsTfDI81p5A=;
+	b=eEqmh129G2w7NAROyOEvYk5H+cXmVLcakht4PdnSEMuzr2dU+zGuyJVib6yF6Q8cMS3/
+	 AqT3lcHt3I5FG5ZNKYuN0EEC1WmsCnvAhLlltPXDRH5E4WOocj59akDKOvzjMkqDR/xOS
+	 h5cVoT2kNSyMZmFvi8cOn7WaMmkIw1FuL1NOqviPiiKzaFFNzRtrVJxCcCXJv7f56NThO
+	 zvoRlbAb+z/FUMWgkEP02uSyVuhHGMu490a/EBRiGyfTBI3tMX2rRwVIv1Y2n8QXCpSx0
+	 l3rJauJBwqApVfpiFJSWlqcgjck/gny/sd36EMWiapDgggaaRnRnUdAP8XMx6sERr3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ccc2ewtO;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B0A61F00936;
-	Tue, 15 Dec 2026 04:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309323;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nKRXfPDUPg2EnRRqISFQlJ89S28zHx/IzuwgEsu55VlbUknjIVuT4eZqbvm4BuGnk
-	 G9QxDP9/wAHoO5uPTo0AW/dU09xxlcvkXKtzRHRQWDod/bZrWisUud2O9GI+Vc1FyF
-	 vPi19UNQlRvL2bJhNpbfJq6kbL8JP27ktR4GCSFmvEEVCMaW9GBVbfl9O0PbjVcuhK
-	 Cy5m0S+myoWgoH/xjVqFQjGM4Dq6IPIjgmasb8v+HZw3EgbsBfzuIcio3W34mN+AkZ
-	 3lfp1SygwpYS5CJpx2+WCffwKhJHQRMRZZ0DtpyniuMESQIwaOw/f4WRWBhZJCun3t
-	 l8k9OaeQUOynA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1BB8B53F73;
-	Tue, 15 Dec 2026 04:35:22 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 15 Dec 2026 04:35:21 +0000
-Subject: [PATCH net] net: bridge: switchdev: replay all MDB deletions of a
- leaving port
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A22C606A31F
+	for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 08:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A22C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ccc2ewtO
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd81927addso4272765e9.2
+        for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 00:51:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797324703; x=1797929503; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v77UgAGgEdcYazYILAM5+CfU6DLzN1XiCsTfDI81p5A=;
+        b=ccc2ewtO26iTjEFcTIIwA7xXprwnwLgGXf97yAKvDS+4Yr3xPuVt7uiXlAqrOwXl/K
+         RcL5GJ+u8VzGckWMMuzfv1mykXlk0ZZut1LbMqYaBz/7Pj958B9lrl0Knhx5bNOkvPM+
+         T5576Ly3GnBubZm70hupHI0LSpMgA69NZgisvJ0ARJSQ1hJ5FMdgtL9x5bLpI/nntmkl
+         7MmwyWOT+RQuOVOUeerPW7Pu60mZvXTgqPB77pq8seepWYgjPp7qXsPg9NWDBIH1XtWo
+         flMyFfbQ3h1WngROR8MH8Csd+N7FAgSzY42TckifZbWQ8eHXz9Lq6ivNGFW06wDi6GUG
+         x3EA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324703; x=1797929503;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v77UgAGgEdcYazYILAM5+CfU6DLzN1XiCsTfDI81p5A=;
+        b=TcE26IeOTGDiNU1FkFBSqg7V6rUSqVJWoKcGJeCqMgXbpjL0Hz4TsactCJet47/0o/
+         ZhsNyEnljO0fhQOyFhRC3AM4Bo4tZubhrV9u9rueZH1Q5RItz0aakKTL91BGJ2fDNE2Z
+         DVBJfgYHOeL1RuOSw2nlxor85PxyPKb+5JpzKOLfR8E/WTb2pMYXmTMPhIpJehODqAkL
+         rDNcE+GK1JyWVNP9qviGsBmi/k2Md+LkZ5C/1tUeM53GVLJRzeLOz4lpXofk3fMFPyDz
+         oqNjX1LFpuvdBP5EobwTk+czd2fqFuj4EhWVaX7es379xLj7h9n7eIy03wqE88Mg44j7
+         yRnQ==
+X-Gm-Message-State: APuU4Z+kRr0dvOmXXU0JdQTG4ypOFBNewA5lav3o9vKvMqZMhcW9KZw8
+	UzVpg7mvycqn1fRxao9UKIGcbVMr2vfTE4LQFhCu7lGe4EIkjNYxIdsbO+jiTwIMwdA=
+X-Gm-Gg: AZFdTZceMzq5ya3+LWThGTZd7mr2eGN2FiC1ixgSABa3nFo8cPe+21dFBYgiO2ZccGe
+	K0B109WPftYjFfJPkzrArRXpkKYZG/dRkYu853mq9Mwil9l5viKvZbg/I1Az6C3yYbNr3ZTPKqj
+	OSJBSt9ibYkJZzcgPt6DsOF/1qZqBKiEAWJINtWRdtRYJr5nl0OV9urokLzmIcTMyrGZHF0S/7G
+	Wbqrsux40XPsvaeDSV63RhjWhO/rFlDgFNSkELPhs8ZwWur8SnNwbilEiuVrP6vFAcW/I0XXx4z
+	7WVLq0HXfuyEV1k9PCMHzFF50gqozfogxfqSXzIzgz7S4Y3O9E1BsvHTZfm+VVKKcEjOqFsb4L+
+	qTYd/OaITEcBIOlYWOOGzoPfRRnOhRIk//U2Z6qklwDLlonoGf6ZMHqhYXERJcvbri7R/ANFmH+
+	k0dGtEDq26c1Nkk+nJKjGILsIOSWuOb5NU5JUwvNuOOj5pj05jsLIa2H4bkT8g211o0eEmEWcib
+	8+11I3lBjyZ6J6KS4BC1hdmo1JdphVOBDtWnKGlVhvYfMldtz/tbX/52gphXhUE3QgOoMVzhFUc
+	Q5I8T3UTXGqU6R4vKFncZ/sI7E8PP4sb6Bxt6WJ/1GAAbVXUQ8w3AI4k1MM=
+X-Received: by 2002:a05:600c:5246:b0:4bd:8168:edb4 with SMTP id 5b1f17b1804b1-4bd8c50829bmr20825965e9.35.1797324702495;
+        Tue, 15 Dec 2026 00:51:42 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd80c025c0sm65965525e9.3.2026.12.15.00.51.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:51:41 -0800 (PST)
+Message-ID: <eeaa1d99-0173-4ee9-9fb3-11cb29032ce0@blackwall.org>
+Date: Tue, 15 Dec 2026 10:51:40 +0200
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -83,87 +89,144 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mdb-del-replay-v1-1-70a5b248b604@wizle.tech>
-X-B4-Tracking: v=1; b=H4sIAIjDIGsC/yWM0QrCMBAEf6XcswcmkIr+iviQa7b2pI0laUUp/
- XcTfZxhdjfKSIpMl2ajhJdmfcYC5tBQN/h4B2soTPZoW2ON4ykIB4ycMI/+wycn5945CS0MldG
- c0Ov7d3iliIVuf5lXeaBb6lXNxGewJB+7oaoS8uQ10r5/AfFqeX+SAAAA
-X-Change-ID: 20261215-mdb-del-replay-75b9f55bd6e1
-To: Nikolay Aleksandrov <razor@blackwall.org>, 
- Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: bridge: switchdev: remove an FDB entry the user
+ makes dynamic
+Content-Language: en-US, bg
+To: admin@wizle.tech, Ido Schimmel <idosch@nvidia.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Jesse Brandeburg <jbrandeb@kernel.org>,
  Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797309321; l=2141;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=zPgVoQVfPf0PLL7cY3LxbXnNSbqo91VVkWZZdXx+Azc=;
- b=wFZ2YixuJblyopWroLW0oFfPAl4Uz7fRkW+R2/TtmZbqWbgyLtGUEmMLkq5QY1F6+yK2MWr8N
- Y0yKxKX498vBTP+bCEkU7u/bbUAYXDQDaagIpv5CvqYUCpqhAl8PPVt
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org
+References: <20261215-br-fdb-dynamic-v1-1-ef29044e513f@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261215-br-fdb-dynamic-v1-1-ef29044e513f@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+On 15/12/2026 06:35, Anatoliy Oleinikov via B4 Relay wrote:
+> From: Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> Since commit 927cdea5d209 ("net: bridge: switchdev: don't notify FDB
+> entries with "master dynamic""), switchdev is not notified of an FDB
+> entry that the user added as dynamic. The user can also turn an entry
+> that switchdev holds into such an entry:
+> 
+>    bridge fdb replace $mac dev $port vlan $vid master static
+>    bridge fdb replace $mac dev $port vlan $vid master dynamic
+> 
+> The second command clears BR_FDB_STATIC, and from then on switchdev is
+> told neither of the change nor of the deletion of the entry when it ages
+> out. The driver keeps the static entry it was given, and the bridge
+> keeps reporting the entry as offloaded. On a locked port, the switch
+> keeps forwarding frames from that address after the bridge has
+> forgotten it.
+> 
+> Notify switchdev of the deletion before an existing entry becomes a
+> dynamic entry added by the user, as br_fdb_update() does before an
+> entry moves to another port, and clear its offloaded flag.
+> 
+> Tested on 6.18 with an RTL9301 switch and the out-of-tree realtek DSA
+> driver of OpenWrt: after the replace with "master dynamic", the switch
+> no longer holds the address, and the bridge entry is not reported as
+> offloaded. Not tested on other switchdev drivers.
 
-When a port stops offloading a bridge, br_switchdev_mdb_replay()
-replays the deletion of the port's MDB entries and stops at the first
-one that fails. The entries after it stay with the driver, and nothing
-deletes them later.
+Generally we don't care about out-of-tree drivers.
 
-A deletion has nothing to roll back, and the caller ignores the result
-of the deletion replay. Go on with the other deletions after a failure.
+> 
+> The cause was traced, and the change and this message were written,
+> with an AI coding assistant (Claude Opus 5.5), which also ran the test
+> above.
+> 
+> Fixes: 927cdea5d209 ("net: bridge: switchdev: don't notify FDB entries with "master dynamic"")
+> Link: https://github.com/openwrt/openwrt/pull/27135#discussion_r4816632623
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+> A copy of this patch sent on 2026-12-06 went out through a mail relay that
+> kernel.org refuses, so it never reached the lists; some of you may have
+> received it directly. It is unchanged apart from being rebased.
+> ---
 
-Tested on dsa_loop, given test-only MDB operations whose first deletion
-fails, with three permanent groups on a port and the port then leaving
-the bridge: before, the driver got one deletion for the port and none
-for the host entries of the CPU port; with this, all three for the port
-and both for the CPU port.
 
-The change, this message and the test were written with an AI coding
-assistant (Claude Opus 5.5), which also ran the test.
+A similar change was posted in November [1] and it was rejected
+because of the same kind of race. The fdb flags are not protected by
+hash_lock on the data path: br_fdb_update -> __fdb_update runs
+under rcu only. When a non-sticky entry moves to another port it sends
+RTM_DELNEIGH for the old port and then calls fdb_notify(RTM_NEWNEIGH),
+and br_switchdev_fdb_notify decides what to send to the drivers from
+the flags it reads at that moment.
 
-Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
-Split out of "net: bridge, dsa: pair the MDB additions and deletions" v2,
-as Nikolay asked in its review:
-https://lore.kernel.org/r/f3c31a1f-b250-47a3-94c4-370bbb49277c@blackwall.org
+If that happens between the RTM_DELNEIGH added here and the
+clear_bit(BR_FDB_STATIC) further down in fdb_add_entry, the driver
+gets the deletion followed by a static addition on the new port. Then
+the entry becomes a user dynamic one and its deletion is never
+notified, so we end up with the same stale hw entry this patch is
+trying to remove. Sending the deletion after the flag change doesn't
+help either, the data path can read the old flags before the change
+and still call the notifier chain after us.
+    
+There are a few more issues:
+  - NTF_USE is not covered. br_fdb_update with BR_FDB_ADDED_BY_USER
+    turns a learned entry into a user dynamic one without any deletion,
+    so drivers which install software-learned entries (e.g. DSA with
+    assisted learning on the CPU port) keep it forever. That
+    contradicts the commit message which says the deletion is sent
+    before an existing entry becomes a user dynamic one.
+  - Clearing BR_FDB_OFFLOADED here doesn't stick. Drivers which defer
+    the work (e.g. DSA) set it through SWITCHDEV_FDB_OFFLOADED once the
+    addition completes and nothing clears it on deletion, so if the
+    replace comes before the pending addition is processed the entry is
+    still reported as offloaded.
+  - The deletion is now also sent when a learned entry is replaced with
+    "dynamic", the commit message doesn't mention that change.
 
-Unlike v2 of that series, the MDB is still not replayed with multicast
-snooping disabled; that part goes back to the series.
----
- net/bridge/br_switchdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+A proper fix needs the flags and the switchdev notifications to stay
+consistent with the lockless readers and this approach cannot
+provide that.
 
-diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 10f3aea6a1f8..40465d4a800a 100644
---- a/net/bridge/br_switchdev.c
-+++ b/net/bridge/br_switchdev.c
-@@ -767,7 +767,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 		err = br_switchdev_mdb_replay_one(nb, dev,
- 						  SWITCHDEV_OBJ_PORT_MDB(obj),
- 						  action, ctx, extack);
--		if (err == -EOPNOTSUPP)
-+		/* A deletion has nothing to roll back: go on with the others */
-+		if (err == -EOPNOTSUPP || !adding)
- 			err = 0;
- 		if (err)
- 			goto out_free_mdb;
+Cheers,
+  Nik
 
----
-base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
-change-id: 20261215-mdb-del-replay-75b9f55bd6e1
+[1] https://lore.kernel.org/netdev/20261122192118.1204290-2-julius@bairaktaris.de/
 
-Best regards,
---  
-Anatoliy Oleinikov <admin@wizle.tech>
-
+>   net/bridge/br_fdb.c | 13 ++++++++++++-
+>   1 file changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
+> index b601245ad923..d73478c6942d 100644
+> --- a/net/bridge/br_fdb.c
+> +++ b/net/bridge/br_fdb.c
+> @@ -1262,8 +1262,19 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
+>   		if (flags & NLM_F_EXCL)
+>   			return -EEXIST;
+>   
+> +		/* Switchdev is not notified of a dynamic entry added by the
+> +		 * user, so remove what it holds before the entry becomes one.
+> +		 */
+> +		if (!(state & (NUD_PERMANENT | NUD_NOARP)) &&
+> +		    !test_bit(BR_FDB_ADDED_BY_EXT_LEARN, &fdb->flags)) {
+> +			br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
+> +			if (test_and_clear_bit(BR_FDB_OFFLOADED, &fdb->flags))
+> +				modified = true;
+> +		}
+> +
+>   		old_dst = br_fdb_dst_read(fdb);
+> -		modified = fdb_update_dst(fdb, old_dst, dst);
+> +		if (fdb_update_dst(fdb, old_dst, dst))
+> +			modified = true;
+>   
+>   		set_bit(BR_FDB_ADDED_BY_USER, &fdb->flags);
+>   		if (test_and_clear_bit(BR_FDB_DYNAMIC_LEARNED, &fdb->flags))
+> 
+> ---
+> base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+> change-id: 20261215-br-fdb-dynamic-0736d33494ea
+> 
+> Best regards,
+> --
+> Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> 
 
