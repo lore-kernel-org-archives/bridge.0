@@ -1,87 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326241;
-	b=IYuE/sK8xxdrUQ/nByBFLYW8I0CdE5Ij1yKkVlweUBys06u6x5skTvYnG8zGegaSBtlZ
-	 gP/PYkRWu1evrK4bKWo71mvo/mocUUDperVbOXWX0VEMcPNnWPjwtHTo29Wdyiyze/3uJ
-	 PT6sPQ1kECOEg9KN1RRXKClHozzfJZQVWd/oF79ESHDtoIJCQHNN4auYMAI8MIyRwq98/
-	 g+13GnF6Xf3dgs5Gp8j2vWS8BP8DY/L4ea6OAW4aqPotaR6soyBEVGHIftkLFnV4LeHvH
-	 c41kP4ju7GjiPOGot6PI6nAOsz0YbPw5gtiX7ZSz1SXrHt62AxEJi+/w7Zqbh4eZg3Q==
+	t=1797332853;
+	b=P6pqAsMdAhpt32L0VJX3uLM0lgHa6jhpIW7f3ALuN1ERU7z27GCxAzCbIC/MLL/VXRv1
+	 fK67zKGvtLBRRmmnaNF8QG6ChnDXLg71xYnMlAnczHhO6wag/xi56gSCaUxL+q7IQvTGG
+	 1ksSu8cd4omqlgdUxavX1S3xmSwM/9YNOd1B8DX6aMo0jbrSfskUCKAbuHaIeEO4vHgUL
+	 zNeZIyUUf8YqSY9MUnseS8VWbYjrajaht1hfhkZbrO81vZMUh81oWsZ3YwF1dzAOVnOup
+	 hVQIYx2cEKDoW/X8gukTP740RVU/+qZZ+Uf17Ek3COfsy9o9ANExme/QSzWcHXLUqLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326241;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AaG38XkBZmRGRosaclReb/BZoXvXkEkwOfsOP8kzYNg=;
-	b=zfUbtUjS8sqlzpabUhoOdOrrYXx462SyKWLB+nmg5Np4pJkK/+Vb4bOpq4Eor3PByJEi
-	 ykRX361S9zL16VFTEIyOjBXAo6I9fcnlDy3ElR2vbgkWGEKP40cFg3BgLZUF9u9Upu7Bw
-	 FT39PrkuV1t17+iE8oAtEDUoCvlQ9DVdk9iv+7m7FgsmywWcxd9sFsJehwibyvYMSBdPS
-	 4dSpsC/8j6lH4YoqdhyKBfzoMiwHopwymLqw8jn/rw3PVCdrbbDD3NEdhKdCPtSDBHwco
-	 YlPahhFTHRIrMeesz65ziLRKmXxbqF84Y3XbAfLZxbcE83pYuj3J4Zp2LyYFhaWtJnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332853;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hsfYVVb1KMiUI5Vy1r/QI0lPEGaTL3ffWxzc4fNQF18=;
+	b=0vQm97XToiekL/592chtGekTUuQ+FWVXcwLW6Xsmys4fJk/A+jiaW7azwkppcymC3OWV
+	 1SH4evwfKEJFuSV9iX4ZuJHItYzRnuaWiVK0CmCXoFHILrONU82syUIyK6ZWltIYwP6/c
+	 4ysWQo81eMFYdMkUgUHTJpXhdEo4sU0N3UxFjb3yH1wM4P8ow5hLJ2gl2euW8T4q9E6+e
+	 TUgiDH9kl/yvvjCN9qmIlN8x8zL7bIS9sINDVNZnL+nG+8Q2xG25n8szmWM918RyLDXUu
+	 xmxo5maDRL6OPRvLd0tfewGuSIip5FoZNkOF8Cdu1LA5lZR7+aReAjcIA+Xz64XwyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ggDXXFq1;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244FB606A698
-	for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 09:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244FB606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D32B606A31F;
+	Tue, 15 Dec 2026 11:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D32B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=ggDXXFq1
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4e8cea62795so236083f8f.0
-        for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 01:17:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797326234; x=1797931034; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AaG38XkBZmRGRosaclReb/BZoXvXkEkwOfsOP8kzYNg=;
-        b=ggDXXFq1ks5ZOXnr6clUiB+lsmUm5/9tU5r2sdCJoYQ+2iuGwIQHut0sA0AZCTNtrG
-         uGuKLoynbrKuG8wpi+Bv+2YBsCyB20K6m2rEYepPXf7C7DNTt0q0WHRAwRJEohWg1sUZ
-         3o0RFUEyK+fLsSxDbwzqX34vQQFxryvSJ8LMxsZP2iAXFV4S3YaidWPdTk0MTEeR+6b4
-         p2YbvzfmZGc49dfgo+tkdUiBVOcSFARBB00xj1KKDBfion8rhbCKxE6b9DnuaYt99rTi
-         WJkkLUh10spRI/ZQhvNENBJIOLrh1vLrE19492bQ5tHOtzVKY1UMlwuwBFwOFsNZiUJo
-         iTVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797326234; x=1797931034;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AaG38XkBZmRGRosaclReb/BZoXvXkEkwOfsOP8kzYNg=;
-        b=B6kRfbvLDApty/9+pnd6SymmoypwtRYThDKyqWTcwjH+uxYx1YXJMBTWmRZudUJ6bi
-         Lz8gjg/EzupVXGiXuIcuy0EaAuNfEqGly+DOKt/QISgsqsRhJn/UxM8w9gzSIzsAhnDy
-         nFKtQUx47jJ5zjgVTSp5fLINmtUOJkIO5Y57b5xra79vp5cPC0J2lirCM42Sv7fucqmO
-         lAwx9W+q+PkVDJuKEEz8aoBrbQ/y/SAZaD1/tyssG6kERjzvvmYyGqF5/lPbJgr1UfNn
-         dKcTogTmjVfKkIt1sD+NsdAny8BHucwMx+khF7NLPUg84gSrcLD59wrmgx8r1/2ByQuP
-         2BNw==
-X-Forwarded-Encrypted: i=1; AL+hErF02rW97uHYt4kt707JSpopDubz/bx0bkAU8A79vqp0EQPLnbuHci6OO6FtQQuZhaYYI4NYkls=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE+lzHWnf4Z5E15PcAnxNnuTpWJrheWtYM4TzJO8xL16fN6oQte
-	fldzM/xD7uo2FlB251j0qUKwiT5U+fr7S3zsCEVlzVTIU+PyrhQEQZmy9Rt90Nu/NLE=
-X-Gm-Gg: AZFdTZeh9Wiwd2/xx+k64vU/FWS1JyxpOhRhCJNltGZWSVvroou1aT39Hb9ojBN9Ks2
-	9wHgm5Y2MVIUFxE6TiUzCvMYwVN2PSynMVp/h52HNpbgtFr9eyMuJwEr/nWIo3/QTlQtdj4pihC
-	Um59oCLryl1eyA5VCoeCDZxfvTN40DODtKZBBNQRzX2sXeahA6mtYdULkUb09CcdPk9QZcaYEzE
-	RXjKtIscOkXlJIM39Yacks8k2Hsp2V9i1CUxtHfBkc6NrJUvuNY9AtgJGfHf/QCTzAVaeahr2hI
-	o5dvK4h+pUg2H3Gf9oy2NyruWC6lHbI8m2eIKyCsL9dSzX3vRqD7atdnoxckLZQx8PUJyxt5hXv
-	J8sxLug/OYyEVV31UNMJm1+lQnHdvs/FuymTYcXLKIwIRkODymUX7b57XQ8S3JgYP9elUKnaCfF
-	mS9GwgIHlpcmizBcZGZ6pC4in2bXLhI/Q4lqvL7SWsXCqA/0Oq5YMfqbHkIWsooIXQ8T0a7+un+
-	sf6MDih89jf027uRIs0XiGZ7A+WKYGqKQyUdA3bhUYp/rH6Pv4pdk/9evZPqk6kZfq0gbVyL9yR
-	vr5+8H0unybIG0Ad4FQ0vd9i+sV50L+wTaoRI3MTUtDrkh5Ka8txS2ngqWs=
-X-Received: by 2002:a05:6000:481a:b0:4e9:2177:955a with SMTP id ffacd0b85a97d-4e9217796b7mr2977153f8f.11.1797326234454;
-        Tue, 15 Dec 2026 01:17:14 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b65sm2330603f8f.12.2026.12.15.01.17.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:17:13 -0800 (PST)
-Message-ID: <0daa4bee-f6d2-413f-8b4e-4b1e5457a0df@blackwall.org>
-Date: Tue, 15 Dec 2026 11:17:13 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797332862; x=1828868862;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=1sdVqwMppmg4W+WTKQmIlSxQgUwpNJSqwij64oyyCyA=;
+  b=wI1ENSci+Iyscw/HfgOHAzZi9Rpt2wP5RR7kIJ2b2/Ai9ncid5nwAgRD
+   dnutKUgV8IuVvdPAYSSpgDAkAYw1ndWt7u3KopqAky+DfxCN0TVgXswiR
+   +ExbjDxgZyCbyJt5DYrQVIYzjcslM9UHHVXlsvTGPo4TtsEK71gsAZc6U
+   +Pe0OUbB2cQyFZffhqlqsG+QiGXXM9StIjSoPIRhHSk+90ft3HepjS/0Y
+   6JeYugkb1S+asUE986ObnINMrBmGyt1qAkxBHz0DnzKK5xaYa6E4ix1GC
+   J4jt9OWnontH4r+tKMv1qPFHyUqYz2XtBXMhNY0LOva2t10IzjWqm6mdr
+   g==;
+X-CSE-ConnectionGUID: SWwYkNJpSJiNbrtXfX3wiA==
+X-CSE-MsgGUID: u2WfkEN+RH+HJjZjkpY3dw==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
+   d="scan'208";a="67927066"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 04:07:38 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Tue, 15 Dec 2026 04:07:28 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Tue, 15 Dec 2026 04:07:08 -0700
+Date: Tue, 15 Dec 2026 12:07:08 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Fernando Fernandez Mancera <fmancera@suse.de>
+CC: <netdev@vger.kernel.org>, <davem@davemloft.net>, <kuba@kernel.org>,
+	<edumazet@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>, Chuck Lever
+	<cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton
+	<andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Leon
+ Romanovsky" <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, "Przemek
+ Kitszel" <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+	Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, "Mark
+ Bloch" <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata
+	<petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, Jiri Pirko <jiri@resnulli.us>, Alex Austin
+	<alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Arend van Spriel
+	<arend.vanspriel@broadcom.com>, Miri Korenblit
+	<miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
+	<sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+	<wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, "Heiko
+ Carstens" <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, "Varun
+ Prakash" <varun@chelsio.com>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
+	<brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells
+	<dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, "Trond
+ Myklebust" <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff
+ Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia
+	<okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
+	<tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner
+	<marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>,
+	Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann
+	<sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, "Pablo Neira
+ Ayuso" <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter
+	<phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang
+	<geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim
+	<jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "Xin
+ Long" <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li
+	<dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, "Tung Quang
+ Nguyen" <tung.quang.nguyen@est.tech>, Steffen Klassert
+	<steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng
+	<qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, "Ethan
+ Nelson-Moore" <enelsonmoore@gmail.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers
+	<ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel
+	<t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, "Kuniyuki
+ Iwashima" <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross
+	<hi@alyssa.is>, <linux-rdma@vger.kernel.org>,
+	<intel-wired-lan@lists.osuosl.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-net-drivers@amd.com>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-wireless@vger.kernel.org>, <brcm80211@lists.linux.dev>,
+	<brcm80211-dev-list.pdl@broadcom.com>, <linux-nvme@lists.infradead.org>,
+	<linux-s390@vger.kernel.org>, <linux-scsi@vger.kernel.org>,
+	<target-devel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	<linux-afs@lists.infradead.org>, <linux-nfs@vger.kernel.org>,
+	<b.a.t.m.a.n@lists.open-mesh.org>, <bridge@lists.linux.dev>,
+	<netfilter-devel@vger.kernel.org>, <coreteam@netfilter.org>,
+	<mptcp@lists.linux.dev>, <lvs-devel@vger.kernel.org>,
+	<rds-devel@oss.oracle.com>, <linux-sctp@vger.kernel.org>,
+	<tipc-discussion@lists.sourceforge.net>, <ipsec@lists.linux.dev>,
+	<linux-security-module@vger.kernel.org>
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
+ decouple the IPv4 stack
+Message-ID: <20261215110708.oos2kjh4jsl7okur@DEN-DL-M70577>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -91,75 +146,44 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 13/16] net: bridge: guard ARP/RARP proxy and
- suppression with CONFIG_IPV4
-Content-Language: en-US, bg
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Ido Schimmel <idosch@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, bridge@lists.linux.dev
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-14-fmancera@suse.de>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261213142444.4623-14-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
 
-On 13/12/2026 16:24, Fernando Fernandez Mancera wrote:
-> Historically, the bridge subsystem relied on CONFIG_INET to guard ARP and
-> RARP proxy and suppression routines. As CONFIG_IPV4 is decoupled from the
-> core stack and made optional, relying on CONFIG_INET is no longer accurate,
-> as ARP and RARP are exclusively IPv4 protocols.
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
 > 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
 > Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   net/bridge/br_arp_nd_proxy.c | 2 ++
->   net/bridge/br_device.c       | 2 +-
->   net/bridge/br_input.c        | 2 +-
->   3 files changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/bridge/br_arp_nd_proxy.c b/net/bridge/br_arp_nd_proxy.c
-> index f306cfbc1679..695510d43733 100644
-> --- a/net/bridge/br_arp_nd_proxy.c
-> +++ b/net/bridge/br_arp_nd_proxy.c
-> @@ -56,7 +56,9 @@ br_is_neigh_suppress_enabled_vid(const struct net_bridge_port *p, u16 vid)
->   
->   	return br_is_neigh_suppress_enabled(p, v);
->   }
-> +#endif /* CONFIG_INET */
->   
-> +#if IS_ENABLED(CONFIG_IPV4)
->   static void br_arp_send(struct net_bridge *br, struct net_bridge_port *p,
->   			struct net_device *dev, __be32 dest_ip, __be32 src_ip,
->   			const unsigned char *dest_hw,
-> diff --git a/net/bridge/br_device.c b/net/bridge/br_device.c
-> index 0a1ce9e59a4d..8210042d975a 100644
-> --- a/net/bridge/br_device.c
-> +++ b/net/bridge/br_device.c
-> @@ -70,7 +70,7 @@ netdev_tx_t br_dev_xmit(struct sk_buff *skb, struct net_device *dev)
->   		goto out;
->   	vid = vlan ? vlan->vid : 0;
->   
-> -	if (IS_ENABLED(CONFIG_INET) &&
-> +	if (IS_ENABLED(CONFIG_IPV4) &&
->   	    (eth_hdr(skb)->h_proto == htons(ETH_P_ARP) ||
->   	     eth_hdr(skb)->h_proto == htons(ETH_P_RARP)) &&
->   	    br_opt_get(br, BROPT_NEIGH_SUPPRESS_ENABLED)) {
-> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-> index b5bd9d6808fd..1641ab547705 100644
-> --- a/net/bridge/br_input.c
-> +++ b/net/bridge/br_input.c
-> @@ -168,7 +168,7 @@ int br_handle_frame_finish(struct net *net, struct sock *sk, struct sk_buff *skb
->   	BR_INPUT_SKB_CB(skb)->brdev = br->dev;
->   	BR_INPUT_SKB_CB(skb)->src_port_isolated = test_bit(BR_ISOLATED_BIT, &p->flags);
->   
-> -	if (IS_ENABLED(CONFIG_INET) &&
-> +	if (IS_ENABLED(CONFIG_IPV4) &&
->   	    (skb->protocol == htons(ETH_P_ARP) ||
->   	     skb->protocol == htons(ETH_P_RARP))) {
->   		br_do_proxy_suppress_arp(skb, br, vid, p);
 
-The patch lgtm,
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
+[..]
 
+> --- a/drivers/net/ethernet/microchip/sparx5/Kconfig
+> +++ b/drivers/net/ethernet/microchip/sparx5/Kconfig
+> @@ -6,6 +6,7 @@ config SPARX5_SWITCH
+>  	depends on ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST
+>  	depends on PTP_1588_CLOCK_OPTIONAL
+>  	depends on BRIDGE || BRIDGE=n
+> +	depends on IPV4 || !INET
+>  	select PHYLINK
+>  	select PHY_SPARX5_SERDES
+>  	select RESET_CONTROLLER
+
+Acked-by: Daniel Machon <daniel.machon@microchip.com>
