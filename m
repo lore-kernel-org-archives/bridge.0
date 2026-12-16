@@ -1,74 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392336;
-	b=AUnzhuHDew3uXxF+2KXWrLZARbGqPAdNE9rU+tpvR5hZ9bdMf5h01PsW4vU6zWZnw4y8
-	 rNZlqcrIkSrhsj4yIev63/hliUzk3mIujOr6omu6zbboQt3+TjU0xXikV3oVC/NZ8h8U4
-	 tqaTEMDpBCpbtLgRdQ99qgPybT2UcQ9h91LearC5QcSTEeAY/fZ6oZDNsJKg4YU2JlG5n
-	 UX3phcBCnG56fKG9NWsw0vZonELrGFDxGzFuXqB5ZMeT1F6u1vlVKFEGtQ7wRz5JInGuP
-	 oh+F+aOrW1V1D4N9p3cj16Ii6iM1c+AGa2DpjhPyiq3sp3gCD62QUITzmcCsLtRfcDA==
+	t=1797409114;
+	b=BVCXQGdKtP4+jCaqQCXrO+plW1TrzgzBEEpBdsbiUKvuW3kQ2A+V7k7/ZcM6t7KQWtLl
+	 qLqxpB/Cv/vm9UNR7gP/HtZ1i9Uj1f9/mt5I/798Fhh6i+vLKRg4qnp4xUpH66pRmo9JP
+	 0YN0X0lGYaqHBjob3u8bitnqvYLW4sKqkXrdTW4mb3MsMBQqF+G8kxNZVfuTp9s/UV2ps
+	 KI+VMqIMuMiHOza/qcKQ/RVYHGh1pKTVnXJFELPCnD2inAvTgBRW8oMxfTilEO5G+Luqz
+	 nogzq3ie9+HTmRTKGUu3aKGyFbg0T392TMTS8IfvEmYKWI2lb5CWNDT1xwXueRV47qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-	b=D9YAy2cdNyP0yky+FsF63WPW/49Z1cLtOvugWRZH1odizN9rPYrV3dM1c+z0Nth0gCzf
-	 IA07hOkxT24OOZRAzEswcxsMIrGJ1QDha821mY7Q0XgOYtgIkQRqgWYCoD+XQ9C72DEhf
-	 HVF+0UdJEBvGqHmNcRB6K1WJLZbl4XTLdqEfcPB0SLYtd6AjGk1FkYvkM/wPcEdZS3qmb
-	 jqaVdf0F0vk72j32ztDB8YICnBgRT4PQTOdG04u91bCb+VOM9uX3p2SL7eiHmZbPHBb80
-	 WgqQM03bpRpI3Kt+90re2BOM1eBMoHTKS76h89aIIfdZMqj/PwylUJEnB7jCt0x8Alg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409114;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4wtPS7AS1CAUxfFz9c1sQKBp04QynGwiauuDtcG/j2M=;
+	b=3Jq6eQF90vNorYHavJWY6UFhQn5rkNKCKSx8Y79vnMk6RYdltE5l5l4UQ5PskBVsuKuz
+	 QmtByhMroOD7miNKvpneyP6AFTEsyxdeCPTtXN3cvlC/zGCFljBzJEdQrbuJYgz1Gfnyq
+	 hfZXBCfOjsXHLVcwvXQv3D3NuYcVWhlI6hwmA7xVqcAp7zUpmN+eYAlKd2C14kyrDYGPw
+	 Co8lcZD4fIJexO2U1IOLPiiC99Re1yor4v0b61EVeeGTFLnXlZqSh2ong3ZrDP0EkR3Ua
+	 /ynxvbyZLlTrTC6EjC5RhF/hiYnkbXrMSUFjisP5NJ6ba12kfhyeFPGS/YRwoXsPzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sh8Amhxa;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AJ9Q0c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA16606A326
-	for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 03:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA16606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C43606A326;
+	Wed, 16 Dec 2026 08:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sh8Amhxa
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so348149385a.3
-        for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 19:38:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797392335; x=1797997135; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=Sh8Amhxar8mM3JOeFeJtRAPFb4LUwGqPR76ygIqvSlqd0uKuGWgTyHxlyhTv4yMx4H
-         wJ8SyjDFqATS3p10dh0K1cmOSNoj3TZOaar/5sp1PoPpvItAVJqOZPnq5IhOSipEBwFq
-         Uruonx8NLlAUQyhsj3dHC5gi1CYlXponqwEC8GvwxDiKV0+EwyS9X/k87af1zh7hvX/i
-         yuvkeI9lMyY8/yWuzQhRJU/w5bfdBW3P5VNs99EUxeIQeourcBM4oE31tpmj4O4wTclx
-         lj+w3QszZa2Df74dRCLe40+aoUr1V9DlN75VyLa5ID460UpFiVlYu0LzWqrj2kaNqDqV
-         QYSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392335; x=1797997135;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=EzvZgP2Pf32gTbnj4b1B/6VoaJbFgevwK4lyr6EwgkBt7yU09AelbmmHitVsthzWcI
-         pfeTYDn4K7x7JBOXBGMpDyM9waMQHXxXhsk7laOqCIBPnj0lVwNdl3q3VNOBFnnGItvG
-         zgj9FO59w5LSf83WQfLqRGSSuj07RmN1jWVPEdkr4rstjcmrQSI4xMnFWG2R5CbbU6UY
-         JUYCJiAJZGV5KqwBBylFUIM6VEvtOoXO5sgH3YBhITfGLMqcfTirll2n2RKToyRs8cBe
-         H6p4e1yQYLVG/HUjx1aR7sfb4ZtBktTzidG8ogi6jIr4R8fHGm1jHq5csMzIhGBpO/fn
-         0I4w==
-X-Forwarded-Encrypted: i=1; AL+hErHor6/XwqqSbprx6RlPPMWtK9n6CY2ZsOwFBLoxRFN9riQv9OvvpP8/74UCIVbCgjjqbKjVX1c=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEKluYG/Z14AktXT8O2qqKTEyO//z4f2904o7feEwEXa4artIdX
-	ab1T6jTL309+BRbcyRbBykcvtSuX//6S9VC3368O9vDIsefjSmeaOo6e6p+usQy8DTe31/bjNyt
-	FUvT1KqV1sw==
-X-Received: from qvac23-n2.prod.google.com ([2002:a05:6214:8217:20b0:921:d66a:57a8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a70c:b0:94c:aa4b:f247
- with SMTP id af79cd13be357-94d49eebec5mr213997385a.81.1797392334498; Tue, 15
- Dec 2026 19:38:54 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:38:53 -0500
-In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AJ9Q0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0BDE1F00936;
+	Wed, 16 Dec 2026 08:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409113;
+	bh=4wtPS7AS1CAUxfFz9c1sQKBp04QynGwiauuDtcG/j2M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q5AJ9Q0cHNGyfIOiNqR49/neUM2dvNoEpBHNZgvqzJ7Ugn1gNiHbzZi3wKtdYRrim
+	 VdqJcJqjha2TQLuUej1v0nM3v/GGJnU7chVU7sDpy7gCenNverI5gTEqyqDwNphLkz
+	 1lHyk2ejOKDEca8gPOQyooPNroMsOOYFG/KvRpCTVAa8apZE7G4iMXJ0QpzK9kpqJ4
+	 +FVQwqjCGcClYKndHQ88BzIFaEWCW86Sl7r4SMnGbbbkZwmLsWAg6ai3GiMPjK3sz0
+	 rQSq8O80rdNJVP3LAuBUj7D5wZYE+LS6YizuLZN6dPFZ+tzor8ryDXZYtbfA+mASFE
+	 E7u3kNG7mFd8A==
+Subject: Re: [PATCH net-next v2 2/3] net: bridge: switchdev: replay the whole
+ MDB of a port
+From: netdev-bot+sashiko@kernel.org
+To: admin@wizle.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
+ idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+Date: Wed, 16 Dec 2026 08:18:32 +0000
+Message-ID: <179740911236.3136.11930631334141995537@kernel.org>
+In-Reply-To: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+References: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -77,203 +65,175 @@ List-Subscribe: <mailto:bridge+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
-Message-ID: <willemb.36aab520ef9b7@google.com>
-Subject: Re: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with
- per-flow bridge validation
-From: Willem de Bruijn <willemb@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
-	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
-	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
-	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
-	fw@strlen.de, horms@kernel.org, idosch@nvidia.com, jonas.gorski@gmail.com, 
-	krzk+dt@kernel.org, kuba@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	olteanv@gmail.com, pabeni@redhat.com, pablo@netfilter.org, phil@nwl.cc, 
-	rafal@milecki.pl, razor@blackwall.org, rdunlap@infradead.org, robh@kernel.org, 
-	skhan@linuxfoundation.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Florian Fainelli wrote:
-> Add nftables flowtable offload for the original flow accelerator in
-> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
-> and exception paths, cached-owner validation, per-flow bridge cache
-> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
-> and a qualification guide.
-> 
-> Support a standalone WAN opposite an untagged LAN bridge with wired
-> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
-> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
-> Two standalone DSA router ports remain supported. Require distinct
-> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
-> network namespace. Include only physical wired DSA ports in that table.
-> 
-> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
-> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
-> exceptions outside FA. Both protocols require the auxiliary connection.
-> Shared source-MAC guards force continued tuples arriving on another
-> physical port through Linux learning. Resource exhaustion preserves
-> software forwarding. Existing device trees must explicitly opt in.
-> 
-> Changes in v3:
->   - Address Rob Herring's review with a complete BCMA GMAC schema,
->     referencing common Ethernet and MDIO schemas and rejecting unknown
->     properties. Remove the hard-coded unit-address constraint, use
->     plain descriptions and add a complete GMAC example.
->   - Address Nikolay Aleksandrov's bridge review by removing the global
->     FDB netevent and namespace-wide generation. Bridge learning and
->     FDB publication/deletion are unchanged; no static key is needed.
->   - Reuse the cached bridge-path resolver during flowtable GC and
->     admission. Retain validation-only routes for software bridge
->     caches, including hardware-capacity fallback owners. An unrelated
->     MAC or bridge no longer retires the connection. Add no packet-path
->     FDB lookup. Preserve unsupported-path and non-bridge semantics.
->   - Recover asynchronously through GC and queued hardware deletion.
->     Full OFFLOAD-owner release can take another GC pass. Do not claim
->     immediate convergence or zero transient loss during a client move.
->   - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
->     revalidation, and independent bridge STP accessor preparation.
->   - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
->     Place the bridge preparation immediately before its new RCU caller.
->   - Remove the driver's global FDB-event handler. Per-flow destruction
->     retires NAT rows and shared source guards. Keep other topology and
->     policy notifications.
->   - Add focused GC/reference/ownership tests, update queued hardware
->     admission tests and document the new convergence policy. Repeat
->     targeted board qualification of the driver and flowtable code.
-> 
-> Changes in v2 (retained features):
->   - Support the usual bridged-LAN router layout and software members,
->     with shared source guards and ordinary LAN switching preserved.
->   - Validate the owner's cached routes and neighbours without creating
->     entries; obtain the authoritative reverse peer for ingress guards.
->   - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
->     guard and notifier lifetime handling. Reject uncertain hardware.
->   - Correct the register-window binding and auxiliary CPU-port naming,
->     expand tests and document bridge and fallback qualification.
->   - The v2 global FDB generation is superseded by the v3 GC approach.
-> 
-> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
-> 
-> Dependencies:
-> The base-commit and prerequisite-patch-id trailers identify the tested
-> net-next snapshot and the same five independent fixes supplied with v2:
-> 
->   net: ethernet: bgmac: validate RX length against the DMA packet capacity
->   netfilter: flowtable: do not forward frames not addressed to the host
->   netfilter: flowtable: retain offload ownership until deletion completes
->   net: dsa: tag_brcm: fix link-local detection with a prepended tag
->   net: ethernet: bgmac: update netdev MTU after changing the MAC
-> 
-> Validation of v3:
->   - December 9: binding meta-schema, YAML lint/style, both compiled
->     examples and 193 validation cases pass. These include all 176
->     GMAC nodes from 44 existing Northstar boards and eight malformed
->     nodes rejected by the revised schema.
->   - The driver and flowtable qualification below ran on December 2
->     on BCM953012ER / BCM53012. The only source change since that run
->     is the GMAC schema; runtime code, tests and board DTs are identical.
->   - ARM W=1 built-in and full module link/modpost, plus targeted objects
->     with FA disabled and BRIDGE=n. No new warnings in changed files;
->     the full build retains warnings in unrelated existing code.
->   - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
->     bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
->   - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
->     with advancing FA direction counters, raw keys, payload integrity,
->     correct checksums and one TTL decrement.
->   - 160 unrelated FDB add/delete operations across software and hardware
->     controls, both on the active bridge and another bridge. Existing
->     owners remain cached; hardware direction counters keep advancing.
->   - Continued-tuple movement from a software member to wired ingress
->     and back. Measured full owner release was 903 ms in the software
->     case and 1440 ms in the hardware-to-software case. Hardware rows
->     and source guards retire without global FA invalidation; strict
->     delivery checks pass after convergence.
->   - Simultaneous wired hardware NAT and software-member NAT, plus
->     wrong-ingress source-guard trapping. No payload failures or new
->     runtime kernel/FA faults; the board remains untainted.
->   - All eight feature patches pass checkpatch.pl --strict without
->     suppressions. Mail replay reproduces each intermediate tree and
->     the final source, whose only hardware-tested-tree delta is the binding.
-> 
-> A software bridge member was emulated with veth; no actual WLAN radio
-> was tested. A fresh 24-hour soak of the GC implementation has not run.
-> The completed v2 soak does not qualify this changed implementation.
-> BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
-> maximum throughput remain outside this validation. Register access
-> still depends on the bootloader's GMAC3 state as documented.
-> 
-> OpenAI Codex assistance covered implementation, tests, documentation,
-> lab orchestration, changelogs and this unsent submission draft, using
-> kernel sources, prior work and the supplied review feedback.
-> 
-> Florian Fainelli (8):
->   dt-bindings: net: describe the Northstar flow accelerator
->   net: dsa: add Broadcom FA metadata and IPv4 exception paths
->   net: flow_offload: allow drivers to validate and invalidate cached
->     paths
->   netfilter: flowtable: revalidate cached bridge destinations during GC
->   net: bridge: allow RCU readers of the port STP state
->   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
->   net: add KUnit coverage for FA and flowtable path validation
->   docs: net: document Northstar FA setup and NAT qualification
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
->  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
->  .../device_drivers/ethernet/index.rst         |    1 +
->  MAINTAINERS                                   |    7 +
->  drivers/net/dsa/b53/Kconfig                   |   12 +
->  drivers/net/dsa/b53/b53_common.c              |  520 +++-
->  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
->  drivers/net/dsa/b53/b53_priv.h                |   16 +
->  drivers/net/dsa/b53/b53_regs.h                |   39 +
->  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
->  drivers/net/ethernet/broadcom/Kconfig         |   39 +
->  drivers/net/ethernet/broadcom/Makefile        |    1 +
->  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
->  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
->  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
->  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
->  include/linux/dsa/brcm.h                      |   34 +
->  include/net/dsa.h                             |    2 +
->  include/net/flow_offload.h                    |   14 +
->  include/net/netfilter/nf_flow_table.h         |   11 +-
->  net/bridge/br_stp.c                           |    9 +-
->  net/dsa/Kconfig                               |   23 +
->  net/dsa/tag_brcm.c                            |  166 +-
->  net/dsa/tag_brcm_test.c                       |  200 ++
->  net/netfilter/Kconfig                         |   15 +-
->  net/netfilter/nf_flow_table_core.c            |   22 +-
->  net/netfilter/nf_flow_table_core_test.c       |  274 ++
->  net/netfilter/nf_flow_table_offload.c         |  174 ++
->  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
->  net/netfilter/nf_flow_table_path.c            |    3 +
->  net/netfilter/nft_flow_offload.c              |    6 +-
->  34 files changed, 5771 insertions(+), 34 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
->  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
->  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
->  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
->  create mode 100644 net/dsa/tag_brcm_test.c
->  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
-> 
-> 
-> base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
-> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
-> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
-> prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
-> prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
-> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-This series fails to apply cleanly to net-next, so CI checks could not
-run. Please rebase onto current net-next and repost v4
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch makes the MDB deletion replay best effort only for
+  errors returned by the notifier.
+- [Medium] net: bridge: br_switchdev_mdb_replay() writes lan966x HW MDB
+  with MC off
+- [Low] The commit fixes a user-visible MDB replay bug that has existed
+  for a long time, but it has no Fixes: tag.
+
+--
+
+net: bridge: switchdev: replay the whole MDB of a port
+
+This commit removes the early return in br_switchdev_mdb_replay() that
+skipped the MDB replay while multicast snooping is disabled. It also makes
+the deletion replay keep going past entries whose notifier call fails, since
+there is nothing to roll back on a deletion.
+
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 908f11c98a36b..b9f653173a023 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>  
+>  	br = netdev_priv(br_dev);
+>  
+> -	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> -		return 0;
+> -
+
+[Severity: Medium]
+With this check gone, the adding replay now delivers
+SWITCHDEV_PORT_OBJ_ADD for the permanent port groups and host joins
+that stay in br->mdb_list while snooping is disabled. Before this
+patch no MDB addition could reach a switchdev driver in that state.
+br_mdb_config_init() rejects netlink additions, br_multicast_rcv()
+returns early, and this function returned 0.
+
+Does every driver cope with MDB additions while snooping is off?
+lan966x does not seem to.
+
+When snooping is disabled, lan966x_port_mc_set(port, false) calls
+lan966x_mdb_clear_entries(). That removes the MDB entries from the
+switch-wide MAC table. It keeps lan966x->mdb_entries, so that
+lan966x_mdb_restore_entries() can bring them back later.
+
+lan966x_mdb_ip_add() and lan966x_mdb_l2_add() do not look at
+port->mcast_ena. They always program the entry with
+lan966x_mac_ip_learn() or lan966x_mac_learn().
+
+For a plain br_add_if() this is only transient.
+br_multicast_add_port() queues SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED,
+and lan966x then clears the table again.
+
+The LAG case is different. Suppose a lan966x port joins a LAG that is
+already a port of a bridge with snooping disabled.
+lan966x_lag_port_join() calls switchdev_bridge_port_offload(), and the
+replay adds the entries. Nothing follows to clear them:
+
+- The LAG is already a bridge port, so br_multicast_add_port() does
+  not run and no MC_DISABLED attribute is sent.
+- lan966x_lag_port_join() never calls lan966x_port_mc_set().
+
+The hardware then forwards matching multicast only to the MDB port
+mask instead of flooding it to all ports. Meanwhile the bridge
+believes snooping is off.
+
+mlxsw, prestera and mlx5 check the multicast state in their add paths,
+so this looks specific to lan966x. The rest of the series does not
+touch lan966x.
+
+Should lan966x be taught to skip programming the MAC table while
+mcast_ena is false as part of this series? The other option is to keep
+the addition replay gated on BROPT_MULTICAST_ENABLED, but that would
+bring back the missed additions the commit message describes.
+
+[Severity: Low]
+This isn't a bug, but should this have a Fixes: tag?
+
+The check removed here was added by commit 4f2673b3a2b6 ("net: bridge: add
+helper to replay port and host-joined mdb entries"). Commit 9776457c784f
+later moved it into br_switchdev.c.
+
+When snooping is disabled, __br_multicast_disable_port_ctx() leaves
+permanent groups in place:
+
+    if (!(pg->flags & MDB_PG_FLAGS_PERMANENT) && ...)
+            br_multicast_find_del_pg(pmctx->port->br, pg);
+
+Host joins also stay until br_multicast_group_expired() removes them. So
+the behavior described in the commit message has been present since that
+commit.
+
+Without a tag such as:
+
+Fixes: 4f2673b3a2b6 ("net: bridge: add helper to replay port and host-joined mdb entries")
+
+stable and backport tooling will not pick this fix up.
+
+>  	if (adding)
+>  		action = SWITCHDEV_PORT_OBJ_ADD;
+>  	else
+> @@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>  		err = br_switchdev_mdb_replay_one(nb, dev,
+>  						  SWITCHDEV_OBJ_PORT_MDB(obj),
+>  						  action, ctx, extack);
+> -		if (err == -EOPNOTSUPP)
+> +		/* A deletion has nothing to roll back, so go on with the others */
+> +		if (err == -EOPNOTSUPP || !adding)
+>  			err = 0;
+>  		if (err)
+>  			goto out_free_mdb;
+
+[Severity: Medium]
+The || !adding check only covers errors from the delivery loop. What
+happens when the queueing phase fails during a deletion replay?
+
+br_switchdev_mdb_queue_one() allocates each entry under
+br->multicast_lock:
+
+    pmdb = kmemdup(&mdb, sizeof(mdb), GFP_ATOMIC);
+    if (!pmdb)
+            return -ENOMEM;
+
+On failure, br_switchdev_mdb_replay() does this for both host-joined
+entries and port groups:
+
+    if (err) {
+            spin_unlock_bh(&br->multicast_lock);
+            goto out_free_mdb;
+    }
+
+That jump skips the br_switchdev_mdb_replay_one() loop entirely. Every
+entry that was already queued is then freed without sending
+SWITCHDEV_PORT_OBJ_DEL.
+
+nbp_switchdev_unsync_objs() ignores the return value:
+
+    br_switchdev_mdb_replay(br_dev, dev, ctx, false, blocking_nb, NULL);
+
+The unoffload then continues, so nothing retries or reports the failure.
+
+In that case, would the leaving port's driver keep every MDB entry it was
+given? That is the symptom the commit message says it removes:
+
+  "a port that leaves keeps entries that its driver was given."
+
+The later commit "net: dsa: count the MDB entries of user ports" adds
+dsa_port_bridge_mdb_flush(). That only walks the user port's own dp->mdbs.
+It does not cover HOST_MDB entries refcounted on the CPU/DSA ports, or
+non-DSA switchdev drivers.
+
+For deletions, could the scan stop on allocation failure but still deliver
+the entries that were already queued? Another option is to avoid the
+per-entry atomic allocation on the deletion path.
+
+>  	}
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mdb-pair-v2-0-fff1f724b311%40wizle.tech
