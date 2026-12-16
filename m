@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434317;
-	b=SMU+yJuzO7vHS+iRH0F6UPCiA8VgOow0zVFJLyCbLKKoxU56/uKQiMw5Ca0xonWrTvGC
-	 zQ8ft9XtNPgJfG3iMlM3o3/LbQwt2uHNNJJUvZm1J+mfkA4TEpJmIP650k56nA/NFoliF
-	 zWulojOI8Ln2tD/T2MqNClqauiLNL1ApwHpVSY4RJC1m4q33BC79JfAPtC/L0gSE24QPC
-	 +ek5iW6kxTjlE5YQ5wk0qVJpxTOyNcSIY0PMRrGa1ynCvELyljOMonvDLOMqb5sjp/d3M
-	 V/amrExMs02v6GR6n2xKRFUu/+qCCasme3EU+Fr1uZ10lXYH4M6YYeFK6qcYv31UD+g==
+	t=1797434324;
+	b=M/i49AUa9zfwYRJ2AKoY+gJY2xa67pG66kME8TMfYDfGuf1UxFuAA8Wb7RBEiLIIONTA
+	 87EqZa3K9ZtXu2JOd7Dn7XLOIr4bQXavNYPNMSdIcYokbQIUcsKf5bz5W3S08DE136CIf
+	 jLIx0icaXC5xAUd5tBgVvmM5bnF0Dq1TOdbFDj2sKdR8YOpDE9YmoMkFbTXrlCA2Qm9A9
+	 0zFolMT4B+hCFiCuK/AjpFNTRhp5DWA9KnYlmOzjeI6CVzzb91DXA3okI2XF1svJnmy+e
+	 mf9p5W1dmQts5BMtJRac5s6J51k7vBgT4YWmFRboKc3Nc4s0hds2JG95VRZJ3thLqwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434324;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E4i3U3hmD9y1rReymkO2jKPvQ6r3eYIa6fIhcY74hEY=;
-	b=U7YA1FQPagPyRgH1l1sKuH6J77E8fNNmNWbrpKYubwt9D5dmWa9rWm0Hy5GeqcxIapPQ
-	 7TiRY3o0+AIImCNuWahyf4GyOLsWoVcUgPTIwMVFR1QUvEYImVB6Eb5nIjkjn3/y7Yuf6
-	 Ahzg0ZGEzghSa2oBdr+7Ni4FNjYCRPoDR2gpWtQk3NAICz0BAGgVyv9Np+QxCoBV1OF4h
-	 Q/WQ7sMkkPxMvvq2Gmgdj92akyhb0CkgWyzM5nhUT9IuxoKM+cXqy1hXyqo7cxout32y6
-	 ah1M640+VgtSO1zYPzpdWYBeefY527V9VeeKHlSdMRn+VO23Q4N1praFyXCDD1MO6pA==
+	bh=LuUu37yNh4VRwMU7XnxSJ7S5nmcbrhclNbZgfBj26Is=;
+	b=5PFo0xQczqyVk2X9OC9UquUT8DgEGuvRtCM9ZcJTPGHkwwVGS7zufj4DaiWQbT1WOaOa
+	 79gGn/NjFo5dQS/4NcByWtJ6Jnm70FGa7iw/F5v3luy7HfhPu2fXxIdr7YCP7xRy/CoXp
+	 LvKts5pW2KAe4C/cUHYviwbAiUl64NHHOetWIkClfVu1Y8eoLT9XatYN7kYCD0tikJOqP
+	 vu5NXHbj1LGbWXO54eyncu8kMIVVMFZABTYtEA5UeO1AVjShEFskZ7H9YVEmbiNsuYdZ6
+	 VFAQX5qxZZJ/NTIy+QdcDAkXp1UfFcD+PMrZ4QdIsFHlRtTbxpt+OlBBL15WvLreuCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnwsWrfK;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJLcKZ+C;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3937B606A321
-	for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 15:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3937B606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D13D9606A31D
+	for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 15:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D13D9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnwsWrfK
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso104022a91.1
-        for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 07:18:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJLcKZ+C
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f1a4443407so11351205ad.3
+        for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 07:18:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434315; x=1798039115; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797434323; x=1798039123; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E4i3U3hmD9y1rReymkO2jKPvQ6r3eYIa6fIhcY74hEY=;
-        b=AnwsWrfKZ8RLBJnoh+5iUCyBc3iw2ZZ0kA0TCT0CkP6H3nKqHaWaKEltDP43dP3+bu
-         JcQaexhHxBDYzCEEWvQjBw4eHCsYkZi4/YHKNteG9t5Cn+kN3CWTiFdzzH2rQbR/AG4t
-         XKcOT17e8SK8GEwYIGDRX/wMJe9tDWIC/lZRBfA6KU/oiR1l4lIiOUMtaqWzUx8y+j6T
-         M7Q/7QioYa7RslUGOji+gGomgToePdUwwBwJR+fKgVhzz8YnIa+kr5GUo5c9JfF6zkdc
-         HY5NwfRfqP2qC+Dr/cxs/NJqLEVjEGWAuLwzCG9N9iDe31dTehWMHU3v5FQ0XE/lDq+q
-         coSw==
+        bh=LuUu37yNh4VRwMU7XnxSJ7S5nmcbrhclNbZgfBj26Is=;
+        b=sJLcKZ+CbDrJTNklIPsr2j6Ntrj9+5P+S8e+DwH2GCRaAF6+FsWokzxsG6PDOjDpxK
+         uc7AZHkeVnTWcW+DpRkVp0TWLsOUGS48QTRupXvxJWLRscZnATeOJPhxwTCGNLQ4dprx
+         RleQk4ZZ96CilryYgBR0AftcNVamOJzUQ/uNoSPz9zLZXnjnzCkSWsu8NwqMOY4QfVXw
+         fw0lYi7UC7Gvj/KThD5x2U2ZsoQTZ+auJEfpI9qo50jSerYjBiasVV1GgSvNh83UwSct
+         1WjPPtRAS4VNkwQ4YGSBUsRueXc7fjohw1PatTc9RoTReVnEFehfMFKNQur790uMVzF+
+         V7Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434315; x=1798039115;
+        d=1e100.net; s=20260707; t=1797434323; x=1798039123;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E4i3U3hmD9y1rReymkO2jKPvQ6r3eYIa6fIhcY74hEY=;
-        b=WQkBfcp0TLzpqUpm+CTxgEEl4CRIyuw5BdhtIwc/4NDHoCicZ5Dgjpa4R1L5v1lIa9
-         Qhc5/68toaJifugHZS0IJJPtgIP2l1nvUQ+ptgYc9+X/GM9ef9gE+D6sQREllwq9xxoM
-         5cbwnYlZ8DW7GpSgU6JCYYD+gYvOF2TIb7fvWefmiAcq2rdTFjfCMiqJhEOaXwkFJlxL
-         T4WEZIJ0IkNBF1KSDbeiHjiFBpXTa/YpcbFt0gsRe59cWJ1Ppajx20Euv4jtKzFKgTVI
-         PYAHMsol5aNg8+GBtzndow8QqHtErTMpaknAyj6cW6o/OMfHwaoQhnfuQL9Z8I69IcrG
-         muQg==
-X-Forwarded-Encrypted: i=1; AL+hErHKvVmKeZE3OrPv12Uw2slqrRFPU+BN0IiNDkWmCjDsWzao3RMxtdxZY1HjtizeGleCaVwoXOc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uERjb/EAf94pJDaEQn+31cMTlBHF9QmIP5lFoebucGqVcE5/cVU
-	XirK16r73/hZtFdLK4pSzau4YMJ+JUrn2Z1VHHnrbAyKZSzHeTI0eVxx
-X-Gm-Gg: AZFdTZe14uecTJpFd7RqetOto1FeU565z4K9sqHt8L9llWiLnTGLoQOGU5aDfUF3Tbc
-	Mdj2g0yfn0eRo8aTheSuZG/R9YymmoiEn5SX3hYWXWCh3Hdd5c2MZtsv/orX0xB3Kgba1ihegQD
-	ZJebmTN9qh2hrLWdaTy+yPJqH9WOmgzzyrApSu0HW3k33zuo1qPKxtF4+wG2yaf9BiFcHPeupYB
-	e1UNXJqbgLHvf31u1XNhofaKSQKrH9XxjOeyVXsFmXOewVklmUxGq9mkLcZ0TMxNh2WzCbS9jiB
-	4yIj5eNnnMthjbxlItj+0P44bLmkx8+OCc+cRWXnIUokMojgCHFSoQGWTVj3fuuF61/Zw09GyzK
-	Au8F6+8yc0+XIi4teGaX6EI5DD38kOtK8bxD5LmIc+NQ4XghNsb0Ggi2jYcP19+F61bUzZ0nGr7
-	bI9/a3SKot+rRCEAmy/sd2SCMSzklpDJb2eBtdIqFxmkcCzUQs4bavE7DPZVYy+sBRtdinocRSa
-	Wg4Ml4Z0bMvTMY3cQTcBRC4vSFxcvQufEu27NPrAB8hQwmZGhr1M1ovSzYZgJuRkTsfSvajEQ3H
-	rU2IkDyVCTcS3PGMT241xABPZzWKF/mRAz5Og+VWYbLDmvv7ZrW7fOkha5OzajdbM7OIPgxtizy
-	zAHpo
-X-Received: by 2002:a17:90b:1e4f:b0:3b8:7751:8e43 with SMTP id 98e67ed59e1d1-3b95e2e0fa9mr250700a91.2.1797434315008;
-        Wed, 16 Dec 2026 07:18:35 -0800 (PST)
+        bh=LuUu37yNh4VRwMU7XnxSJ7S5nmcbrhclNbZgfBj26Is=;
+        b=bYJoa8CO/DPZLNdjV+xd7MY+aexCaRXEIRkQyQOxjTun0mKPs6X4fyatZfmt3ewaqO
+         WCehxjwPKhqyaqGmlyhh7oFZb0qoLqxgIztvwYrEvvkSGkFkOXHM3zUrawOWQCKKBEG6
+         Nl1dvFpGDmAsXYfN75KpSdxRb6gayeflbzKmIoeWaTQpi08MdP+Km9DCaACHZOeXZh7d
+         9kmNTYRdf64u1mEEUiRQvn7yJP1zzXTA/al7/lvXS5/sH+muj65g6krOMpkMvMEJLIuC
+         RYiVYVHzJ884irMFW6nics29zkbi/rhqPXCCBnllQeuudjXkQuF9s7lNOCUKbgHCh09u
+         8uUQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkCdYZ0JfKIvQHKvxD8hmgVEkpt5CP3I9sdVl4mc6kyvTtCxSxWv5h1ivfSST9aRZ0CPxFg0w=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEValUNbpjjCmxywHivi5ihw0nsAPqLBBPowCcqPp2J/KrE7gyR
+	z+rIXkcnshdkdEvuKpQHm8PqC0W2r/orSGWcIfJWGLcqgt4V67gK7ZAA
+X-Gm-Gg: AZFdTZcZC6NnY2P1x2cHVz4l2Q/v9CYgSeRVi9k96QafG2q94J/VO3/U1T44vBs7RBp
+	4a4y1mKvCp6klCc1581J5JAmj+lkolEpoKYWhJUKLbpqJlRpDNmY+d9Mi8JOKLx1EqowGRHnpYi
+	6V6/FeSlVH4XG9CnAgyB5fanRyY7NFt6htQfWUxXMqK16ue4gjzD4mNvdQDdC2feLUXj+V+cK8a
+	fbGnSoo445jIxqDo6tIlxhw06YW8L2gDhO5YXaUgEzJk11CvNWEuvp8W/APyrw8kk0ST9RvYzY/
+	vheexZXIPYvmDW/X86wpOflE0oA/2Q9crtd3RW3t48AbZxYBdJqSOX1iFQBjN4eNsHGEqBybnL1
+	N48rLYrbJPs9+cl1MV7M/3FdQ5SP0156Lg/v8nsB25XtoJxfgu/aA8Pra1ZM20nmrSlO0ZAIZNd
+	jqA/R+CsxW5ojD9nry0Ldt3Jc47Y8DB3E2mWNylRMROTquxgkxSQ9DBceac7JTpf+wj5AP/jVyC
+	I7vmln/dNnl0wqRBZ0NotpWfXqDgjgqxLUa/LDLp4BWfk0wg7ANsvgZii/VOyHqCv6rnM53vZ/w
+	b6S+fPgvxUfGaFZKB8UPiO3q5mglxay+Q1Z2JwKm7Wh8FKmA/OKOdFfybH0+zwPOe+ZhFSm6bue
+	EaOGVgciLbUZrDcVgZfC54P/ctA==
+X-Received: by 2002:a17:902:ebc1:b0:2e6:913:57ed with SMTP id d9443c01a7336-2f52121d4f7mr24011925ad.14.1797434323032;
+        Wed, 16 Dec 2026 07:18:43 -0800 (PST)
 Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.26
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.35
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:18:34 -0800 (PST)
+        Wed, 16 Dec 2026 07:18:42 -0800 (PST)
 From: Yue Sun <samsun1006219@gmail.com>
 To: davem@davemloft.net,
 	edumazet@kernel.org,
@@ -109,9 +109,9 @@ Cc: netdev@vger.kernel.org,
 	herbert@gondor.apana.org.au,
 	maoyixie.tju@gmail.com,
 	xmei5@asu.edu
-Subject: [RFC net 1/4] net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
-Date: Wed, 16 Dec 2026 23:18:13 +0800
-Message-ID: <20261216151816.29692-2-samsun1006219@gmail.com>
+Subject: [RFC net 2/4] net: rtnetlink: Check request credentials in cross-netns newlink/changelink
+Date: Wed, 16 Dec 2026 23:18:14 +0800
+Message-ID: <20261216151816.29692-3-samsun1006219@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216151816.29692-1-samsun1006219@gmail.com>
 References: <20261216151816.29692-1-samsun1006219@gmail.com>
@@ -126,479 +126,301 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtnl_changelink() has the request skb, but ->changelink() only gets
-the device, parsed attributes and extack. Drivers that need to check
-permissions in a different namespace therefore lack the request
-context required by netlink_ns_capable().
+In rtnl_link_ops newlink and changelink callbacks,
+rtnl_dev_link_net_capable() checks CAP_NET_ADMIN in link_net via
+ns_capable(), which only tests the task issuing the request, not the
+creator of the netlink socket.  If a request is sent on a socket opened
+by an unprivileged process (or in an unprivileged user namespace) and a
+privileged task performs the send, the check passes even though the
+socket creator lacks CAP_NET_ADMIN in link_net.
 
-Whether a change reaches a device in another namespace can depend on
-driver state and the attributes being changed. For example, MACsec
-only needs the extra check when a request reaches the real device.
-Keep that decision in the driver and pass the request explicitly.
+For implicit-destination messages with a request skb, use
+netlink_ns_capable() so both the socket creator and sender are
+checked, matching the netlink credential model. In-kernel
+callers without an skb keep the ns_capable() fallback.
 
-Add a const skb argument to ->changelink() and an skb field to
-struct rtnl_newlink_params. Forward the latter where newlink calls a
-changelink implementation directly. The skb is borrowed only for the
-duration of the callback. In-kernel creation without a netlink
-request leaves the field NULL.
+This follows the skb-aware changelink and newlink paths. RMNET
+ndo_add_slave and ndo_del_slave callbacks are outside this series:
+they have no request skb, pass NULL and retain the existing check.
+Depends on the preceding rtnl_link_ops callback change.
 
-This patch changes no permission checks. The affected objects and
-wwan_core.o built with Clang 18 and W=1 on net with this patch alone.
+AI-assisted review identified the discrepancy. In QEMU, targeted
+tests reproduced the issue on Linux 7.4-rc7 and confirmed rejection
+with the series applied alongside other fixes. Ordinary link
+operations passed. These were targeted tests on virtual devices.
+No upstream networking selftest or physical hardware result is claimed.
+Reproducers are available privately to maintainers.
+
+Fixes: 8165f7ff57d9 ("net: ip_gre: require CAP_NET_ADMIN in the device netns for changelink")
 Signed-off-by: Yue Sun <samsun1006219@gmail.com>
 ---
- drivers/infiniband/ulp/ipoib/ipoib_netlink.c       | 5 +++--
- drivers/net/bonding/bond_netlink.c                 | 5 +++--
- drivers/net/can/dev/netlink.c                      | 4 ++--
- drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c | 3 ++-
- drivers/net/geneve.c                               | 3 ++-
- drivers/net/ipvlan/ipvlan_main.c                   | 3 ++-
- drivers/net/macsec.c                               | 8 +++++---
- drivers/net/macvlan.c                              | 3 ++-
- drivers/net/netkit.c                               | 3 ++-
- drivers/net/vxlan/vxlan_core.c                     | 3 ++-
- include/net/rtnetlink.h                            | 5 ++++-
- net/8021q/vlan_netlink.c                           | 6 +++---
- net/bridge/br_netlink.c                            | 6 +++---
- net/core/rtnetlink.c                               | 3 ++-
- net/dsa/netlink.c                                  | 4 ++--
- net/ipv4/ip_gre.c                                  | 7 ++++---
- net/ipv4/ip_vti.c                                  | 4 ++--
- net/ipv4/ipip.c                                    | 4 ++--
- net/ipv6/ip6_gre.c                                 | 6 ++++--
- net/ipv6/ip6_tunnel.c                              | 3 ++-
- net/ipv6/ip6_vti.c                                 | 4 ++--
- net/ipv6/sit.c                                     | 3 ++-
- net/xfrm/xfrm_interface_core.c                     | 6 +++---
- 23 files changed, 60 insertions(+), 41 deletions(-)
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c |  6 +++---
+ drivers/net/geneve.c                               |  2 +-
+ drivers/net/macsec.c                               |  2 +-
+ drivers/net/macvlan.c                              |  4 ++--
+ drivers/net/vxlan/vxlan_core.c                     |  2 +-
+ include/net/rtnetlink.h                            |  3 ++-
+ net/core/rtnetlink.c                               | 12 +++++++++---
+ net/ipv4/ip_gre.c                                  |  4 ++--
+ net/ipv4/ip_vti.c                                  |  2 +-
+ net/ipv4/ipip.c                                    |  2 +-
+ net/ipv6/ip6_gre.c                                 |  4 ++--
+ net/ipv6/ip6_tunnel.c                              |  2 +-
+ net/ipv6/ip6_vti.c                                 |  2 +-
+ net/ipv6/sit.c                                     |  2 +-
+ net/xfrm/xfrm_interface_core.c                     |  2 +-
+ 15 files changed, 29 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/infiniband/ulp/ipoib/ipoib_netlink.c b/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
-index 53db7c8191e3..4441a065ed2a 100644
---- a/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
-+++ b/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
-@@ -68,7 +68,8 @@ static int ipoib_fill_info(struct sk_buff *skb, const struct net_device *dev)
- 	return -EMSGSIZE;
- }
- 
--static int ipoib_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int ipoib_changelink(const struct sk_buff *skb,
-+			    struct net_device *dev, struct nlattr *tb[],
- 			    struct nlattr *data[],
- 			    struct netlink_ext_ack *extack)
- {
-@@ -141,7 +142,7 @@ static int ipoib_new_child_link(struct net_device *dev,
- 		return err;
- 
- 	if (data) {
--		err = ipoib_changelink(dev, tb, data, extack);
-+		err = ipoib_changelink(params->skb, dev, tb, data, extack);
- 		if (err) {
- 			unregister_netdevice(dev);
- 			return err;
-diff --git a/drivers/net/bonding/bond_netlink.c b/drivers/net/bonding/bond_netlink.c
-index a28828b6e284..21ed2ae85ffa 100644
---- a/drivers/net/bonding/bond_netlink.c
-+++ b/drivers/net/bonding/bond_netlink.c
-@@ -213,7 +213,8 @@ static int bond_slave_changelink(struct net_device *bond_dev,
- 	return 0;
- }
- 
--static int bond_changelink(struct net_device *bond_dev, struct nlattr *tb[],
-+static int bond_changelink(const struct sk_buff *skb,
-+			   struct net_device *bond_dev, struct nlattr *tb[],
- 			   struct nlattr *data[],
- 			   struct netlink_ext_ack *extack)
- {
-@@ -629,7 +630,7 @@ static int bond_newlink(struct net_device *bond_dev,
- 	netif_carrier_off(bond_dev);
- 	bond_work_init_all(bond);
- 
--	err = bond_changelink(bond_dev, tb, data, extack);
-+	err = bond_changelink(params->skb, bond_dev, tb, data, extack);
- 	if (err) {
- 		bond_work_cancel_all(bond);
- 		unregister_netdevice(bond_dev);
-diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
-index 7f597c975c6f..49ecc818918e 100644
---- a/drivers/net/can/dev/netlink.c
-+++ b/drivers/net/can/dev/netlink.c
-@@ -599,8 +599,8 @@ static int can_pwm_changelink(struct net_device *dev,
- 	return 0;
- }
- 
--static int can_changelink(struct net_device *dev, struct nlattr *tb[],
--			  struct nlattr *data[],
-+static int can_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			  struct nlattr *tb[], struct nlattr *data[],
- 			  struct netlink_ext_ack *extack)
- {
- 	struct can_priv *priv = netdev_priv(dev);
 diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-index 61b04c6c0390..8158380e7e4d 100644
+index 8158380e7e4d..93f868755b2f 100644
 --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
 +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-@@ -296,7 +296,8 @@ static int rmnet_rtnl_validate(struct nlattr *tb[], struct nlattr *data[],
- 	return 0;
- }
+@@ -313,7 +313,7 @@ static int rmnet_changelink(const struct sk_buff *skb,
+ 	if (!rmnet_is_real_dev_registered(real_dev))
+ 		return -ENODEV;
  
--static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int rmnet_changelink(const struct sk_buff *skb,
-+			    struct net_device *dev, struct nlattr *tb[],
- 			    struct nlattr *data[],
- 			    struct netlink_ext_ack *extack)
- {
+-	if (!rtnl_dev_link_net_capable(dev, dev_net(real_dev))) {
++	if (!rtnl_dev_link_net_capable(skb, dev, dev_net(real_dev))) {
+ 		NL_SET_ERR_MSG_MOD(extack,
+ 				   "request modifies device in another netns");
+ 		return -EPERM;
+@@ -446,7 +446,7 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+ 	struct rmnet_port *port, *slave_port;
+ 	int err;
+ 
+-	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev))) {
++	if (!rtnl_dev_link_net_capable(NULL, slave_dev, dev_net(real_dev))) {
+ 		NL_SET_ERR_MSG_MOD(extack,
+ 				   "request modifies device in another netns");
+ 		return -EPERM;
+@@ -504,7 +504,7 @@ int rmnet_del_bridge(struct net_device *rmnet_dev,
+ 	struct net_device *real_dev = priv->real_dev;
+ 	struct rmnet_port *port;
+ 
+-	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev)))
++	if (!rtnl_dev_link_net_capable(NULL, slave_dev, dev_net(real_dev)))
+ 		return -EPERM;
+ 
+ 	port = rmnet_get_port_rtnl(slave_dev);
 diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-index 0ab729f055ea..6e924e11a422 100644
+index 6e924e11a422..4b8d71fcfe21 100644
 --- a/drivers/net/geneve.c
 +++ b/drivers/net/geneve.c
-@@ -2462,7 +2462,8 @@ static int geneve_newlink(struct net_device *dev,
-  * We use RCU swap to update the configuration atomically, so the data path
-  * (both TX and RX) can continue running without interruption or packet loss.
-  */
--static int geneve_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int geneve_changelink(const struct sk_buff *skb,
-+			     struct net_device *dev, struct nlattr *tb[],
- 			     struct nlattr *data[],
- 			     struct netlink_ext_ack *extack)
- {
-diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 5732b167c5b3..6197d431d71e 100644
---- a/drivers/net/ipvlan/ipvlan_main.c
-+++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -496,7 +496,8 @@ static const struct ethtool_ops ipvlan_ethtool_ops = {
- 	.set_msglevel	= ipvlan_ethtool_set_msglevel,
- };
+@@ -2472,7 +2472,7 @@ static int geneve_changelink(const struct sk_buff *skb,
+ 	struct geneve_config *cfg;
+ 	int err;
  
--static int ipvlan_nl_changelink(struct net_device *dev,
-+static int ipvlan_nl_changelink(const struct sk_buff *skb,
-+				struct net_device *dev,
- 				struct nlattr *tb[], struct nlattr *data[],
- 				struct netlink_ext_ack *extack)
- {
+-	if (!rtnl_dev_link_net_capable(dev, geneve->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, geneve->net))
+ 		return -EPERM;
+ 
+ 	/* If the geneve device is configured for metadata (or externally
 diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-index a50266490f4a..102fb73e6b7c 100644
+index 102fb73e6b7c..687ad9ec3b09 100644
 --- a/drivers/net/macsec.c
 +++ b/drivers/net/macsec.c
-@@ -3987,7 +3987,8 @@ static int macsec_changelink_common(struct net_device *dev,
-  * from the macsec device. Require CAP_NET_ADMIN over real_dev's namespace
-  * for those; local attributes of a non-offloaded device are unaffected.
-  */
--static int macsec_changelink_check_netns(struct net_device *dev,
-+static int macsec_changelink_check_netns(const struct sk_buff *skb,
-+					 struct net_device *dev,
- 					 struct nlattr *data[],
- 					 struct netlink_ext_ack *extack)
- {
-@@ -4008,7 +4009,8 @@ static int macsec_changelink_check_netns(struct net_device *dev,
- 	return -EPERM;
- }
+@@ -4001,7 +4001,7 @@ static int macsec_changelink_check_netns(const struct sk_buff *skb,
+ 		reaches_real_dev = true;
  
--static int macsec_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int macsec_changelink(const struct sk_buff *skb,
-+			     struct net_device *dev, struct nlattr *tb[],
- 			     struct nlattr *data[],
- 			     struct netlink_ext_ack *extack)
- {
-@@ -4022,7 +4024,7 @@ static int macsec_changelink(struct net_device *dev, struct nlattr *tb[],
- 	if (!data)
+ 	if (!reaches_real_dev ||
+-	    rtnl_dev_link_net_capable(dev, dev_net(macsec->real_dev)))
++	    rtnl_dev_link_net_capable(skb, dev, dev_net(macsec->real_dev)))
  		return 0;
  
--	ret = macsec_changelink_check_netns(dev, data, extack);
-+	ret = macsec_changelink_check_netns(skb, dev, data, extack);
- 	if (ret)
- 		return ret;
- 
+ 	NL_SET_ERR_MSG(extack,
 diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index 09a4283839aa..56cc0b786f9a 100644
+index 56cc0b786f9a..b0509b352d32 100644
 --- a/drivers/net/macvlan.c
 +++ b/drivers/net/macvlan.c
-@@ -1642,7 +1642,8 @@ void macvlan_dellink(struct net_device *dev, struct list_head *head)
- }
- EXPORT_SYMBOL_GPL(macvlan_dellink);
+@@ -1508,7 +1508,7 @@ int macvlan_common_newlink(struct net_device *dev,
+ 	 */
+ 	if (netif_is_macvlan(lowerdev)) {
+ 		lowerdev = macvlan_dev_real_dev(lowerdev);
+-		if (!rtnl_dev_link_net_capable(dev, dev_net(lowerdev))) {
++		if (!rtnl_dev_link_net_capable(params->skb, dev, dev_net(lowerdev))) {
+ 			NL_SET_ERR_MSG(extack,
+ 				       "Creating a macvlan on a lower device in another network namespace requires CAP_NET_ADMIN in that namespace");
+ 			return -EPERM;
+@@ -1655,7 +1655,7 @@ static int macvlan_changelink(const struct sk_buff *skb,
  
--static int macvlan_changelink(struct net_device *dev,
-+static int macvlan_changelink(const struct sk_buff *skb,
-+			      struct net_device *dev,
- 			      struct nlattr *tb[], struct nlattr *data[],
- 			      struct netlink_ext_ack *extack)
- {
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 82e608e733d9..074f0f3d5c1d 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -1085,7 +1085,8 @@ static void netkit_del_link(struct net_device *dev, struct list_head *head)
- 	}
- }
- 
--static int netkit_change_link(struct net_device *dev, struct nlattr *tb[],
-+static int netkit_change_link(const struct sk_buff *skb,
-+			      struct net_device *dev, struct nlattr *tb[],
- 			      struct nlattr *data[],
- 			      struct netlink_ext_ack *extack)
- {
+ 	if (data &&
+ 	    (data[IFLA_MACVLAN_BC_QUEUE_LEN] || data[IFLA_MACVLAN_BC_CUTOFF]) &&
+-	    !rtnl_dev_link_net_capable(dev, dev_net(vlan->lowerdev))) {
++	    !rtnl_dev_link_net_capable(skb, dev, dev_net(vlan->lowerdev))) {
+ 		NL_SET_ERR_MSG(extack,
+ 			       "Changing shared macvlan port settings requires CAP_NET_ADMIN in the lower device network namespace");
+ 		return -EPERM;
 diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index d11028b37472..8b5ce7e8afeb 100644
+index 8b5ce7e8afeb..4eca9fbabf61 100644
 --- a/drivers/net/vxlan/vxlan_core.c
 +++ b/drivers/net/vxlan/vxlan_core.c
-@@ -4553,7 +4553,8 @@ static int vxlan_newlink(struct net_device *dev,
- 	return vxlan_dev_create(link_net, dev, &conf, extack);
- }
+@@ -4568,7 +4568,7 @@ static int vxlan_changelink(const struct sk_buff *skb,
  
--static int vxlan_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int vxlan_changelink(const struct sk_buff *skb,
-+			    struct net_device *dev, struct nlattr *tb[],
- 			    struct nlattr *data[],
- 			    struct netlink_ext_ack *extack)
- {
+ 	cfg = rtnl_dereference(vxlan->cfg);
+ 
+-	if (!rtnl_dev_link_net_capable(dev, vxlan->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, vxlan->net))
+ 		return -EPERM;
+ 
+ 	err = vxlan_nl2conf(tb, data, dev, &conf, true, extack);
 diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
-index 2bff41aacc98..58fc8f60ed7e 100644
+index 58fc8f60ed7e..8450d171085b 100644
 --- a/include/net/rtnetlink.h
 +++ b/include/net/rtnetlink.h
-@@ -72,6 +72,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
- /**
-  * struct rtnl_newlink_params - parameters of rtnl_link_ops::newlink()
-  *
-+ * @skb: Netlink skb of the request, NULL for in-kernel creation
-  * @src_net: Source netns of rtnetlink socket
-  * @link_net: Link netns by IFLA_LINK_NETNSID, NULL if not specified
-  * @peer_net: Peer netns
-@@ -79,6 +80,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
-  * @data: IFLA_INFO_DATA attributes
-  */
- struct rtnl_newlink_params {
-+	const struct sk_buff *skb;
- 	struct net *src_net;
- 	struct net *link_net;
- 	struct net *peer_net;
-@@ -162,7 +164,8 @@ struct rtnl_link_ops {
- 	int			(*newlink)(struct net_device *dev,
- 					   struct rtnl_newlink_params *params,
- 					   struct netlink_ext_ack *extack);
--	int			(*changelink)(struct net_device *dev,
-+	int			(*changelink)(const struct sk_buff *skb,
-+					      struct net_device *dev,
- 					      struct nlattr *tb[],
- 					      struct nlattr *data[],
- 					      struct netlink_ext_ack *extack);
-diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-index 8c0c33cff453..033536a21f77 100644
---- a/net/8021q/vlan_netlink.c
-+++ b/net/8021q/vlan_netlink.c
-@@ -101,8 +101,8 @@ static int vlan_validate(struct nlattr *tb[], struct nlattr *data[],
- 	return 0;
- }
+@@ -259,7 +259,8 @@ int rtnl_configure_link(struct net_device *dev, const struct ifinfomsg *ifm,
+ int rtnl_nla_parse_ifinfomsg(struct nlattr **tb, const struct nlattr *nla_peer,
+ 			     struct netlink_ext_ack *exterr);
+ struct net *rtnl_get_net_ns_capable(struct sock *sk, int netnsid);
+-bool rtnl_dev_link_net_capable(const struct net_device *dev,
++bool rtnl_dev_link_net_capable(const struct sk_buff *skb,
++			       const struct net_device *dev,
+ 			       const struct net *link_net);
  
--static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
--			   struct nlattr *data[],
-+static int vlan_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			   struct nlattr *tb[], struct nlattr *data[],
- 			   struct netlink_ext_ack *extack)
- {
- 	struct ifla_vlan_flags *flags;
-@@ -188,7 +188,7 @@ static int vlan_newlink(struct net_device *dev,
- 	/* Note: If this initial vlan_changelink() fails, we need
- 	 * to call vlan_dev_free_egress_priority() to free memory.
- 	 */
--	err = vlan_changelink(dev, tb, data, extack);
-+	err = vlan_changelink(params->skb, dev, tb, data, extack);
- 
- 	if (!err)
- 		err = register_vlan_dev(dev, extack);
-diff --git a/net/bridge/br_netlink.c b/net/bridge/br_netlink.c
-index 79c4a54990e2..4527a5080777 100644
---- a/net/bridge/br_netlink.c
-+++ b/net/bridge/br_netlink.c
-@@ -1292,8 +1292,8 @@ static const struct nla_policy br_policy[IFLA_BR_MAX + 1] = {
- 					      BR_STP_MODE_MAX),
- };
- 
--static int br_changelink(struct net_device *brdev, struct nlattr *tb[],
--			 struct nlattr *data[],
-+static int br_changelink(const struct sk_buff *skb, struct net_device *brdev,
-+			 struct nlattr *tb[], struct nlattr *data[],
- 			 struct netlink_ext_ack *extack)
- {
- 	struct net_bridge *br = netdev_priv(brdev);
-@@ -1609,7 +1609,7 @@ static int br_dev_newlink(struct net_device *dev,
- 		spin_unlock_bh(&br->lock);
- 	}
- 
--	err = br_changelink(dev, tb, data, extack);
-+	err = br_changelink(params->skb, dev, tb, data, extack);
- 	if (err)
- 		br_dev_delete(dev, NULL);
- 
+ #define MODULE_ALIAS_RTNL_LINK(kind) MODULE_ALIAS("rtnl-link-" kind)
 diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index bdb054211c3e..4767a8775c5a 100644
+index 4767a8775c5a..8b678380f7e2 100644
 --- a/net/core/rtnetlink.c
 +++ b/net/core/rtnetlink.c
-@@ -3899,7 +3899,7 @@ static int rtnl_changelink(const struct sk_buff *skb, struct nlmsghdr *nlh,
- 		if (!ops || ops != dev->rtnl_link_ops || !ops->changelink)
- 			return -EOPNOTSUPP;
+@@ -2509,11 +2509,17 @@ struct net *rtnl_get_net_ns_capable(struct sock *sk, int netnsid)
+ }
+ EXPORT_SYMBOL_GPL(rtnl_get_net_ns_capable);
  
--		err = ops->changelink(dev, tb, data, extack);
-+		err = ops->changelink(skb, dev, tb, data, extack);
- 		if (err < 0)
- 			return err;
- 
-@@ -3972,6 +3972,7 @@ static int rtnl_newlink_create(struct sk_buff *skb, struct ifinfomsg *ifm,
+-bool rtnl_dev_link_net_capable(const struct net_device *dev,
++/* Callers without a request skb pass NULL to check only the current task. */
++bool rtnl_dev_link_net_capable(const struct sk_buff *skb,
++			       const struct net_device *dev,
+ 			       const struct net *link_net)
  {
- 	unsigned char name_assign_type = NET_NAME_USER;
- 	struct rtnl_newlink_params params = {
-+		.skb = skb,
- 		.src_net = sock_net(skb->sk),
- 		.link_net = link_net,
- 		.peer_net = peer_net,
-diff --git a/net/dsa/netlink.c b/net/dsa/netlink.c
-index 1332e56349e5..d3601e824372 100644
---- a/net/dsa/netlink.c
-+++ b/net/dsa/netlink.c
-@@ -11,8 +11,8 @@ static const struct nla_policy dsa_policy[IFLA_DSA_MAX + 1] = {
- 	[IFLA_DSA_CONDUIT]	= { .type = NLA_U32 },
- };
+-	return net_eq(link_net, dev_net(dev)) ||
+-	       ns_capable(link_net->user_ns, CAP_NET_ADMIN);
++	if (net_eq(link_net, dev_net(dev)))
++		return true;
++	if (skb)
++		return netlink_ns_capable(skb, link_net->user_ns,
++					  CAP_NET_ADMIN);
++	return ns_capable(link_net->user_ns, CAP_NET_ADMIN);
+ }
+ EXPORT_SYMBOL_GPL(rtnl_dev_link_net_capable);
  
--static int dsa_changelink(struct net_device *dev, struct nlattr *tb[],
--			  struct nlattr *data[],
-+static int dsa_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			  struct nlattr *tb[], struct nlattr *data[],
- 			  struct netlink_ext_ack *extack)
- {
- 	int err;
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index 84dde2e16f18..ad0a8eb65b23 100644
+index ad0a8eb65b23..d52e5bca91f0 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -1454,8 +1454,8 @@ static int erspan_newlink(struct net_device *dev,
- 				 fwmark);
- }
+@@ -1463,7 +1463,7 @@ static int ipgre_changelink(const struct sk_buff *skb, struct net_device *dev,
+ 	__u32 fwmark = t->fwmark;
+ 	int err;
  
--static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
--			    struct nlattr *data[],
-+static int ipgre_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			    struct nlattr *tb[], struct nlattr *data[],
- 			    struct netlink_ext_ack *extack)
- {
- 	struct ip_tunnel *t = netdev_priv(dev);
-@@ -1492,7 +1492,8 @@ static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
- 	return 0;
- }
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
  
--static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int erspan_changelink(const struct sk_buff *skb,
-+			     struct net_device *dev, struct nlattr *tb[],
- 			     struct nlattr *data[],
- 			     struct netlink_ext_ack *extack)
- {
+ 	if (data && data[IFLA_GRE_COLLECT_METADATA] && !t->collect_md) {
+@@ -1502,7 +1502,7 @@ static int erspan_changelink(const struct sk_buff *skb,
+ 	__u32 fwmark = t->fwmark;
+ 	int err;
+ 
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
+ 
+ 	if (data && data[IFLA_GRE_COLLECT_METADATA] && !t->collect_md) {
 diff --git a/net/ipv4/ip_vti.c b/net/ipv4/ip_vti.c
-index c4f14d42df24..abb47913bfa6 100644
+index abb47913bfa6..f880078f9961 100644
 --- a/net/ipv4/ip_vti.c
 +++ b/net/ipv4/ip_vti.c
-@@ -588,8 +588,8 @@ static int vti_newlink(struct net_device *dev,
- 				 &parms, fwmark);
- }
+@@ -596,7 +596,7 @@ static int vti_changelink(const struct sk_buff *skb, struct net_device *dev,
+ 	struct ip_tunnel_parm_kern p;
+ 	__u32 fwmark = t->fwmark;
  
--static int vti_changelink(struct net_device *dev, struct nlattr *tb[],
--			  struct nlattr *data[],
-+static int vti_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			  struct nlattr *tb[], struct nlattr *data[],
- 			  struct netlink_ext_ack *extack)
- {
- 	struct ip_tunnel *t = netdev_priv(dev);
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
+ 
+ 	vti_netlink_parms(data, &p, &fwmark);
 diff --git a/net/ipv4/ipip.c b/net/ipv4/ipip.c
-index 15189e1fa068..e3955e8015c1 100644
+index e3955e8015c1..29f5397ee2fc 100644
 --- a/net/ipv4/ipip.c
 +++ b/net/ipv4/ipip.c
-@@ -495,8 +495,8 @@ static int ipip_newlink(struct net_device *dev,
- 				 fwmark);
- }
+@@ -505,7 +505,7 @@ static int ipip_changelink(const struct sk_buff *skb, struct net_device *dev,
+ 	bool collect_md;
+ 	__u32 fwmark = t->fwmark;
  
--static int ipip_changelink(struct net_device *dev, struct nlattr *tb[],
--			   struct nlattr *data[],
-+static int ipip_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			   struct nlattr *tb[], struct nlattr *data[],
- 			   struct netlink_ext_ack *extack)
- {
- 	struct ip_tunnel *t = netdev_priv(dev);
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
+ 
+ 	if (ip_tunnel_netlink_encap_parms(data, &ipencap)) {
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index d824238eb598..8fd7e98fd4b5 100644
+index 8fd7e98fd4b5..556c86476516 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -2072,7 +2072,8 @@ ip6gre_changelink_common(struct net_device *dev, struct nlattr *tb[],
- 	return t;
- }
+@@ -2084,7 +2084,7 @@ static int ip6gre_changelink(const struct sk_buff *skb,
  
--static int ip6gre_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int ip6gre_changelink(const struct sk_buff *skb,
-+			     struct net_device *dev, struct nlattr *tb[],
- 			     struct nlattr *data[],
- 			     struct netlink_ext_ack *extack)
- {
-@@ -2336,7 +2337,8 @@ static int ip6erspan_tnl_change(struct ip6_tnl *t,
- 	return 0;
- }
+ 	ign = net_generic(t->net, ip6gre_net_id);
  
--static int ip6erspan_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int ip6erspan_changelink(const struct sk_buff *skb,
-+				struct net_device *dev, struct nlattr *tb[],
- 				struct nlattr *data[],
- 				struct netlink_ext_ack *extack)
- {
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
+ 
+ 	mutex_lock(&ign->tunnels_lock);
+@@ -2347,7 +2347,7 @@ static int ip6erspan_changelink(const struct sk_buff *skb,
+ 	struct ip6gre_net *ign;
+ 	int err = 0;
+ 
+-	if (!rtnl_dev_link_net_capable(dev, t->net))
++	if (!rtnl_dev_link_net_capable(skb, dev, t->net))
+ 		return -EPERM;
+ 
+ 	ign = net_generic(t->net, ip6gre_net_id);
 diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 64a184bca467..54ea3f762d80 100644
+index 54ea3f762d80..dbefcb44c629 100644
 --- a/net/ipv6/ip6_tunnel.c
 +++ b/net/ipv6/ip6_tunnel.c
-@@ -2107,7 +2107,8 @@ static int ip6_tnl_newlink(struct net_device *dev,
- 	return err;
- }
+@@ -2118,7 +2118,7 @@ static int ip6_tnl_changelink(const struct sk_buff *skb,
+ 	struct ip6_tnl_net *ip6n = net_generic(net, ip6_tnl_net_id);
+ 	struct ip_tunnel_encap ipencap;
  
--static int ip6_tnl_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int ip6_tnl_changelink(const struct sk_buff *skb,
-+			      struct net_device *dev, struct nlattr *tb[],
- 			      struct nlattr *data[],
- 			      struct netlink_ext_ack *extack)
- {
+-	if (!rtnl_dev_link_net_capable(dev, net))
++	if (!rtnl_dev_link_net_capable(skb, dev, net))
+ 		return -EPERM;
+ 
+ 	if (dev == ip6n->fb_tnl_dev) {
 diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
-index c79027839151..ff46fdae43de 100644
+index ff46fdae43de..a9e4598ceafb 100644
 --- a/net/ipv6/ip6_vti.c
 +++ b/net/ipv6/ip6_vti.c
-@@ -1037,8 +1037,8 @@ static void vti6_dellink(struct net_device *dev, struct list_head *head)
- 		unregister_netdevice_queue(dev, head);
- }
+@@ -1046,7 +1046,7 @@ static int vti6_changelink(const struct sk_buff *skb, struct net_device *dev,
+ 	struct __ip6_tnl_parm p;
+ 	struct vti6_net *ip6n;
  
--static int vti6_changelink(struct net_device *dev, struct nlattr *tb[],
--			   struct nlattr *data[],
-+static int vti6_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			   struct nlattr *tb[], struct nlattr *data[],
- 			   struct netlink_ext_ack *extack)
- {
- 	struct ip6_tnl *t = netdev_priv(dev);
+-	if (!rtnl_dev_link_net_capable(dev, net))
++	if (!rtnl_dev_link_net_capable(skb, dev, net))
+ 		return -EPERM;
+ 
+ 	ip6n = net_generic(net, vti6_net_id);
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index a7ec800216ad..f5144123b6da 100644
+index f5144123b6da..5b0eec0662e8 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
-@@ -1748,7 +1748,8 @@ static int ipip6_newlink(struct net_device *dev,
- 	return err;
- }
+@@ -1764,7 +1764,7 @@ static int ipip6_changelink(const struct sk_buff *skb,
+ 	__u32 fwmark = t->fwmark;
+ 	int err;
  
--static int ipip6_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int ipip6_changelink(const struct sk_buff *skb,
-+			    struct net_device *dev, struct nlattr *tb[],
- 			    struct nlattr *data[],
- 			    struct netlink_ext_ack *extack)
- {
+-	if (!rtnl_dev_link_net_capable(dev, net))
++	if (!rtnl_dev_link_net_capable(skb, dev, net))
+ 		return -EPERM;
+ 
+ 	if (dev == sitn->fb_tunnel_dev)
 diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-index 52c0dc28ea74..4921b40ecbcd 100644
+index 4921b40ecbcd..d6f5ed14b3fc 100644
 --- a/net/xfrm/xfrm_interface_core.c
 +++ b/net/xfrm/xfrm_interface_core.c
-@@ -879,9 +879,9 @@ static void xfrmi_dellink(struct net_device *dev, struct list_head *head)
- 	unregister_netdevice_queue(dev, head);
- }
- 
--static int xfrmi_changelink(struct net_device *dev, struct nlattr *tb[],
--			   struct nlattr *data[],
--			   struct netlink_ext_ack *extack)
-+static int xfrmi_changelink(const struct sk_buff *skb, struct net_device *dev,
-+			    struct nlattr *tb[], struct nlattr *data[],
-+			    struct netlink_ext_ack *extack)
- {
- 	struct xfrm_if *xi = netdev_priv(dev);
+@@ -887,7 +887,7 @@ static int xfrmi_changelink(const struct sk_buff *skb, struct net_device *dev,
  	struct net *net = xi->net;
+ 	struct xfrm_if_parms p = {};
+ 
+-	if (!rtnl_dev_link_net_capable(dev, net))
++	if (!rtnl_dev_link_net_capable(skb, dev, net))
+ 		return -EPERM;
+ 
+ 	xfrmi_netlink_parms(data, &p);
