@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360572;
-	b=hxQr13nMBzvn4AC8SU2h3yJq35SqehOd414WX34PVq/AZs0t1Fr9ctZ4Ri4ow29ZK52F
-	 RFcNPuffPKdZxFwYh9lByTFa4ZDeduzj8ZdOxRiQNAbudEBag46NHhL4mxMM8oZW7ZFuv
-	 pq1XFFfg3xCWm99bjllflL2/T4vURZaXIZnlJiFTFttmkaztJ99o/YA9drIO7/epnVGHb
-	 HWy6nLLftEdl+yVrApXW5uJdUJIKosb0Ese+/F8sfolr7t2+tjc0jFtTLtgzOs0Vr1/R+
-	 zI/lQ5T497SmHdOd8JbSN4b6YGJ/7jA5zBgSXQcnuxf+PNLsZVqCBNflzWTcM/4ccHQ==
+	t=1797392336;
+	b=AUnzhuHDew3uXxF+2KXWrLZARbGqPAdNE9rU+tpvR5hZ9bdMf5h01PsW4vU6zWZnw4y8
+	 rNZlqcrIkSrhsj4yIev63/hliUzk3mIujOr6omu6zbboQt3+TjU0xXikV3oVC/NZ8h8U4
+	 tqaTEMDpBCpbtLgRdQ99qgPybT2UcQ9h91LearC5QcSTEeAY/fZ6oZDNsJKg4YU2JlG5n
+	 UX3phcBCnG56fKG9NWsw0vZonELrGFDxGzFuXqB5ZMeT1F6u1vlVKFEGtQ7wRz5JInGuP
+	 oh+F+aOrW1V1D4N9p3cj16Ii6iM1c+AGa2DpjhPyiq3sp3gCD62QUITzmcCsLtRfcDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360572;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	b=S8Zzex88/vb3QSlaXsvVb9hIa4Pp0N10uU//urMTxqqD7yM53AyeJDAHoDs3sC6KGmO4
-	 GxSmHJJqyDuCHJn5Hm3ZIyySgzcxkxHabSt3k6IyYC2Mm9pHUuaPue2wyl1yWZlgtWlOp
-	 sFrN+iMl/7j3/fc6YwFho5lJaWKwEmSEoYv0bSxv5f+0AVDFafmTW9dQIFaJrU1tJliQ3
-	 phP49GswBxnmNjQqvEV2AA9syuAMK304jkAbVKV3Zr1fv0ND90fzM1WZB2KJnjl2ewzMo
-	 th1Tp9tkA5CQXapLA/XhouLOyCpLcm/0iX93A57dTUZ2Do/f3pRRFIgsRX815970J8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+	b=D9YAy2cdNyP0yky+FsF63WPW/49Z1cLtOvugWRZH1odizN9rPYrV3dM1c+z0Nth0gCzf
+	 IA07hOkxT24OOZRAzEswcxsMIrGJ1QDha821mY7Q0XgOYtgIkQRqgWYCoD+XQ9C72DEhf
+	 HVF+0UdJEBvGqHmNcRB6K1WJLZbl4XTLdqEfcPB0SLYtd6AjGk1FkYvkM/wPcEdZS3qmb
+	 jqaVdf0F0vk72j32ztDB8YICnBgRT4PQTOdG04u91bCb+VOM9uX3p2SL7eiHmZbPHBb80
+	 WgqQM03bpRpI3Kt+90re2BOM1eBMoHTKS76h89aIIfdZMqj/PwylUJEnB7jCt0x8Alg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn;
-	arc=none smtp.remote-ip=91.218.175.138
-Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sh8Amhxa;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DA9606A681
-	for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DA9606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA16606A326
+	for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 03:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA16606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn
-X-Envelope-To: bridge@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797360570; v=1; x=1797965370;
- b=kTMpvXTnOKEnM4wPhPG/2ruqfK4iMxwYIYMtdLhGBxRZfd+YHIRO2asUop3C/e99YDQC6Tiq
- EDpYQGPdbqb1kHUWHL9LFV5q+YgkF/DaZ+ujZeKUTJbaU+CuPMOqAB1oKXiLIQ6vrCfLIufPo2s
- 9e6PYQHKk7mKkMUlZhNZHku8=
-X-Envelope-To: bridge@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
-	Tue, 15 Dec 2026 18:49:26 +0000
-X-Mizu-Trace-ID: 62ff0bc1d206a7b8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
-Date: Tue, 15 Dec 2026 10:49:08 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sh8Amhxa
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so348149385a.3
+        for <bridge@lists.linux.dev>; Tue, 15 Dec 2026 19:38:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797392335; x=1797997135; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+        b=Sh8Amhxar8mM3JOeFeJtRAPFb4LUwGqPR76ygIqvSlqd0uKuGWgTyHxlyhTv4yMx4H
+         wJ8SyjDFqATS3p10dh0K1cmOSNoj3TZOaar/5sp1PoPpvItAVJqOZPnq5IhOSipEBwFq
+         Uruonx8NLlAUQyhsj3dHC5gi1CYlXponqwEC8GvwxDiKV0+EwyS9X/k87af1zh7hvX/i
+         yuvkeI9lMyY8/yWuzQhRJU/w5bfdBW3P5VNs99EUxeIQeourcBM4oE31tpmj4O4wTclx
+         lj+w3QszZa2Df74dRCLe40+aoUr1V9DlN75VyLa5ID460UpFiVlYu0LzWqrj2kaNqDqV
+         QYSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797392335; x=1797997135;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+        b=EzvZgP2Pf32gTbnj4b1B/6VoaJbFgevwK4lyr6EwgkBt7yU09AelbmmHitVsthzWcI
+         pfeTYDn4K7x7JBOXBGMpDyM9waMQHXxXhsk7laOqCIBPnj0lVwNdl3q3VNOBFnnGItvG
+         zgj9FO59w5LSf83WQfLqRGSSuj07RmN1jWVPEdkr4rstjcmrQSI4xMnFWG2R5CbbU6UY
+         JUYCJiAJZGV5KqwBBylFUIM6VEvtOoXO5sgH3YBhITfGLMqcfTirll2n2RKToyRs8cBe
+         H6p4e1yQYLVG/HUjx1aR7sfb4ZtBktTzidG8ogi6jIr4R8fHGm1jHq5csMzIhGBpO/fn
+         0I4w==
+X-Forwarded-Encrypted: i=1; AL+hErHor6/XwqqSbprx6RlPPMWtK9n6CY2ZsOwFBLoxRFN9riQv9OvvpP8/74UCIVbCgjjqbKjVX1c=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEKluYG/Z14AktXT8O2qqKTEyO//z4f2904o7feEwEXa4artIdX
+	ab1T6jTL309+BRbcyRbBykcvtSuX//6S9VC3368O9vDIsefjSmeaOo6e6p+usQy8DTe31/bjNyt
+	FUvT1KqV1sw==
+X-Received: from qvac23-n2.prod.google.com ([2002:a05:6214:8217:20b0:921:d66a:57a8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a70c:b0:94c:aa4b:f247
+ with SMTP id af79cd13be357-94d49eebec5mr213997385a.81.1797392334498; Tue, 15
+ Dec 2026 19:38:54 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:38:53 -0500
+In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -57,197 +77,203 @@ List-Subscribe: <mailto:bridge+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton
- <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
- linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+Message-ID: <willemb.36aab520ef9b7@google.com>
+Subject: Re: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with
+ per-flow bridge validation
+From: Willem de Bruijn <willemb@google.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
+	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
+	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
+	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
+	fw@strlen.de, horms@kernel.org, idosch@nvidia.com, jonas.gorski@gmail.com, 
+	krzk+dt@kernel.org, kuba@kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	olteanv@gmail.com, pabeni@redhat.com, pablo@netfilter.org, phil@nwl.cc, 
+	rafal@milecki.pl, razor@blackwall.org, rdunlap@infradead.org, robh@kernel.org, 
+	skhan@linuxfoundation.org
+Content-Type: text/plain; charset="utf-8"
 
-在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
+Florian Fainelli wrote:
+> Add nftables flowtable offload for the original flow accelerator in
+> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
+> and exception paths, cached-owner validation, per-flow bridge cache
+> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
+> and a qualification guide.
 > 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
+> Support a standalone WAN opposite an untagged LAN bridge with wired
+> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
+> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
+> Two standalone DSA router ports remain supported. Require distinct
+> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
+> network namespace. Include only physical wired DSA ports in that table.
 > 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
+> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
+> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
+> exceptions outside FA. Both protocols require the auxiliary connection.
+> Shared source-MAC guards force continued tuples arriving on another
+> physical port through Linux learning. Resource exhaustion preserves
+> software forwarding. Existing device trees must explicitly opt in.
 > 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   drivers/infiniband/Kconfig                    |  2 +-
->   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
->   drivers/net/Kconfig                           | 23 ++++++++++---------
->   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
->   drivers/net/ethernet/intel/Kconfig            |  2 ++
->   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
->   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
->   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
->   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
->   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
->   drivers/net/ethernet/rocker/Kconfig           |  1 +
->   drivers/net/ethernet/sfc/Kconfig              |  1 +
->   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
->   drivers/net/ethernet/sun/Kconfig              |  2 +-
->   drivers/net/ethernet/via/Kconfig              |  1 +
->   drivers/net/ppp/Kconfig                       |  1 +
->   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
->   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
->   drivers/nvme/host/Kconfig                     |  2 +-
->   drivers/nvme/target/Kconfig                   |  2 +-
->   drivers/s390/net/Kconfig                      |  1 +
->   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
->   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
->   drivers/target/iscsi/Kconfig                  |  2 +-
->   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
->   fs/Kconfig                                    |  1 +
->   fs/afs/Kconfig                                |  2 +-
->   fs/nfs/Kconfig                                |  2 +-
->   fs/nfsd/Kconfig                               |  2 +-
->   net/Kconfig                                   | 12 ++++++----
->   net/batman-adv/Kconfig                        |  6 ++---
->   net/bridge/Kconfig                            |  2 +-
->   net/bridge/netfilter/Kconfig                  |  3 ++-
->   net/ipv4/Kconfig                              | 21 ++++++++++++++---
->   net/ipv4/Makefile                             | 21 ++++++++---------
->   net/ipv4/netfilter/Kconfig                    |  2 +-
->   net/ipv6/Kconfig                              | 17 ++++++++++----
->   net/ipv6/netfilter/Kconfig                    |  2 +-
->   net/l2tp/Kconfig                              |  2 +-
->   net/mptcp/Kconfig                             |  2 +-
->   net/netfilter/Kconfig                         |  2 +-
->   net/netfilter/ipset/Kconfig                   |  2 +-
->   net/netfilter/ipvs/Kconfig                    |  2 +-
->   net/rds/Kconfig                               |  1 +
->   net/rxrpc/Kconfig                             |  2 +-
->   net/sched/Kconfig                             |  2 +-
->   net/sctp/Kconfig                              |  2 +-
->   net/smc/Kconfig                               |  2 +-
->   net/sunrpc/Kconfig                            |  2 +-
->   net/tipc/Kconfig                              |  1 +
->   net/xfrm/Kconfig                              | 10 ++++++--
->   security/smack/Kconfig                        |  1 +
->   52 files changed, 120 insertions(+), 66 deletions(-)
+> Changes in v3:
+>   - Address Rob Herring's review with a complete BCMA GMAC schema,
+>     referencing common Ethernet and MDIO schemas and rejecting unknown
+>     properties. Remove the hard-coded unit-address constraint, use
+>     plain descriptions and add a complete GMAC example.
+>   - Address Nikolay Aleksandrov's bridge review by removing the global
+>     FDB netevent and namespace-wide generation. Bridge learning and
+>     FDB publication/deletion are unchanged; no static key is needed.
+>   - Reuse the cached bridge-path resolver during flowtable GC and
+>     admission. Retain validation-only routes for software bridge
+>     caches, including hardware-capacity fallback owners. An unrelated
+>     MAC or bridge no longer retires the connection. Add no packet-path
+>     FDB lookup. Preserve unsupported-path and non-bridge semantics.
+>   - Recover asynchronously through GC and queued hardware deletion.
+>     Full OFFLOAD-owner release can take another GC pass. Do not claim
+>     immediate convergence or zero transient loss during a client move.
+>   - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
+>     revalidation, and independent bridge STP accessor preparation.
+>   - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
+>     Place the bridge preparation immediately before its new RCU caller.
+>   - Remove the driver's global FDB-event handler. Per-flow destruction
+>     retires NAT rows and shared source guards. Keep other topology and
+>     policy notifications.
+>   - Add focused GC/reference/ownership tests, update queued hardware
+>     admission tests and document the new convergence policy. Repeat
+>     targeted board qualification of the driver and flowtable code.
 > 
-> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
-> index 086195758a8a..e9302002b6ea 100644
-> --- a/drivers/infiniband/Kconfig
-> +++ b/drivers/infiniband/Kconfig
-> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
->   	tristate "InfiniBand support"
->   	depends on HAS_IOMEM && HAS_DMA
->   	depends on NET
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on !ALPHA
->   	select DMA_SHARED_BUFFER
->   	select IRQ_POLL
-> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
-> index 1ed5b63f8afc..e4272f863944 100644
-> --- a/drivers/infiniband/sw/rxe/Kconfig
-> +++ b/drivers/infiniband/sw/rxe/Kconfig
-> @@ -1,7 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   config RDMA_RXE
->   	tristate "Software RDMA over Ethernet (RoCE) driver"
-> -	depends on INET && PCI && INFINIBAND && 64BIT
-> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
->   	depends on INFINIBAND_VIRT_DMA
->   	select NET_UDP_TUNNEL
->   	select CRC32
-For RDMA_RXE
+> Changes in v2 (retained features):
+>   - Support the usual bridged-LAN router layout and software members,
+>     with shared source guards and ordinary LAN switching preserved.
+>   - Validate the owner's cached routes and neighbours without creating
+>     entries; obtain the authoritative reverse peer for ingress guards.
+>   - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
+>     guard and notifier lifetime handling. Reject uncertain hardware.
+>   - Correct the register-window binding and auxiliary CPU-port naming,
+>     expand tests and document bridge and fallback qualification.
+>   - The v2 global FDB generation is superseded by the v3 GC approach.
+> 
+> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
+> 
+> Dependencies:
+> The base-commit and prerequisite-patch-id trailers identify the tested
+> net-next snapshot and the same five independent fixes supplied with v2:
+> 
+>   net: ethernet: bgmac: validate RX length against the DMA packet capacity
+>   netfilter: flowtable: do not forward frames not addressed to the host
+>   netfilter: flowtable: retain offload ownership until deletion completes
+>   net: dsa: tag_brcm: fix link-local detection with a prepended tag
+>   net: ethernet: bgmac: update netdev MTU after changing the MAC
+> 
+> Validation of v3:
+>   - December 9: binding meta-schema, YAML lint/style, both compiled
+>     examples and 193 validation cases pass. These include all 176
+>     GMAC nodes from 44 existing Northstar boards and eight malformed
+>     nodes rejected by the revised schema.
+>   - The driver and flowtable qualification below ran on December 2
+>     on BCM953012ER / BCM53012. The only source change since that run
+>     is the GMAC schema; runtime code, tests and board DTs are identical.
+>   - ARM W=1 built-in and full module link/modpost, plus targeted objects
+>     with FA disabled and BRIDGE=n. No new warnings in changed files;
+>     the full build retains warnings in unrelated existing code.
+>   - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
+>     bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
+>   - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
+>     with advancing FA direction counters, raw keys, payload integrity,
+>     correct checksums and one TTL decrement.
+>   - 160 unrelated FDB add/delete operations across software and hardware
+>     controls, both on the active bridge and another bridge. Existing
+>     owners remain cached; hardware direction counters keep advancing.
+>   - Continued-tuple movement from a software member to wired ingress
+>     and back. Measured full owner release was 903 ms in the software
+>     case and 1440 ms in the hardware-to-software case. Hardware rows
+>     and source guards retire without global FA invalidation; strict
+>     delivery checks pass after convergence.
+>   - Simultaneous wired hardware NAT and software-member NAT, plus
+>     wrong-ingress source-guard trapping. No payload failures or new
+>     runtime kernel/FA faults; the board remains untainted.
+>   - All eight feature patches pass checkpatch.pl --strict without
+>     suppressions. Mail replay reproduces each intermediate tree and
+>     the final source, whose only hardware-tested-tree delta is the binding.
+> 
+> A software bridge member was emulated with veth; no actual WLAN radio
+> was tested. A fresh 24-hour soak of the GC implementation has not run.
+> The completed v2 soak does not qualify this changed implementation.
+> BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
+> maximum throughput remain outside this validation. Register access
+> still depends on the bootloader's GMAC3 state as documented.
+> 
+> OpenAI Codex assistance covered implementation, tests, documentation,
+> lab orchestration, changelogs and this unsent submission draft, using
+> kernel sources, prior work and the supplied review feedback.
+> 
+> Florian Fainelli (8):
+>   dt-bindings: net: describe the Northstar flow accelerator
+>   net: dsa: add Broadcom FA metadata and IPv4 exception paths
+>   net: flow_offload: allow drivers to validate and invalidate cached
+>     paths
+>   netfilter: flowtable: revalidate cached bridge destinations during GC
+>   net: bridge: allow RCU readers of the port STP state
+>   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
+>   net: add KUnit coverage for FA and flowtable path validation
+>   docs: net: document Northstar FA setup and NAT qualification
+> 
+>  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
+>  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
+>  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
+>  .../device_drivers/ethernet/index.rst         |    1 +
+>  MAINTAINERS                                   |    7 +
+>  drivers/net/dsa/b53/Kconfig                   |   12 +
+>  drivers/net/dsa/b53/b53_common.c              |  520 +++-
+>  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
+>  drivers/net/dsa/b53/b53_priv.h                |   16 +
+>  drivers/net/dsa/b53/b53_regs.h                |   39 +
+>  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
+>  drivers/net/ethernet/broadcom/Kconfig         |   39 +
+>  drivers/net/ethernet/broadcom/Makefile        |    1 +
+>  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
+>  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
+>  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
+>  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
+>  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
+>  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
+>  include/linux/dsa/brcm.h                      |   34 +
+>  include/net/dsa.h                             |    2 +
+>  include/net/flow_offload.h                    |   14 +
+>  include/net/netfilter/nf_flow_table.h         |   11 +-
+>  net/bridge/br_stp.c                           |    9 +-
+>  net/dsa/Kconfig                               |   23 +
+>  net/dsa/tag_brcm.c                            |  166 +-
+>  net/dsa/tag_brcm_test.c                       |  200 ++
+>  net/netfilter/Kconfig                         |   15 +-
+>  net/netfilter/nf_flow_table_core.c            |   22 +-
+>  net/netfilter/nf_flow_table_core_test.c       |  274 ++
+>  net/netfilter/nf_flow_table_offload.c         |  174 ++
+>  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
+>  net/netfilter/nf_flow_table_path.c            |    3 +
+>  net/netfilter/nft_flow_offload.c              |    6 +-
+>  34 files changed, 5771 insertions(+), 34 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+>  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+>  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
+>  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
+>  create mode 100644 net/dsa/tag_brcm_test.c
+>  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
+> 
+> 
+> base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
+> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
+> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
+> prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
+> prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
+> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+This series fails to apply cleanly to net-next, so CI checks could not
+run. Please rebase onto current net-next and repost v4
 
-ZhuYanjun
-> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-> index cb4d4bb87afc..cfee984cbc64 100644
-> --- a/drivers/net/Kconfig
-> +++ b/drivers/net/Kconfig
-> @@ -40,7 +40,7 @@ if NET_CORE
->   
->   config BONDING
->   	tristate "Bonding driver support"
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on TLS || TLS_DEVICE=n
->   	help
->   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
-> @@ -73,7 +73,7 @@ config DUMMY
->   
