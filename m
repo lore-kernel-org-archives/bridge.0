@@ -1,120 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434339;
-	b=PT4scKIQUa3XHJbXttKn0/iRkVam+gHskus5KkFOpepGJ138K2fYhReOIzbTnEWs7yr3
-	 3wVNOBxX2/3YwIrwr4cdA7NBpOgahz9XfTxVjcFa8Gc9whe0zQbN/SecQ6RE4CVxdn78Y
-	 yf7j0hN8kxaDwfi5ucgk2OVozv7qKTd71hSDCCS2+3glFyvP49bifxWbXKUumwCOwPTy8
-	 SWGxK68aNM+n2fBnAtufl582LxTVrxBmL4Qwjjc/3b1KK0a9roV7r6kfejFpt8BXfhvmG
-	 8ra9AG8C6UJ8KKX2LsiQqKDI7j7OrMMSvaFiONHZTXidZmqt5tGs8mKgEB5mhs4xL7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-	b=F/Jc46Wilun2PlfpBVQjzb6SNHVlM1fmGPXbv9o1saYqRScCg4YkGZp2nYjMXrK+yaVi
-	 N4x/da93pexOUP4yQ+kp5ZhVaB47zfGHByxCvYuXAN4xCM3LDqpU5bdGPqeqbleXr/7G8
-	 yWkbAd3u6UlmgFJ+a6q4bO10ko6uVGVA6eDMQhx9J1sFdfWbMUhtBmNyxNv9gjT8GTH+T
-	 3ZN7j+Nh5G/aDERQiT+ScTQjU4EH6eHojS+B5w9pdM0m5N97f9i6HigaGhjmZ3z96tzYr
-	 JUo29AayWa7Ywd+ZNcaYFCoFrkniP1A4hOt3GO2u/tsr/LbZsrURnuSc65LLii63UxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIZhK2hD;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797473066;
+	b=GHZiLQUyinr2XuhbxCXn//SPT5xdXMZaBzgFIuIisRQjQ1Gh5UhWt2EzSGhml/D0kfPn
+	 CgyCYTQWuWDSd5aeTx4DzI+LuvQyfIA9wp/v7cEWBiHA4QwQSZfGrpKxeahu9eTjQfFqd
+	 ZokR0YBaloPr8FtM9obW7jKWHjZrMdvG5n5IOHlYqsNbtDFz+vxDl+K9dgKRJRL0ADiBw
+	 FauH7v8KRn/U/ERyOuHahuHMBa4L6nsdKjn4m7EzlgsnHY44IRDmNrVCbbpdV1VrbdsBm
+	 /a/xXoom3UAZaQ398+09H0TRtZFsrhBc2u7cQEKSQB3Gedq/ogg9KfaotwvHYG+0fkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473066;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	b=Dj59N0h9PeKRZOqH/L2uYZQSWdLJT5C2LHas5Smq1pXPwjyv7eU+FOh0n5+2n88RJudY
+	 9a1wSdE86w45HUl9NfLBqpUx0lbmD4pUdf6WpJoad+dveV1Vea+jEsQFHV+qhTKfS9kaR
+	 LVqgnRitkBJOEL+aF/7FmgvktpPttnq7XlFeX+Vf35jYd67cvV9yfM5Bof3O2Qf95Fwou
+	 DEwSdlgBG/n/tBF0pmDRU/Fxmt3tVO3OFpZzQadSnUWUUML46A5IKt2x/7uME9zhmgXFB
+	 hgq8+FGk/BOGxrAKX1rfgxaDctoxKAPTVPuHTV3ZnD+JX8fN52cqm/2x6PKlP1LP+5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gruzjlh9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22575606A31D;
+	Thu, 17 Dec 2026 02:04:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gruzjlh9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797473065;
+	b=rdNVyCqhkfFaWq64elmO6QmgduyGCyiUPSXvLo2V0cD24IdCHClVOyQDNie+9WMxRSbR
+	 TWeNDIVa95O2xmHXAVfk1X8PwiTaBthmsg6lHKmU3KjD5xmVfjsVLfaVBQdEQMfBPIwe2
+	 B1c9SxVoHpktvfh7kePMkR2wnTSWfPfMQh+3y0ff7r/UFQNmoYExM3cuCIy1JMDJytra6
+	 ChYZO8d3Q6XCHev94Sirs6fMFPd59cxZ+SqRppkXeacLHI3HM8EWAlcbatU7cZf57cakx
+	 vzSJIa18iS8mE1Od05QExQftLMZgntkFByOw/qmUI6tTWIJafe3PnU+m9Z/OTUbsDFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797473065;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	b=F8ZjTD4dQipmYyLIZFK/eIAbBwuzEkreM1yT6nL9eJ01M6cdC9JTwxVCObD7kqOvomuh
+	 ayNRNcQVipSs52MR6nY0YEZSI2IleT6elZLSVPpktO+ZnEsGpAjpRw6I09SYA1Gyw7j9+
+	 hR6S8J132L4NwSsaG0yROIzTmVGQ6NQPQXQB7HN+QxZ8VJzCE/h07xDnWZyhDFwLBgNtT
+	 tHnE4vcOeyR2iua5UqAQxgMhsrSZjshFKkjFIOM9lO8rpcBtlPoLknIxvSGWEG0t/Qv1a
+	 yjgoFxVty+/VSJQQ0Bn9TqzdwO/UuJFKD6k/epv0PmDxqnt2lQk29qpzXyT+QrEz+Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E25EF606A321
-	for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 15:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E25EF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIZhK2hD
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so831903a12.2
-        for <bridge@lists.linux.dev>; Wed, 16 Dec 2026 07:18:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434338; x=1798039138; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-        b=zIZhK2hDHXYLcc4LPjuNCaxPQIQjf9RLqyhU6FB/qT9nrvCyNPs9Y1fKw55qtvm5AT
-         MAfqiVVl8Eb6lutMd/mdBJ0uI6l1XlxYhMD68+JRP+fBBMITguahYWmzSV9xbZ6HgRY1
-         DU2p4em9KRys4tLpR32oqDTNEh1MynWMZqHr+5Ah8y+EB1yWQjN7R+Zp2IF3ZOdepc2s
-         9FvEPya3frrsmbnHgLHq0aluMTJc11Q3HKd0sIPwJ71bKj54gOJMh3qLS0OMcni6Fa/3
-         cU2R9y/+wY+tce18ugN+93ihN5UR09P2vuH+jJrJlinV9JMdhg1KrKP6eZx7sgu/H/CY
-         pU1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434338; x=1798039138;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-        b=acBvmd0OIP/WARXGV0p9Fr4Fq+iOwmOlj3ZZQF9qj8lcwA2otcKiSQ4XkJGcr8m+j5
-         N9Q4K+Qyf9cRU9mVBGIMED7GL+PamDfUgA4MT7glPvdwVYYY+hFBoKeu+nHghykwD2Jw
-         /PA4/hkXTo17myoe9OPdSRiHG6JzFJ+JkC5fTcy3rG7A8irTzJdT1Di2k0WGsm4LTP1g
-         AY/LhrKTg70E2BjfLcSwAg7xDHlmtSVeOyrBZROm8o+uUtcsytkrocg4dhuNknnRHJ31
-         MdffjfhSw9z6S9MqZyhO6/bQY5j835OZaIDZG4Utij/ajw9ihmiGIRMizeyRuIIkPUgx
-         UqfA==
-X-Forwarded-Encrypted: i=1; AL+hErE7f4Cy8Cn0SL51wrgcYDlnPvv7jvvDYCQ6w1Qb1a8JW0udoZAvhXx26TVdBdItOg8h8lYqrTI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGwo1sG6BeEk9chLCRZEXNiLIusSr/Y3i8V9Lg2yYBym78rebPT
-	3lwJmMqQRlty1xf/58cJk/yzFw8rDMFj8TBEoirhR4I66/JyLKhBydk4
-X-Gm-Gg: AZFdTZd5p8WYyFQQFthL1pT1Xf4S2f/SFOxe8KMgd+mwMMnHPWUlXNyXlQ6S3UXxj5A
-	IEh4UieN6Li7Ar5Ozo/HPF9u8jKNKpjBuo/7MbeddDphtfIFYZRdGAFuPqongK/djzXuOV7Iv5T
-	zUOUP+WnNiKA1n5kJgKkItVJixQVqP74smsbxUHwpvljjiEjYsQwvWBG5RPlvuTTsS2vO03dlMH
-	jx8Yd1jxV5N7JnfVLfPtQKmNt5g6OSK81vYhfOUUTm8hCYnNRAbFQt0gW4NxEbVUQSGmwxnRjMR
-	9S/VfHKAnExntCl5iniiKkTiGyvVpcEzS0W29CTac1IkDgrLInf272bshrW43NRskzY9IgSiyuk
-	nNNRBm0jVO+LHrbid7T2LSwdIuBhVHwVEhbGx+j0vmSWSjYzAAB3uNr1MVNQeTdEfZ3UtABIvCG
-	h0LY9DZ1HvV9Njg2YGkILOfPM5CbLINJwvRmjqWMlI/Wf5TvjXDWMTkZsYLuff9BsndVDpfhh51
-	HOfEtwaKFuAbopQNwUil7Bf+LR2RPCUkLVsUefQRtxp+sdDiNq27Z7xf245ZA4+Fdbtrb4OtXnU
-	dQzOxaXS1KfsdvpZQL26UhoRDZ6tDGWcB15WavGDccoinDidSoMmChpmnPj1Obt5Z/supSdElvi
-	I6XeMR4JJ0l1WCbTJ3/3t4GIMZA==
-X-Received: by 2002:a05:6a21:3282:b0:426:a12c:c3b9 with SMTP id adf61e73a8af0-4282da30cc9mr2653868637.9.1797434338187;
-        Wed, 16 Dec 2026 07:18:58 -0800 (PST)
-Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.51
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:18:57 -0800 (PST)
-From: Yue Sun <samsun1006219@gmail.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	andrew+netdev@lunn.ch
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	bpf@vger.kernel.org,
-	bridge@lists.linux.dev,
-	ipsec@lists.linux.dev,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	jv@jvosburgh.net,
-	mkl@pengutronix.de,
-	mailhol@kernel.org,
-	subash.a.kasiviswanathan@oss.qualcomm.com,
-	sean.tranchetti@oss.qualcomm.com,
-	sd@queasysnail.net,
-	daniel@iogearbox.net,
-	razor@blackwall.org,
-	idosch@nvidia.com,
-	olteanv@gmail.com,
-	dsahern@kernel.org,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	maoyixie.tju@gmail.com,
-	xmei5@asu.edu
-Subject: [RFC net 4/4] net: macvlan: Check netlink credentials for bc_queue_len
-Date: Wed, 16 Dec 2026 23:18:16 +0800
-Message-ID: <20261216151816.29692-5-samsun1006219@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216151816.29692-1-samsun1006219@gmail.com>
-References: <20261216151816.29692-1-samsun1006219@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1605C1F00936;
+	Thu, 17 Dec 2026 02:04:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797473065;
+	bh=jAd0cvtvWPrU/nwVgYJgcEZiuoHjrEqhUvLTRZvSDDo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gruzjlh95kYMnVb9mmhyou44vviRIid7tIl+kz+PFmtU+NQ4PPlXcVbwtN6PUxUQQ
+	 QMeddB4RHlNepOEOFQcfpCY/OBxVwYdF7rPbIfCM2DdLYvkmyAXzqFD2hCc//gsdyG
+	 19DyCf/V6Xu4Apdu/lAUTvUPY+zpsQFWr0MbnBXaOsbnO0sb+JrikzjP8q+zxRs/w6
+	 T4sLm52PjvVlhtu0KHgC3Cbn/a8BKDbOJewj73KSVCwJdjle0FwNj+PuciFtGQYNgl
+	 zXO7KMXCPJDJSn304t2xXse5h6hjzJLasLpgGx2wfGlIAE7SfqmhBazc/ntCibUzQN
+	 aPtKm1hGlN2gA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 698C0549F6;
+	Thu, 17 Dec 2026 02:04:24 +0000 (UTC)
+From: huanglicheng via B4 Relay <devnull+a2071264258.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 10:04:24 +0800
+Subject: [PATCH RFC net] bridge: match the leaving host when shortening the
+ group timer
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -124,101 +83,214 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-bridge-m2u-leave-v1-1-458a646acccb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACdDI2sC/yWMQQrCMBREr1JmbaAJasWt4AHciov8dNQvmkrSF
+ qH07qa6fG+YNyEzKTP21YTEUbN2sYBdVQh3H2802haGq93WOtsYSdoW+3KDedKPNCLBSx12XDc
+ blNs78aqfX/KM0/GwuMgel/+WB3kw9EsT8/wFFdcJSoAAAAA=
+X-Change-ID: 20261217-bridge-m2u-leave-bbcab0c8e475
+To: Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
+ huanglicheng <a2071264258@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797473063; l=7768;
+ i=a2071264258@gmail.com; s=kernel-bridge-20261217;
+ h=from:subject:message-id;
+ bh=uMN6X91clCvqbDUrcB4gWCqp4+9MRm2jGoTdENo4khc=;
+ b=7Bxak17mGLhFnanpOpI7DSwv96Zeqln9jBkqtHrDjhe1MIWk7vuQRWu/W05UXJ4kEpjJryUp7
+ 7Rx5LwFpQwABhvWahOQkswL+2Te1NC9nZjXGWDjeVxZlJTEePJ9gbhc
+X-Developer-Key: i=a2071264258@gmail.com; a=ed25519;
+ pk=YCxLjS8qhsEAkciqhlYJqmehUp9V13HXprjDzOgjgjE=
+X-Endpoint-Received: by B4 Relay for
+ a2071264258@gmail.com/kernel-bridge-20261217 with auth_id=1903
+X-Original-From: huanglicheng <a2071264258@gmail.com>
+Reply-To: a2071264258@gmail.com
+Content-Transfer-Encoding: 7bit
 
-macvlan_validate() rejects an IFLA_MACVLAN_BC_QUEUE_LEN above the
-default unless capable(CAP_NET_ADMIN) in the initial user namespace.
-The validate callback has no request skb parameter, and
-capable() only tests the sender and does not check the socket
-creator's credentials.
+From: huanglicheng <a2071264258@gmail.com>
 
-Move the check into the newlink and changelink paths, where the request
-skb is available. Use netlink_capable() to check the socket creator
-for implicit-destination messages. In-kernel creation without an
-skb keeps the capable() fallback.
+With multicast-to-unicast enabled, a bridge can maintain multiple port
+groups for the same multicast group and port, distinguished by source
+MAC address.
 
-The rtnetlink entry points have the request skb, although validate()
-does not receive it. Invalid attributes are rejected by validate()
-before the new permission check, so a malformed request can now
-return -EINVAL instead of -EPERM. This patch depends on the
-preceding rtnetlink patches.
+The final loop in br_multicast_leave_group() only compares the port before
+shortening a port group's timer. Unlike the preceding loop, it does not
+use br_port_group_equal(). A Leave from one host can therefore shorten
+an unrelated host's timer to the last-member interval. Without another
+report, that unrelated host loses its membership prematurely.
 
-AI-assisted review identified the discrepancy. In QEMU, targeted
-tests reproduced the issue on Linux 7.4-rc7 and confirmed rejection
-with the series applied alongside other fixes. Ordinary link
-operations passed. These were targeted tests on virtual devices.
-No upstream networking selftest or physical hardware result is claimed.
-Reproducers are available privately to maintainers.
+Use br_port_group_equal() in the final loop as well. This matches the
+leaving host when multicast-to-unicast is enabled and preserves the
+port-only match when it is disabled.
 
-Fixes: 1a930d5734b7 ("macvlan: require init-userns CAP_NET_ADMIN to raise bc_queue_len")
-Signed-off-by: Yue Sun <samsun1006219@gmail.com>
+This was investigated after multicast discovery failures were observed
+on a deployed access point. Packet-capture analysis and code inspection
+were assisted by a coding agent. A standalone network-namespace/veth
+reproducer on Ubuntu kernel 7.0.0-42-generic confirmed that two IGMPv2
+members with roughly 600 seconds remaining both fall to roughly two
+seconds after only the second member sends a Leave. Both records then
+expire. Fast leave was disabled; the bridge was its own querier.
+
+The same reproducer was then run in an isolated QEMU VM using Linux
+6.8.12 built from the locally available Ubuntu kernel source package.
+Before the fix both entries expired. After applying only this condition
+change and rebuilding with the same configuration, only A expired; B's
+timer retained its original lifetime (596.38 seconds at the final check).
+No kernel modifications or error injection were needed to reproduce the
+bug before applying the proposed fix. Kernel selftests were not run.
+
+The original multicast-to-unicast commit converted the earlier matching
+loops to br_port_group_equal(), but left this final loop port-only.
+
+Fixes: 6db6f0eae605 ("bridge: multicast to unicast")
+Signed-off-by: huanglicheng <a2071264258@gmail.com>
 ---
- drivers/net/macvlan.c | 34 +++++++++++++++++++++++++---------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+RFC: this one-line fix has been built and runtime-tested on Linux 6.8.12
+in QEMU, with the same configuration and reproducer before and after the
+change. Reproduction on the unmodified Ubuntu 7.0.0-42-generic kernel
+was also successful. Kernel selftests have not been run.
 
-diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index b0509b352d32..76165c8be4b7 100644
---- a/drivers/net/macvlan.c
-+++ b/drivers/net/macvlan.c
-@@ -1353,15 +1353,6 @@ static int macvlan_validate(struct nlattr *tb[], struct nlattr *data[],
- 	if (!data)
- 		return 0;
+The patch is based on the current net.git tree at
+c4d02c5edb1218ccb97c886b0ba2034689c677dc. It applies cleanly there.
+Runtime testing was performed on Linux 6.8.12 as described above, not on
+this current net.git revision.
+
+The reproduction uses one bridge with snooping, querier and
+multicast-to-unicast enabled on one veth port. Synthetic host B joins
+239.10.0.10 first, then host A joins. Only A sends an IGMPv2 Leave.
+B does not answer queries, so its timer should retain the original
+membership lifetime rather than be shortened by A's departure.
+
+Observed MDB timers:
+  before A leaves:       599.59, 599.79 seconds
+  0.2 s after A leaves:    1.79,   1.79 seconds
+  3.2 s after A leaves:  no remaining entries
+
+After the one-line fix (Linux 6.8.12 QEMU VM, same configuration):
+  before A leaves:       599.59, 599.79 seconds
+  0.2 s after A leaves:  599.38,   1.79 seconds
+  3.2 s after A leaves:  596.38 seconds (one remaining entry)
+
+Standalone reproducer (run as root; creates and removes an isolated
+network namespace):
+
+"""Send two synthetic IGMPv2 members through one isolated bridge port.
+
+Run with sudo. Creates and removes only a uniquely named network namespace.
+No production interface or network settings are changed.
+"""
+import os
+from pathlib import Path
+import socket
+import struct
+import subprocess
+import sys
+import time
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+def checksum(data):
+    if len(data) % 2:
+        data += b"\0"
+    total = sum(struct.unpack("!%dH" % (len(data) // 2), data))
+    while total >> 16:
+        total = (total & 0xffff) + (total >> 16)
+    return (~total) & 0xffff
+
+def send(sock, mac, source, leave=False):
+    group = socket.inet_aton("239.10.0.10")
+    dest = socket.inet_aton("224.0.0.2") if leave else group
+    igmp = struct.pack("!BBH4s", 0x17 if leave else 0x16, 0, 0, group)
+    igmp = igmp[:2] + struct.pack("!H", checksum(igmp)) + igmp[4:]
+    ip = struct.pack("!BBHHHBBH4s4s", 0x46, 0, 32, 0, 0, 1, 2, 0,
+                     socket.inet_aton(source), dest) + bytes.fromhex("94040000")
+    ip = ip[:10] + struct.pack("!H", checksum(ip)) + ip[12:]
+    eth_dest = bytes.fromhex("01005e000002" if leave else "01005e0a000a")
+    sock.send(eth_dest + bytes.fromhex(mac.replace(":", "")) + b"\x08\x00" + ip + igmp)
+
+def child():
+    sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(0x0800))
+    sock.bind(("tx", 0))
+
+    def snapshot(label):
+        print(label, run("bridge", "-s", "-d", "mdb", "show", "dev", "br0"),
+              sep="\n", flush=True)
+
+    # B is first on the per-group port list. A sends the Leave.
+    send(sock, "02:00:00:00:00:0b", "192.0.2.11")
+    time.sleep(0.2)
+    send(sock, "02:00:00:00:00:0a", "192.0.2.10")
+    time.sleep(0.2)
+    snapshot("BEFORE LEAVE (B then A joined)")
+    print("MDB JSON", run("bridge", "-j", "-s", "-d", "mdb", "show", "dev", "br0"), flush=True)
+    send(sock, "02:00:00:00:00:0a", "192.0.2.10", leave=True)
+    time.sleep(0.2)
+    snapshot("0.2 SECONDS AFTER A LEAVES")
+    time.sleep(3)
+    snapshot("3.2 SECONDS AFTER A LEAVES (B should remain)")
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--child":
+        child()
+        return
+    if os.geteuid() != 0:
+        sys.exit("Run with sudo; only an isolated network namespace is modified.")
+    name = "m2u-leave-%d" % os.getpid()
+    run("ip", "netns", "add", name)
+    try:
+        def ns(*args):
+            return run("ip", "netns", "exec", name, *args)
+
+        ns("sysctl", "-qw", "net.ipv6.conf.all.disable_ipv6=1")
+        ns("sysctl", "-qw", "net.ipv6.conf.default.disable_ipv6=1")
+        ns("ip", "link", "add", "br0", "type", "bridge",
+           "mcast_snooping", "1", "mcast_querier", "1",
+           "mcast_membership_interval", "60000")
+        ns("ip", "addr", "add", "192.0.2.1/24", "dev", "br0")
+        ns("ip", "link", "add", "rx", "type", "veth", "peer", "name", "tx")
+        ns("ip", "link", "set", "dev", "rx", "master", "br0")
+        ns("bridge", "link", "set", "dev", "rx", "mcast_to_unicast", "on", "fastleave", "off")
+        for dev in ("lo", "br0", "rx", "tx"):
+            ns("ip", "link", "set", "dev", dev, "up")
+        print("KERNEL", run("uname", "-r"), flush=True)
+        print("BRIDGE", ns("ip", "-d", "link", "show", "br0"), flush=True)
+        print("PORT", ns("bridge", "-d", "link", "show", "dev", "rx"), flush=True)
+        subprocess.run(["ip", "netns", "exec", name, sys.executable,
+                        str(Path(__file__).resolve()), "--child"], check=True)
+    finally:
+        run("ip", "netns", "del", name)
+
+if __name__ == "__main__":
+    main()
+---
+ net/bridge/br_multicast.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
+index ae4fa050b..3ea377643 100644
+--- a/net/bridge/br_multicast.c
++++ b/net/bridge/br_multicast.c
+@@ -3833,7 +3833,7 @@ br_multicast_leave_group(struct net_bridge_mcast *brmctx,
+ 	for (p = mlock_dereference(mp->ports, brmctx->br);
+ 	     p != NULL;
+ 	     p = mlock_dereference(p->next, brmctx->br)) {
+-		if (p->key.port != pmctx->port)
++		if (!br_port_group_equal(p, pmctx->port, src))
+ 			continue;
  
--	if (data[IFLA_MACVLAN_BC_QUEUE_LEN] &&
--	    nla_get_u32(data[IFLA_MACVLAN_BC_QUEUE_LEN]) >
--			MACVLAN_DEFAULT_BC_QUEUE_LEN &&
--	    !capable(CAP_NET_ADMIN)) {
--		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_MACVLAN_BC_QUEUE_LEN],
--				    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
--		return -EPERM;
--	}
--
- 	if (data[IFLA_MACVLAN_FLAGS] &&
- 	    nla_get_u16(data[IFLA_MACVLAN_FLAGS]) & ~(MACVLAN_FLAG_NOPROMISC |
- 						      MACVLAN_FLAG_NODST))
-@@ -1482,6 +1473,23 @@ static int macvlan_changelink_sources(struct macvlan_dev *vlan, u32 mode,
- 	return 0;
- }
- 
-+static int macvlan_check_bc_queue_len(const struct sk_buff *skb,
-+				      struct nlattr *data[],
-+				      struct netlink_ext_ack *extack)
-+{
-+	struct nlattr *attr = data ? data[IFLA_MACVLAN_BC_QUEUE_LEN] : NULL;
-+
-+	if (!attr || nla_get_u32(attr) <= MACVLAN_DEFAULT_BC_QUEUE_LEN)
-+		return 0;
-+
-+	if (skb ? netlink_capable(skb, CAP_NET_ADMIN) : capable(CAP_NET_ADMIN))
-+		return 0;
-+
-+	NL_SET_ERR_MSG_ATTR(extack, attr,
-+			    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
-+	return -EPERM;
-+}
-+
- int macvlan_common_newlink(struct net_device *dev,
- 			   struct rtnl_newlink_params *params,
- 			   struct netlink_ext_ack *extack)
-@@ -1496,6 +1504,10 @@ int macvlan_common_newlink(struct net_device *dev,
- 	int macmode;
- 	int err;
- 
-+	err = macvlan_check_bc_queue_len(params->skb, data, extack);
-+	if (err)
-+		return err;
-+
- 	if (!tb[IFLA_LINK])
- 		return -EINVAL;
- 
-@@ -1653,6 +1665,10 @@ static int macvlan_changelink(const struct sk_buff *skb,
- 	enum macvlan_macaddr_mode macmode;
- 	int ret;
- 
-+	ret = macvlan_check_bc_queue_len(skb, data, extack);
-+	if (ret)
-+		return ret;
-+
- 	if (data &&
- 	    (data[IFLA_MACVLAN_BC_QUEUE_LEN] || data[IFLA_MACVLAN_BC_CUTOFF]) &&
- 	    !rtnl_dev_link_net_capable(skb, dev, dev_net(vlan->lowerdev))) {
+ 		if (!hlist_unhashed(&p->mglist) &&
+
+---
+base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+change-id: 20261217-bridge-m2u-leave-bbcab0c8e475
+
+Best regards,
+--  
+huanglicheng <a2071264258@gmail.com>
+
+
