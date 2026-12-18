@@ -1,103 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607718;
-	b=1IR6QuTMAhE20fFp5nL7r1HB6/Dz6bAMsBd7SSyvyLPyr7/Td+NTBRL0mhIJCz7wciTu
-	 mrweHxAlJLq06K8PgdqwqIWIm/qL0RDayb9kvrVdIRYNETTYyPOjEQVhmUz9VP4gqHiFo
-	 FAbHK0cUvf0ePzMjxv7jJ09c5mbRMnHOT0A6aWNK0hzB7H8fwOKGgMYEO5YD6Z2OanWpt
-	 ZOeisFYtY0BShp++NZ/h848awfzBvjRUKiifABRebmtRdniE+jmROYg177k3JhPclZXh3
-	 PqFoCnlKV5y0RT6jpf6YrpngpochQMycvhH03Vw4A4LBzNXq1mpbfphHh6G6BulHSOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-	b=shRKfy/neeOqJEHBwoSnc4xBowNYNgWpsMYlxQB6Nf+G69B+oIUze2e7UzuqzT1IXTSQ
-	 /R8fXX3l0aEZpbDFQwNP/AfexE6SFHjIqC4csMZ0+aDboZIxq6vGkXJUdm0wu8nwhzxtY
-	 dRYMblx8ygeMZ8bGXIW2/pNKgt66UrVmpWo1aLw/0JIf13/dHi3kGLHn/3ARqOdsVu7b4
-	 kZvfOsve+069CEjjXIhryGgEq9noNZWvqYiPQrjnG1qCel/I2u6iOPmwoWRr4eT0q5Xp0
-	 wIj0DTjzbSqbOY/rvVeTSZVbicf10BytLuXLPuOzH2brGyxvSk/aKQms0mEZjVHdBIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xjuP/P1J";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797620278;
+	b=bCN6lol+rmycnoaO++5jNJ//061NhUrdOUYXL/ZO0xuoDr8GV6T/OzN4r3U+8uVV6MES
+	 8TdOd+YrJ30Jbtgn8LUtw2MauvzSS6AoOeurxzHYYG3kaz+xEnTYCgOx4H+GKs1RHTmO/
+	 HBRLdxYpD4a7y+kvHhyogR/NZgxutDYwC692pi6hjIuNlWaTDKe45dcOl/Xia36ids43Z
+	 xaeWRykMh7gTxCysLhigq/V/ILxi/KE+dqau/VNa2xzJhEQgdV3hChvVP/6wyPOIWY7aD
+	 +GZuaVZUhvsKdnnj3n4vxIomjKTyA/M51hXIJk9UVDX8Szz1PU7/YdeKq9yw4vZ7SeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=Xz5YCzCFzKjM/w7BhT9iIpEQhSRVu/cwt1yOV4QYYIEF/GrBfCdvmuwuRkbc9negY+Ni
+	 AG1CFFpnMRM3Mby2j4ceggAvrv6s/HKpYaGiwlXj4v+YPDY62KMYTUql+3jWgh7z54pKH
+	 onrrJ6KpXmtUd7DpCchwWg9HWY1HFK5PFo2375hkaMX3+mem5w+rbT7Set9oO6ndQj5RH
+	 gy9ruHzrmw1mGfnlU6dpe4HtZnxMGz8assyJ2CO9LGCrQ/NgC4aKjZWfjgi5YnXkQMhSV
+	 x2HFXT4LSO9QtjRrheGJENrvlcjKW0rFRU36rFj5bbUeNvzgm5zDLYTdF4Ywp2vURLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213AD606A68C
-	for <bridge@lists.linux.dev>; Fri, 18 Dec 2026 15:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213AD606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D341E606A32D;
+	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D341E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjuP/P1J
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9243e459b1aso9940846d6.1
-        for <bridge@lists.linux.dev>; Fri, 18 Dec 2026 07:28:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797607717; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G3ho9CwnQx2I9pR4N+PyZBTOrI/zOAEaO8NI9xlmiNTHoZ3wFN2arn4syEeSXoAzKY
-         c+x5jhD62e9vSg3NURllLKZ3urf1x8Qp/qXJqBQ6N/qr7Pt6oaWHOAIDamNKm9PjlmXN
-         YBTflu5qov9t3nWvE/YH0ZwuoP/rfZJ/EF7hu/Yf+HiEQdvRsVR1IktkWtackD79E+ua
-         DPb9J8p4zZK/KmpmX/0huEZ4KCuRZV/gib2/c93tCT5H3luud862D+m7PUX7VTFZil4K
-         w4H4+Rmi6cWxCsi+AsBCxoVz6tR/w6BpNe1Lwp5YPsPgyy/3FLK9aH2TxNNK5KN/srgz
-         0prw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        fh=D3gdgnMr61l5NwBgvr6JX/l/DKTXWu4BGnEGgs86SrQ=;
-        b=s/cZJ9PoXFz3mgRZba6DmSCJzRHfPtivMw+r34xcdkRaMC7ftpYK3ywlpoR1wbCUSX
-         1xvSKSrx0CI/AnABFAaY+xMTlV6mLOeBbFz+it2Z7NXol0gPnFbiaNxmbrm3XSllF3Ew
-         a+kMXTPqJtJsj7D3HuyzkYXKxv82abH0/l/OKDegAeBNXsU6yphs2BeFv3v+u9y/IYlP
-         7msTQmhhQe2usOokbIjeACbiIqTY35Hskk47ctSlC+E0BkxYSpjUWCUJj1QpryxIzmrj
-         0JDG+vh7B8RNh2plWT2nnzU3uB0iJ7lquiY+bNB8O0iEEuLhPmHpJUM8RvmtlRipwKjS
-         TicQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797607717; x=1798212517; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=xjuP/P1J8GaCQpkZr8E2OL+WFpw0qvixYxLuAhijFMe5QnT67T6OCvBAN8+m8tzHgn
-         AUigxhOG7cgmN880r8MD7m/AATp0NHFbXxIIq8RxaKGd/+8auvykXU4Q9FWqc6gYTfME
-         Db40Xvo6U/EUlDPPPcPxdgRg5syz+zqyCdMJL0zBJOJrut8OuDcbf8sC8w9nmO+Mv71Q
-         t7T1DoX0+OErXtCN//EKquUPIV890jO1CWRB23bnP6MIoWpRxjp65Xm6OIlzQBBLYKa/
-         6Q5XbChb+GTj7DU1WoVNHoqiF6JgYLlAebW/ecRwEo8xtjtRxfDTje9ZonIwfqYWN4xO
-         zrHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607717; x=1798212517;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=y1U0mM1uUJA3bj8hvmKYLYwo8/J8GT3yEBgwgd53+aU25yxdkcCQkejdNEtY56WFDF
-         D2vWuVB5OH3SJENEey9elEdaX5e87Pwzaeri62D9vgAw88xXenzjho5vPi1Dd/2CS+vq
-         WkZq+8xnGUTxmo62rFSxV6AqL05gaOEzzk4XWIt0QARlx9BYlTwny031nG8sODtESXZI
-         /zfWtKu7yRCIW8VAX6G7DzvUvHNzm0HXDXAEcIvtxDGWNeK7vQs1NhZAI0hS8ywE5Imb
-         7a2z8F3Ns66jIKsOxBHq6u9Qm3p2HCoriz2SfcgJKff8YrtMPXplqn1344zuKX13s24e
-         piTw==
-X-Forwarded-Encrypted: i=1; AL+hErExEsaE8Kn8xaMPTdhq+X33MSk3rF1qXcv0VTdWeMFoPtx7SFoB8axhbiiMYEkWYZpjwuqqPBo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE5+XLo7QiS6iRRZEr97emVneS+G7rqxKux06XhfZprmq8h6Mtw
-	iPGf1LGbeoz6NW1QcrA34HebAV9dvzzvH9AsquOMqNoC7Zux7MKeidsB9uahnLueSV2rcSq0VZt
-	yzdqqt1oZJYTkiNoaR0flD5HvhgfUlEE=
-X-Gm-Gg: AZFdTZcM9ijmuuggCyUlPwl3dbnSRPiK/Dx/xdqyP819fgtA3l4J4H8UlfKVNGBD32g
-	UUbBZcx6g8aJsFqRaC2TrlelVkMiCW3AAr0EV/C0uGY83qO3vSClzQmRrz4p4GmQ4CkUGQEnV7+
-	kmpzi5wuNHXurGR/g6hfcozumryQpxmYXmg3FS138+uwf2oGHJnvGSf2lE5a8ORvMH4LpR3vNFy
-	cDXaNk3OjSo0nF0Fn2AQPCxpCzVtc9gTmI2IcDpOd7T3Jdn7ap5whu6xCXWIFuK398FYf6F4Kkx
-	/79/JVmb2TYQl2SHhZ9zhTFrT2XTpRpgvqSp2wMQQnxexbWeaNJXcpzmSbmnWYIAoXxakiAfAIS
-	qwNHOhiEbFLHFHn2MXAjVpTaaXC0gRLozmF5V/DfWXe3iJ/0BcglzNNCePdU=
-X-Received: by 2002:a05:6214:f64:b0:923:c1b3:f9bc with SMTP id
- 6a1803df08f44-92469a0b0aemr4140706d6.19.1797607717072; Fri, 18 Dec 2026
- 07:28:37 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:35 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:18 -0800
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
+Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
+	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797620268;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
+	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
+	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
+From: Sven Eckelmann <sven@narfation.org>
+To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org,
+ Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>,
+ Alexandra Winter <wintera@linux.ibm.com>,
+ Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
+ Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ Julian Braha <julianbraha@gmail.com>,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Martin KaFai Lau <martin.lau@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
+ Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
+ linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+ target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
+ IPv4 stack
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+References:
+ <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -107,50 +143,89 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Fri, 18 Dec 2026 07:28:02 -0800
-In-Reply-To: <179756854528.3144.17912419392224309999@kernel.org>
-References: <20261216151816.29692-3-samsun1006219@gmail.com> <179756854528.3144.17912419392224309999@kernel.org>
-From: Yue Sun <samsun1006219@gmail.com>
-Date: Fri, 18 Dec 2026 07:28:35 -0800
-X-Gm-Features: Aa3M54q0D0IBacdCTCqoN03vF-KGh9zoBau-kVQwHEOq2Aj7dUjgkZQC1_OwJCw
-Message-ID: <CAEkJfYNexwUD9ckjtSgas0yeqJOj64j3Yt6_0ptM2J=bSPnrrQ@mail.gmail.com>
-Subject: Re: [RFC net 2/4] net: rtnetlink: Check request credentials in
- cross-netns newlink/changelink
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
-	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
-	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
-	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
-	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
-	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
-	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	maoyixie.tju@gmail.com, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-> Could the skb be passed through do_set_master() to the rmnet callbacks?
+--nextPart13802127.O9o76ZdvQC
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+MIME-Version: 1.0
 
-Passing the skb to do_set_master() alone wouldn't be enough. Neither
-ndo_add_slave nor ndo_del_slave takes an skb.
+On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
+> Historically the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+[...]
+> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
+> index 58c408b7a7d9..5c66122c137c 100644
+> --- a/net/batman-adv/Kconfig
+> +++ b/net/batman-adv/Kconfig
+> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
+>  
+>  config BATMAN_ADV_BLA
+>         bool "Bridge Loop Avoidance"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         select CRC16
+>         select NET_CRC32C
+>         default y
+> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
+>  
+>  config BATMAN_ADV_DAT
+>         bool "Distributed ARP Table"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         default y
+>         help
+>           This option enables DAT (Distributed ARP Table), a DHT based
+> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
+>  
+>  config BATMAN_ADV_MCAST
+>         bool "Multicast optimisation"
+> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
+> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
+>         default y
+>         help
+>           This option enables the multicast optimisation which aims to
 
-> If not, could the commit message, and the new comment above
-> rtnl_dev_link_net_capable(), describe these NULL callers as reachable from
-> userspace rather than as in-kernel callers?
 
-Yes. Userspace can reach the RMNET bridge callbacks via IFLA_MASTER.
-A NULL skb only tells us that the callback lacks the request context.
-I'll clarify this in the commit message and the helper comment.
+For the batman-adv part:
 
-This series leaves the existing RMNET bridge checks in place. The
-tests described in the cover letter didn't exercise those callbacks.
+Acked-by: Sven Eckelmann <sven@narfation.org>
 
-I'd prefer to handle the slave callbacks in a separate follow-up to
-keep this series focused on rtnl_link_ops. Would that split work for
-the maintainers?
+---
+Regards,
+	Sven
+--nextPart13802127.O9o76ZdvQC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
-Thanks,
-Yue
+-----BEGIN PGP SIGNATURE-----
 
-pw-bot: cr
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
+y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
+EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
+=vfnj
+-----END PGP SIGNATURE-----
+
+--nextPart13802127.O9o76ZdvQC--
+
+
+
