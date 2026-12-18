@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597440;
-	b=ltKbdUDLS4Q9VkRWmmazK7mjqSIrVg7yU6dmKSedDn7WR1orSVsIrJVTbLSTJNrM8CHD
-	 2On6TpSiRHyi6RRuEM6VyD757vdEuY8pa4WSGRTKzBahtXuwXAg66rO/iPzUuCq+6jnIP
-	 KVBpXlvR2H4+G7RJyJ8xqOC7zH5G4KU6gPXJ4+iNCrjjiVKXgWCWc4n3eSi35b/lC9493
-	 krGLslMZestZ7SO1g6ySIpDUpFFQn8xD/juvwqUa4nMdCh3P+PMLxnoHvBoMvfCaX34p2
-	 Gpa/AaBkiS6FHWDKmyw96HGStYwjoJpFI1ZCszVsTeuJbwboIrkmozfPraw+QNH5eiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597440;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=kePrHxSu3rHs2lnr6d/UW3tnw4U4/emBI36RtqNeMi4=;
-	b=WgTfIpuVHFDcq5AlakkimrmkG8NDZywANl3TKj2xXhYU4+HxfMJgK5/UGJLKXFnZx7Zn
-	 PWgJuwb2bY1g1r+RU7Juex07u8Y5ZrjEqSKbThjgp46IS2WZ3YcMM3rYwpVTe1w5v60qh
-	 9OwDOMj5GjaZf+0oGv/cyJo8FHwFEIdRsaYikYmgd66fIsKhvEB8jOHZ2UayQ8hXJYPKd
-	 Wo08202s92H0AuKu73mQJ0q51qiStqWwMB9sQhAfnuooVrkSukDTqQiA6Hli/hlK7z7QL
-	 rcKWdIx9pbeN8xbCvzN67apOptENSBGtJP3ETnlmH7rIuo4jucooAW3UmR68tR2pQhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hXpoUsez;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797607713;
+	b=jneMkhP9+qCa8OcDYhz1njzLxu9Yhcb9Q9sqPcE1cu6JBx6qEJxHm9YD3zKBXFy4l/NT
+	 o5BgmJh/EpuOF6z7dsSWQ82DsNxOgkBxLAA4epsy1gfOLYV7F1OJaKwyZ8ZMn1BNRc44Z
+	 X7F+Z6byxUnEqqmpB0JaxRJNm+ZScMOlZkLu05UL27p1Od2+RG0qYcA8sYBuXRjY0vLyv
+	 J5GrtPJZzuO6pa0GCT0EesK6iLaahM+qGxUzIJarjV74Kk55hxLgTdozLO+MmFA+VxSij
+	 1dJzKuIam/9tkoYi0EeaxWG2SSaT3jeS1ZF6ub77er3veeTo3mtacT5IE0sChwxuuhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+	b=hyz5MNSAew0FcLxya1h9KhSpMZyJ9jT9yEG89rF0xKK08oykbAF14e6vkytnBPdqYoev
+	 uKhLqOh4cDmMcRuYdo/Py7I4ZBaD69nMjsEdSZAoyLC+CvN3GrkItrFCGCsSwwEn/+euo
+	 INVQUBzuhaV1X740kG991M8/0bDMQZdmtT22oY+3l/gwb8jyaxumV7In9jlhvIuO8ch9d
+	 +DCJRiZYC/THXSKTECc4ewzNV9JfowSyOPJDUpUeOKH0xjzEOiZCZaExPUzOJaLw+HK9R
+	 fTiUnvRQvReZXqGfZLm1yILgRXnjTAcOxZzV9+J471vOb5ScgAKdPoxg0w/Km+WIZEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uarZpzQI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5CF606A6AD
-	for <bridge@lists.linux.dev>; Fri, 18 Dec 2026 12:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5CF606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586B1606A693
+	for <bridge@lists.linux.dev>; Fri, 18 Dec 2026 15:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 586B1606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hXpoUsez
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ke
-	PrHxSu3rHs2lnr6d/UW3tnw4U4/emBI36RtqNeMi4=; b=hXpoUsezpQNe7y5Mw8
-	86xIYLqt9289KF9xewZZst1705z/HddZAIHhahUyV6gPMK5ksyCy/trNG4Q9sikK
-	sVNzqQJEka+giv63djMsCYbrxQJeuJ45IMWU19VaIZ9FVpayO5oNKgUzCLPVsskX
-	JKv8EesyrW98cjS/t4ck67DJE=
-Received: from DESKTOP-0ABENPP.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDHD7S_KCVrHZ8SMg--.6186S3;
-	Fri, 18 Dec 2026 20:36:26 +0800 (CST)
-From: cheng-zhongliang <codelogic@163.com>
-To: netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev,
-	cheng-zhongliang <codelogic@163.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests: forwarding: test FDB sharing for an existing VLAN
-Date: Fri, 18 Dec 2026 20:36:12 +0800
-Message-ID: <20261218123613.12752-2-codelogic@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218123613.12752-1-codelogic@163.com>
-References: <20261218123613.12752-1-codelogic@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uarZpzQI
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9244388f85cso20821486d6.3
+        for <bridge@lists.linux.dev>; Fri, 18 Dec 2026 07:28:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797607712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mh+L2bZEEvHGIkEpHL0ZfueX2tuuue3GSVb7iNKAlOGhXuhjQLEg57rNngO1udcGmb
+         9g8WbD4//3DPM/oHW5JNHjnHdAh1Jrm+YcMSL+iUIJwQgL54AJ2NLO/c+j/SIwce7LJo
+         WUm8mqpDbxJBSDELzHfcl70Lu45qTXSXs/JIAv7Pco1HHpDWk2MF4KITRxN9B5S414+1
+         3c2KvAxAAy4TTGH4xCJy990zhb/sqyeaIGcxy5epcvZFleZWIKcFSWW6A78EgtrmF1Sl
+         I+Vw80zrTsutWaHRmmPiqRjRXI142VcCeu7Y1AfE/souTbQ8JG0LdMvxmgxEZBfRskh/
+         L0Bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        fh=jh+kRGn8iaH3fP/YsCLXYaS46F5tmeuQjzJLZ0X3Qsw=;
+        b=ACImkDVzAKqiLo60g2QL2113VvQT5QE0CdsWFqMsHL64hEVQdL6M0+EwM3ExF2zrAK
+         VB11+fCRUXzVGmNWotKnmykfdxW3icQ/9YoqHniX2IVA7mAHyssr1CTH8fsDX3cS774E
+         c9TjyHxdkQ2itNEBS7/d0TGszBBtcJSio9vIxLFCq9DGkZil5gh7+8o+HJH4RGN9bs2V
+         yT1d0JOgcYCPDkKBTaGoB1fhi7Y/GbULxTYErSXElo2gYmfIpC682NLMVtdNkGJOSbdA
+         8XfUMhcz68b4nHrw7mNvYfQifKpzoKhWJ+69gZ7+O7YZydqrxZk/EXxjIdNRqUsDzwl2
+         VtYg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797607712; x=1798212512; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        b=uarZpzQIs+DIw3F+plJA7JEnOJMeZAlChKUPWCzpho9GVBp/2sdG25xCXe/Ja0U15r
+         ROGSqXnWhSjPYIkhJOoXZM4YXah2SB1RNO7CfX3YP7ux6NLOABBwUpvDQfqmmcG0q7p6
+         B7TqPcDXf4SKAyLUn2thdelWnX5A7bfjQ2ALzop+d7SYzASUL4UHa6YXe2EXvYBnhQjD
+         4MeXo/UCtj8bOcp/j9MyFSRvftf+e7X+VGSXnoQuIMwJwSSMGrbFy4xAtRnVDde1wGZS
+         tblK9TgRTGjsfQgLV7yYRGtygr6nZf5mHWDQabLrGmbi1yYLxCxKvGqSdNSOlRN2l9A9
+         TkbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797607712; x=1798212512;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        b=pK/J/+VUrQfx59X6LIpHfuEEHcq9al0XdveO8oB5zC1ibNUJU9HU5cbozrXO0HxZfL
+         tsaHt5T04r9eGK/3Y0ECYtS0Ris4Fr/gfO5WR2AHTOpoOSctmZKpoNDOSi78lMK8HanO
+         xoVub8cFj+BS3lUJ/XUhHWj9r6IQbhiUDIfMDdmyLOEtYrPdfa94YZWaXssvh+t9dLB7
+         A8IJns55VxvYNJSVL/yW/i8zG/1TdN+WtdhsO+OfOyXY6A06zC8LHFXE5syZ7JT2bi8p
+         vsE8oVGuYgqylUZQDp0appQWN+aboCmgOAV6cto/wgtW03J3Gotwiw5niaH3k4LvD6L/
+         zvcw==
+X-Forwarded-Encrypted: i=1; AL+hErF9xRVY1GkqFtrHrRiJi6SuQIK5+T7pdAFrrh6nz0il5l41Q3FM1+b73uSJqQ5oexyeKNlS08c=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEIJha1+COTw0uviAGw2BZ7JzaeW9FEg+BGsG4qmNdOs6zeq/Q4
+	dxPsZMqJZ++8fxwNH1HOnRndG7S/0sGQJrnkVVFxw9KQyHdG3GB8uwgSa+VEo8mA3QbIyKLc6IA
+	9a02SbpA6o9OqTwyCxXNSbc55aE6qMI4=
+X-Gm-Gg: AZFdTZfMW8/byYbOdx6RR7GJR/U1hpyRKF7QYKQgFKz9iEIeoBaGm7vx4GOiZ36FGm0
+	bSNM+IQ5iGx2dp10xEhgXgUPDDWQvSdpHl36f+LDOqBWC3hZ2nJuLOqhP2pl/D92NBF8NNSKDNc
+	rYgY+evlPtjyZH3tSkNfJ+yCtTSVEEc0VJAPpuXYr6tKGphN4PwAuaVtiKXiV+9enaSsLZmtfKl
+	wdi8B2LI2Fir+NtbURllnc8GNBiB7ZLtuRsLtVR88XNuxrrosHO2FAIJ6f+Y2MV39a1XHuRCtlu
+	OesZJCgI9l0U2AOAHkAdQuaWBuqvkR9ReFbruAtBf5hLJhqlz0ZCJO7ZvNP6/QEYCYjMY8iOwZ2
+	HpV4yvQIIr2Zw29CZtHNaVJLkx46C1BD5Rh6IeXFDi0na7tWnn7tVsoDLZgA=
+X-Received: by 2002:a05:6214:29ed:b0:924:331c:71c2 with SMTP id
+ 6a1803df08f44-92453386c04mr103296256d6.34.1797607712222; Fri, 18 Dec 2026
+ 07:28:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:28:31 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:27:55 -0800
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -72,67 +107,35 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDHD7S_KCVrHZ8SMg--.6186S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1DWw45GFWUCFykAFy7Wrg_yoW8ArWkpF
-	WIg3Z8JrW8X3W7Xan3Jrsavr4rZw4kJa1FvrnrX34vyr45XFn2vw4DKF12yrnruFZaqFWS
-	vr9293WkGF15Aa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zNiifUUUUUU=
-X-CM-SenderInfo: pfrgvzprjluqqrwthudrp/xtbDAQpgQGslKMp-WQAA3h
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 18 Dec 2026 07:27:31 -0800
+In-Reply-To: <179756854321.3144.7071581838975162212@kernel.org>
+References: <20261216151816.29692-2-samsun1006219@gmail.com> <179756854321.3144.7071581838975162212@kernel.org>
+From: Yue Sun <samsun1006219@gmail.com>
+Date: Fri, 18 Dec 2026 07:28:31 -0800
+X-Gm-Features: Aa3M54q5oLTiihjl0xeN7PH34dF0GEkTx8CLfBM99wSmsZLZitcDlC8dOqmubXU
+Message-ID: <CAEkJfYNdquAa3du7TOTygwsFCOdXDAzpAeKBfthKt6ew-4ZXZg@mail.gmail.com>
+Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
+	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
+	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
+	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
+	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
+	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
+	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	maoyixie.tju@gmail.com, xmei5@asu.edu
+Content-Type: text/plain; charset="UTF-8"
 
-Enable fdb_local_vlan_0 on a VLAN-aware bridge with an explicit MAC
-address. Add a VLAN to a port before adding it to the bridge itself.
-Check that the local FDB entry for the bridge MAC is present on VLAN 0
-and absent on the configured VLAN.
+> Could the @changelink kernel-doc say that skb may be NULL when the
+> callback is called from ->newlink()?
 
-The test failed on the original kernel due to an extra VLAN 2 entry
-and passed with the fix.
+Yes. rtnl_changelink() passes the request skb, but a driver calling
+its ->changelink() implementation from ->newlink() may pass NULL
+when there's no netlink request. I'll document that in the
+@changelink entry and clarify that the skb is borrowed.
 
-Signed-off-by: cheng-zhongliang <codelogic@163.com>
----
- .../net/forwarding/bridge_fdb_local_vlan_0.sh | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh b/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-index 694de8ba9..151cdcbbc 100755
---- a/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_fdb_local_vlan_0.sh
-@@ -27,6 +27,7 @@ ALL_TESTS="
- 	test_d_sharing
- 	test_q_no_sharing
- 	test_q_sharing
-+	test_q_sharing_existing_vlan
- 	test_addr_set
- "
- 
-@@ -366,6 +367,27 @@ test_q_sharing()
- 	do_test_sharing 1
- }
- 
-+test_q_sharing_existing_vlan()
-+{
-+	in_defer_scope check_fdb_local_vlan_0_support || return
-+
-+	RET=0
-+
-+	adf_ip_link_add br address "$bMAC" type bridge vlan_filtering 1 \
-+		vlan_default_pvid 0 fdb_local_vlan_0 1 &&
-+		adf_ip_link_set_master "$swp1" br &&
-+		adf_bridge_vlan_add dev "$swp1" vid 2 &&
-+		adf_bridge_vlan_add dev br vid 2 self
-+	check_err $? "Failed to configure bridge and VLAN 2"
-+
-+	if ((RET == 0)); then
-+		check_mac_presence 0 br 0
-+		check_mac_presence 1 br 2
-+	fi
-+
-+	log_test "802.1q, FDB sharing when adding an existing VLAN"
-+}
-+
- adf_addr_set_bridge_create()
- {
- 	adf_ip_link_add br up type bridge vlan_filtering 0
--- 
-2.43.0
-
+Thanks,
+Yue
