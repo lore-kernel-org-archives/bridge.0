@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734409;
-	b=4jXCRbDjY3v/CifSRj/1449LFFQx5WWrBp2WHI+9hZp/JhQKmv5IGFOJLr1YJet6QJ4N
-	 ZoLrnGk2MMciPNyab6y9lXNgJitrQCIImyzz63c4Bvth80oBCTdXWseijjrvYaHhVTUFu
-	 drupXbYkTTW8QQtOl9eHI4EQ511Wqm5lpb6ZRuhRSMW3CbW7DGeg3FkFdsof6JMqK2rb/
-	 oNh22fviKnXV2cfsXEfi/f3rbM4DpGmN30UqDWzQpDNTwizhEOfqpyvh3o+g5iAx0bv3i
-	 lefOnkLIzTYNSCcxEm3GyRexqawNsB/pw6RMZTlorg/hFo14sRLgn0y43R5nVZt1ntw==
+	t=1797781775;
+	b=ePB+OAxN31QAx/TLfHrzi8ajnIfQQ1DcDZW2DGkPusvz3TZndYw1S+QxTUA7uDVXx1j6
+	 O5zK9yh5OgwtEmR/aBkvxwstfhEIiacxxhtlTL8dinDQu4hmVf7pNDLsGzhw9NIX4pkLb
+	 ho6t2xoJBtwQqYwa1DyXttJKBN69X0i1bV4ufYpmdfcgkk5T0u9JoZQYMK1Vu/lozCf2p
+	 iPMAuJ4PiW2ZOQTZgmCjqcpit61kddE6clmm56/AytmDzEeD6umPV5zDFFojcYz8IkoB+
+	 WS4UtU0L1frXhE6E98Zm8xKHB4hSkONDnq2lXmMNk9urOj4btyGw9YvaWQphgFZ468Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734409;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=TllfzNSkWJul+X8bkw4Cy6tv/q2k4SJfs572pLS3s4o=;
-	b=inQUTW4xdSFkq7fi2kcKwx2B9f9bHH66P7ZvV+izord20b+fBZ2MTpMFTj7R7fajQ/fN
-	 OdJb8nkSTLQBacTJhT2KMrWDCp4ofYR8s8GzQ6QyvBxPIRjJQ9Jg0R9/y6aK7OP9h6Dy6
-	 fsjSQHYG6D/VJC/5Qu0PV4bN2yTUgRFuno65PXbYh966yanrDXf6ybgERi6ReMUCCrtKM
-	 KPRMhC0E2RDYi6qEDVM/4zBmfkFsmZ+tfXC2+kIFGSuOQbcnOm7FyvocBzTPkuO2Kbe8Y
-	 TJqaVuAQCNxHhWeHuUd+e9jB5oGkRsAizTozGgmoYDhDHETddl3l96vsvoS2mOmpuWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=b0pgahgf6v9EVx3Hy3oP6wH4yE85d+IftTJnsfkVfiY=;
+	b=b/IeiBU14gkXr3PdEAfoSMl+irNyok8UkR30bU1xQs/NCi80vdXheeo4fVPNHGioMjxV
+	 DNj7CrbjozjvEd9VgPunFRUBW0miz1yUHLCRrrFqAoTG61q0MnPIJ0hQk6CTTdMyACvty
+	 VlSxQaYDq1n944V2HcojfJvNeHbL1lvP5J1ek78J3udY5QLmmIaSgmBeMvRl+XZD911lI
+	 NNDfzUKmmarvPI2hMoQ1srRHFGMAyDN0jcAtQKu9iOzDZedKfkL1hrIcZ8KtxZbdgJiFb
+	 yhgNM3j/mP1ivFCeSBYvyUu8sb/z0Jvt+IhOkEwtPsxaDk4t7cfJE3sTSqGN28QmaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7htF2t2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuZy5LWO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7EE606A31A;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B84606A31A;
+	Sun, 20 Dec 2026 15:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7htF2t2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49B11F000D9;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuZy5LWO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4BD1F000D9;
+	Sun, 20 Dec 2026 15:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734409;
-	bh=TllfzNSkWJul+X8bkw4Cy6tv/q2k4SJfs572pLS3s4o=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=L7htF2t2h5RbzBuVS5PnM1P04ZSeVXPEMG/WF2USjqdS1KbVCL7jon/2sdn+hgfgd
-	 zkQY/CjMlQaMTog4aQI3UW3eXM+7Jf0NejIRCDQK7IYxpUH7GKsVMVBttadNuGABx/
-	 u24syXfy8iLwsBT9fLEryzHsBehCDQQGWlfA6SCVkezxQasogijhqPfVeGc8POGMQr
-	 n8k50xS1nRFWGBYBYiURKTOPCYoFtI8TFpqqJByI/p8oH44Cu81JoxN39KnwZZYaDn
-	 2gW7mkLrllHPdB1c5F4oRmxtxd4UqEHyLq5YAUmMGCZX/5y+9AD2xv26W/FyzFkgxY
-	 xIEJtcpnWfKbg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC7739D5FE6;
-	Sun, 20 Dec 2026 02:40:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797781774;
+	bh=b0pgahgf6v9EVx3Hy3oP6wH4yE85d+IftTJnsfkVfiY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LuZy5LWOOul3+j8f+Dc7gW26swKuUD57eURZqHWsm4W0zwwSX6Y81ZBLEk865uh1C
+	 pKzq8WmFkdP1T7V9fJVkTMFehar/zwyqE+B3B4vk1dZ7ecAKMNLbxT0ndDbqpyBk1J
+	 IlhyvKLokOoujI6o4RVeqM20JFzY3aVP/PyQfTUwe0VusIVEjHtAUAI+Gt+2kVba6W
+	 389FcTVhqb8kZelNAo4MBmI9vtKXBMc0BLsf1dl+xK9WHGaRdUIzyVUULAmnveTiSS
+	 21EDQJXNO5FnuogbnxWWFbAi/lzHzQCmcn91bw68WAQl1E/Jfmu3Nkx9gy9URcZrOU
+	 hTeaN9ff7TyiA==
+Date: Sun, 20 Dec 2026 07:49:33 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ netdev@vger.kernel.org, bridge@lists.linux.dev, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel
+ <idosch@nvidia.com>, Alvin =?UTF-8?B?xaBpcHJhZ2E=?=
+ <alvin.sipraga@analog.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Tobias Waldekranz
+ <tobias@waldekranz.com>, Linus Walleij <linusw@kernel.org>, Pawel Dembicki
+ <paweldembicki@gmail.com>
+Subject: Re: [PATCH net-next v5 0/4] net: dsa: FDB events and tagging after
+ a port left its bridge
+Message-ID: <20261220074933.34f7e43b@kernel.org>
+In-Reply-To: <20261218091219.1546567-1-julius@bairaktaris.de>
+References: <20261218091219.1546567-1-julius@bairaktaris.de>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -53,48 +67,22 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] bridge: match the leaving host when
- shortening
- the group timer
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179773440828.2583897.7718193221672216422.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 02:40:08 +0000
-References: <20261218-bridge-m2u-leave-v2-1-2e00a0a3a84f@gmail.com>
-In-Reply-To: <20261218-bridge-m2u-leave-v2-1-2e00a0a3a84f@gmail.com>
-To: huanglicheng <a2071264258@gmail.com>
-Cc: razor@blackwall.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bridge@lists.linux.dev, netdev@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Fri, 18 Dec 2026 10:12:15 +0100 Julius Bairaktaris wrote:
+> Patch 1 drops the FDB events still queued when a port has left its
+> bridge, and frees the bridge only after its lockless readers are done.
+> Patch 2 holds the device that a queued FDB event reports to. Patch 3
+> grants TX forwarding offload only for a bridge that has a number, as
+> DSA did until the grant moved into .port_bridge_join(). Patch 4 makes
+> the taggers forward a marked frame on behalf of the bridge only while
+> the port is in a bridge that has a number; it relies on the grace
+> period that patch 1 adds before the bridge is freed, and on patch 3 for
+> the frames the bridge marks. Patches 1 and 2 change the same exit of
+> dsa_user_switchdev_event_work(), so they go together.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri, 18 Dec 2026 15:33:32 +0800 you wrote:
-> From: huanglicheng <a2071264258@gmail.com>
-> 
-> With multicast-to-unicast enabled, a bridge can maintain multiple port
-> groups for the same multicast group and port, distinguished by source
-> MAC address.
-> 
-> The final loop in br_multicast_leave_group() only compares the port before
-> shortening a port group's timer. Unlike the preceding loop, it does not
-> use br_port_group_equal(). A Leave from one host can therefore shorten
-> an unrelated host's timer to the last-member interval. Without another
-> report, that unrelated host loses its membership prematurely.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v2] bridge: match the leaving host when shortening the group timer
-    https://git.kernel.org/netdev/net-next/c/37637ba8d441
-
-You are awesome, thank you!
+net-next has closed and this did not make the cut, please repost after
+net-next reopens (second week of January).
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: defer
