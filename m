@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798366237;
-	b=fbxA0TrTa1IFzKx+qriWevgK4uERv6XxVtWBHVb3r2B9SZ6mMlhLjPd9/oZtfODvQmyn
-	 eqoKHD68+qjuxj5iDzXzvgX9P1Lw7pcOov1+ilgscQsxul5hPG03V9jv+Z+omiC14FKZF
-	 bdPmyKgBRy3Bu8jD0zN+mdghny1J6r7mXxK+jo9PBtKOibGSpxqAd47bn89jTkuVAThUJ
-	 By6TLZF5I57mTUfJDNsY+AIjHfNPiWtFaWceRCGJ6EdpwbRJZS+8bF3kGLkeiC/OMxTtR
-	 gKuOVS3A4lw4fvph9+/W6v8+cqVFWknyEEBnczqmyrVhvkR2Hv7sth9NM7WpKgdrKxg==
+	t=1798366354;
+	b=y3UTjULV+u+VFUXgeHsqyOZhrgIFO+l9ne6GuoWnSWdp9yHLtJpd6gzCLaIlGlocTFSp
+	 OiKktmkVYEUMQO7f37x/0G59aeMJg/EczX+OLo8Cd15bBnxXkJGffNU3t17LL8r6KZejl
+	 IBM0tS7xdZveV/EDqSL3zN51cFC5vF7VcZtNpqPVApmqQ4vHRZrgOMuNp0F1qwl0Guo+j
+	 nVtkckER8xXbDOIYPsjxLrg+aQSnMScYMEI9dB6P0Evj5oG5b8Hulb4lXzoXDjyb9OLmR
+	 x9xdcKtVfkHJaBmEgRYbt1Jh8Qgk+WT5ngGlosH0vOvnAlS3zc2GmiyxpBASwASnb0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798366237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366354;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
-	b=nP1MWreTBZQU0a3beLtrGgGpTZanPKhWSf+kR8e6DUIKf8zad9rNVhZ6aqJpn0/1uhkr
-	 TF1r5oFe3amJT5SI2wyq48aNFfIsvJk/lEVKFoJKeJWDWPg8DbGo4jXslvlvmA7LRVx2A
-	 UkFFQN2xlMAe14G2pOwL8rV54m+nKl2wJ+5dYLYvO7JR+0f2Rmt32Q7+ks1IVEsPMbsyq
-	 rmWy3JCrXNF1biKA8Hz9irpyzNA68eFF0wuPLTlSISNkxx7vbMvDbnX9DBuyVvoPOBc+d
-	 R9bJkTeZZcienof8u52f7QDZFc5IzxXqhyXc1zw4Wsdtnlv9tlTxVs/1mPNckObxjqQ==
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	b=UWgTWjI/k+FHTxPU4yMb7GlmJz9kHyqHFyuAVmro8Q9tpOqXhCPl2l3NYrsh26PU83eu
+	 GyatnnriW93CrRPFmctGtLkUun9/7Y8jtbOaNWTR8TyraMZFKBUBRUO/xEeH66LuO2JRB
+	 1y50VBeHQCsbv9mFnhaqyJn3BhVA726p1arI8/nHo7tI8vLtscBaQ+z1rSP2fkZNTneiZ
+	 zturCBRGAAKzyLTGb+rn3w/cYoZUFY+ssedUB57EY+0Dx/T9/E4kP4XVEbN7lPYsEVGVL
+	 6X+6U/B9AEj41tBjC72/ZTFf7CYe5VADWY3u9sAX2mWTZ9HDshctKzAKX+HQbZvRQDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnJU2VMF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B09606A31A;
-	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7206A606A326;
+	Sun, 27 Dec 2026 10:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnJU2VMF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798366236;
-	b=n848d3a1NlrpcTOJJjK8+15707/MmEgG38GM6MPyLPLRph7U8cc2z6RbkDS8JPoL7n1C
-	 AHkdVzvSiIisacwlbhfAKzB3gYlBASF10z1NwrzsnZ+/30cmztKzpq3Ic15KKiXzNXKUA
-	 SIJzG0PFanoZ7Llm5hhzt/vJMWEydncJGySFyWk5aW9Nn3+VSsxO2hvzI1EHa0hV/OiRF
-	 +pDNKldOzXBL4I+rLbxbfUpBS7vPevhvDmGkQLMcAebV3pDMmp64EuSwC8PJs17ter3bL
-	 WcjBOqWBWEnfDGXrgzNEZe3ODorAHWSX2dpZnKAVQEpK7X4KPNITc99BubQdYrHCKsA==
+	t=1798366354;
+	b=ftCv0Uf2Yyihn+8VeFR0IsBg8/xgw6wcdfEjkN6o2AtmTUeUg1ZuODN8ThrBhuFkoESl
+	 4xsXr6uvHOQV83aj5tL+L/Q5pPD5PxOwz7Nfk+apkX0RaPuArhCxLkPtxcf86ktO/X72V
+	 jLKVX/EJ4v8FPgsmirkJOKmTjRsUmxf0GGoDszpTNB4DZNOKHAPgFvB2+1pyoeuYgZbv1
+	 ZY1hmpyyRwsd7auMSz4lghy2lP8JkJXGfUm81loKbINYcn1DOGt4l9EoHmNCLFkZSPBxl
+	 FUYtrYN8G31qarb2e7cYIHPv9SMalRWqjNeJ91CrlXukpkuhd/MjZa3naN/pChZzW3w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798366236;
+	c=relaxed/relaxed; t=1798366354;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
-	b=Rg92iwWJN4lBeGJP5U8PMDovgtEvl2WpVR/1pOy/rvInuvR9I9BsKFh3zRWTMP0013f4
-	 KsLO1u2Wfte9feyHd8RqAJs/pYfbN5rHX4IPNrWQszYMDm+1VAkt1L86GOGSWDZ3otcZg
-	 OM0rzm11Jc/6qNwbaDoCwZ6dB48aVqnilcKwlGc9pZxfGzS3c8q1Uh1/A4BKcf9f+kE73
-	 C388Yq6/U1PtyqV0/GHXIeXMwtIr0XwZXVeFsW+oxqeWVShPHEXd3MqJfGHHSYruDasfp
-	 rFDL8JppI8oKcFaBRuzH8JuLG7n7YqsNlDTmKrU9Rbp4EwLgNxpRpiw/FO0KH0FeKPQ==
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	b=MyXqMwpxSuG6zN5ohPfuOAYIf4UlAJhDyUNYIFwmSZJUj6dOQ/2my7RlniKr+Si2wG5g
+	 T/Y0tvEObWwX1p/D2/zWsu+x/OHylrBDWf7VxZg+N/FAepEJLElG+sSXcUkeauTCoB3yq
+	 I/nutzn5PvTrwHnLfQ2dVxGjJrBMWobrB3X6exbYUvZobbBPamDaFaLyiO2I7j5ORh6k5
+	 Kc9kgifWabDzynJM3cK663MS5BQImmfBRIzr6z0dM0ljx2YDvH0AEJHzTRext8zbg+zd8
+	 25tlIZPW0XBBvg5rieiFhaOV+JQhoriH8CpCewYTMICqmpXo47xtarT2fa4z1HoOtmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0CAF61F000D9;
-	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E9C21F000DD;
+	Sun, 27 Dec 2026 10:12:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798366236;
-	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HwIBbIYteD7tdWMg2K9dTSG9+xvqEKosOIaTGja6HkZx7C7vg2dedYClHXCbk6HQF
-	 dqL+z7hFvRJZtkPRXMLEMMwh7nKi3qpcKvaHqv5oiSCUyWZZ1Mwoi0qmUt3aPGCcpj
-	 RTYygXc3g3dylxCRyCwbC9xr+8w8HB4Jq0FTKAoxppIFXcDr6W/SpLyc6LXWj/XIdi
-	 XqlDhhWoW+G0Dgyymi8w+Hb7oOS36TAXwM2pKl1wcbc7yzJ9KTKVHodnov16MlfGQC
-	 mP3X+CWSs8slRDC0g9FYN9J4h8eRqhOQ1zHymNXa//djgeGkJlZVQPZanrcS4uwl7H
-	 YL/4iuD+fK+oQ==
+	s=k20260515; t=1798366354;
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TnJU2VMFtZH3sQDw+6Iig+7gpTsoQYeA5ObJptB3AjXphCWEb6R3jBqoTYttQo7kk
+	 K7SYNGuOtWvjBH7HfdC94Mu9B+ccqToHPOqsuSOgVvSztFXv892iqMCR/xUcQ+aaju
+	 ASQvGnXwPQuzqZ8ScdssDFkdWmO715AQMmHSHSsMyLD+SjuHPM9iLfghyZFU4jnqJw
+	 D1db94wSwqL/DwlOoo0MLG9ezF4kHpDyProcTQ93fnUkeepXkj6erEY0h7o0ZH7Emk
+	 svMc1zOWCGYwk8WddbFZSeMoiiXFxDbctW/H+SOzIXuLhJrbEFLEb6vLZgVL9d1Ylz
+	 i1eshNC5u176A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EDD758031;
-	Sun, 27 Dec 2026 10:10:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DC40D58043;
+	Sun, 27 Dec 2026 10:12:32 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Sun, 27 Dec 2026 10:10:33 +0000
-Subject: [PATCH net] net: bridge: switchdev: continue MDB deletion replay
- on error
+Date: Sun, 27 Dec 2026 10:12:23 +0000
+Subject: [PATCH net-next v3 3/4] net: dsa: index port MDB entries in an
+ rhashtable
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -84,27 +84,29 @@ List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-mdb-del-replay-v1-1-b24a991553da@wizle.tech>
-X-B4-Tracking: v=1; b=H4sIABjkMGsC/yWM0QrCMAxFf2Xk2aANOMVfER/SNHORrY52E2Xs3
- 2318RzOvStkTaYZLs0KSV+W7RkLuF0D0nO8K1ooDHSg1hGdcAwegw6YdBr4g+7ozyIdU0sOymh
- K2tn7d3iFqDPc/jIv/qEy16uaec6KPnGUvqoS7ke2CNv2BSLjvi2SAAAA
-X-Change-ID: 20261227-mdb-del-replay-15b8ccfa2621
-To: Nikolay Aleksandrov <razor@blackwall.org>, 
- Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
+Message-Id: <20261227-mdb-pair-v3-3-689979a9b9e6@wizle.tech>
+References: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+In-Reply-To: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+To: Jiri Pirko <jiri@resnulli.us>, Ivan Vecera <ivecera@redhat.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
- Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org
+Cc: netdev@vger.kernel.org, bridge@lists.linux.dev, 
+ linux-doc@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, Vladimir Oltean <olteanv@gmail.com>, 
+ Andrew Lunn <andrew@lunn.ch>, 
  =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798366234; l=3427;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798366349; l=7798;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=HBFPqKTqCnROfzJejKqcGXscZRLSvxvYrL7UGI/nQYk=;
- b=a8A6s/+xcbspAd3b4lCWM+1ha0Sx3opbzxNjg4CO6n+9khkGErYUVZhuxCNBI0xK4iuu5Ykag
- 8PU8ZgTIvncB2fgOQQq8W8HVYILi/4xBDY/8Di3tRKsEcclwxCalE/A
+ bh=beQ2eCzo5FVlop1X/9A2lZMKRnYsayF8D2TWyR9OfVs=;
+ b=vJ3gCH9TEEAADYXK3Rlk+aYmoKezp4t0qo8uUUSjYtTHvsWrHRNLP1NNLCJbedxnuR6Wv123x
+ kgnR4TdTA5gAOvpmv5sy7iHXCWxK0RzxnCqHtfMcKg/ju+icmILOcPA
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
@@ -115,105 +117,268 @@ Content-Transfer-Encoding: 7bit
 
 From: Anatoliy Oleinikov <admin@wizle.tech>
 
-When a port stops offloading the bridge, br_switchdev_mdb_replay() replays
-the deletion of its port groups and of the host joins to its driver. The
-replay stops at the first deletion that fails, and delivers none if it
-runs out of memory while it collects them. The port leaves all the same,
-as nbp_switchdev_unsync_objs() has no use for the error, so the driver
-keeps every entry after the failed one, and nobody deletes them later. On
-DSA these also hold references on the entries of the CPU port and of the
-DSA links, which then outlive the last member of the group.
+DSA looks an MDB entry of a CPU port or a DSA link up by walking the list
+of all entries of the port. The bridge replays the deletions for a port
+that leaves it in the reverse order of the additions, so each of them
+walks the list to its end, under rtnl_lock. The next patch puts the
+entries of user ports on this list too, and a bridge can have thousands
+of groups.
 
-Stopping makes sense for additions, where the error fails the offload.
-There is nothing to refuse in a deletion, so go on past the ones that
-fail, deliver what was collected before an allocation failed, and return
-the first error at the end.
+Look the entries up in an rhashtable. Keep the list, on which
+dsa_mdb_present_in_other_db() looks for an address in any database.
 
-Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
+The key includes a struct dsa_db, which cannot be hashed as a whole: it
+is a union with padding, and struct dsa_bridge in it has a refcount that
+changes from one call to another. Hash and compare only the members that
+dsa_db_equal() looks at.
+
+Insert the entry before calling the driver, as the insertion can fail.
+
 Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
-This was a part of patch 2 of the mdb-pair series [1]. The other part,
-the replay with multicast snooping disabled, is dropped: Nikolay
-Aleksandrov pointed out that it breaks lan966x and mlxsw.
+ include/net/dsa.h |  5 +++
+ net/dsa/dsa.c     | 11 +++++++
+ net/dsa/switch.c  | 99 +++++++++++++++++++++++++++++++++++++++++++++++++++----
+ net/dsa/switch.h  |  2 ++
+ 4 files changed, 111 insertions(+), 6 deletions(-)
 
-[1] https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
----
- net/bridge/br_switchdev.c | 33 +++++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
-
-diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 10f3aea6a..dafde15d3 100644
---- a/net/bridge/br_switchdev.c
-+++ b/net/bridge/br_switchdev.c
-@@ -703,7 +703,7 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 	struct net_bridge *br;
- 	unsigned long action;
- 	LIST_HEAD(mdb_list);
--	int err = 0;
-+	int err = 0, ret;
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index a81fe7ae4..1dd2091e9 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -11,6 +11,7 @@
+ #include <linux/if_ether.h>
+ #include <linux/list.h>
+ #include <linux/notifier.h>
++#include <linux/rhashtable-types.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
+ #include <linux/of.h>
+@@ -327,6 +328,8 @@ struct dsa_port {
+ 	struct mutex		addr_lists_lock;
+ 	struct list_head	fdbs;
+ 	struct list_head	mdbs;
++	/* The entries of @mdbs by address, VID and database */
++	struct rhashtable	mdb_ht;
  
- 	ASSERT_RTNL();
+ 	struct mutex		vlans_lock;
+ 	union {
+@@ -379,6 +382,8 @@ struct dsa_mac_addr {
+ 	u16 vid;
+ 	refcount_t refcount;
+ 	struct list_head list;
++	/* Used only on dsa_port::mdbs */
++	struct rhash_head ht_node;
+ 	struct dsa_db db;
+ };
  
-@@ -740,10 +740,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
- 							 SWITCHDEV_OBJ_ID_HOST_MDB,
- 							 mp, br_dev);
--			if (err) {
--				spin_unlock_bh(&br->multicast_lock);
--				goto out_free_mdb;
--			}
-+			if (err)
-+				goto out_unlock;
- 		}
+diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
+index 2771c34e8..147df355d 100644
+--- a/net/dsa/dsa.c
++++ b/net/dsa/dsa.c
+@@ -13,6 +13,7 @@
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/rhashtable.h>
+ #include <linux/slab.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/of.h>
+@@ -1097,6 +1098,11 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
+ 	if (!dp)
+ 		return NULL;
  
- 		for (pp = &mp->ports; (p = mlock_dereference(*pp, br)) != NULL;
-@@ -754,23 +752,30 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
- 							 SWITCHDEV_OBJ_ID_PORT_MDB,
- 							 mp, dev);
--			if (err) {
--				spin_unlock_bh(&br->multicast_lock);
--				goto out_free_mdb;
--			}
-+			if (err)
-+				goto out_unlock;
- 		}
- 	}
- 
-+out_unlock:
- 	spin_unlock_bh(&br->multicast_lock);
- 
-+	/* A failed addition fails the replay. A deletion cannot be refused and
-+	 * is not retried, so deliver as many of them as possible.
-+	 */
-+	if (err && adding)
-+		goto out_free_mdb;
++	if (dsa_port_mdb_ht_init(dp)) {
++		kfree(dp);
++		return NULL;
++	}
 +
- 	list_for_each_entry(obj, &mdb_list, list) {
--		err = br_switchdev_mdb_replay_one(nb, dev,
-+		ret = br_switchdev_mdb_replay_one(nb, dev,
- 						  SWITCHDEV_OBJ_PORT_MDB(obj),
- 						  action, ctx, extack);
--		if (err == -EOPNOTSUPP)
--			err = 0;
--		if (err)
--			goto out_free_mdb;
-+		if (!ret || ret == -EOPNOTSUPP)
-+			continue;
-+		if (!err)
-+			err = ret;
-+		if (adding)
-+			break;
+ 	dp->ds = ds;
+ 	dp->index = index;
+ 
+@@ -1506,6 +1512,11 @@ static void dsa_switch_release_ports(struct dsa_switch *ds)
+ 			kfree(a);
+ 		}
+ 
++		/* Stops the resizing, which looks at the entries, before they
++		 * are freed
++		 */
++		rhashtable_destroy(&dp->mdb_ht);
++
+ 		list_for_each_entry_safe(a, tmp, &dp->mdbs, list) {
+ 			dev_info(ds->dev,
+ 				 "Cleaning up multicast address %pM vid %u from port %d\n",
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index e9bef66fe..6675d0eb8 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -6,10 +6,13 @@
+  *	Vivien Didelot <vivien.didelot@savoirfairelinux.com>
+  */
+ 
++#include <linux/hash.h>
+ #include <linux/if_bridge.h>
++#include <linux/jhash.h>
+ #include <linux/netdevice.h>
+ #include <linux/notifier.h>
+ #include <linux/if_vlan.h>
++#include <linux/rhashtable.h>
+ #include <net/switchdev.h>
+ 
+ #include "dsa.h"
+@@ -164,6 +167,78 @@ static struct dsa_mac_addr *dsa_mac_addr_find(struct list_head *addr_list,
+ 	return NULL;
+ }
+ 
++struct dsa_mdb_key {
++	const unsigned char *addr;
++	u16 vid;
++	const struct dsa_db *db;
++};
++
++/* Hash only what dsa_db_equal() compares: the rest of struct dsa_db, such as
++ * the refcount in struct dsa_bridge, can differ between equal databases.
++ */
++static u32 dsa_mdb_hash(const unsigned char *addr, u16 vid,
++			const struct dsa_db *db, u32 seed)
++{
++	u32 id = 0;
++
++	if (db->type == DSA_DB_PORT)
++		id = hash_ptr(db->dp, 32);
++	else if (db->type == DSA_DB_BRIDGE)
++		id = db->bridge.num;
++
++	return jhash_3words(vid, db->type, id, jhash(addr, ETH_ALEN, seed));
++}
++
++static u32 dsa_mdb_key_hashfn(const void *data, u32 len, u32 seed)
++{
++	const struct dsa_mdb_key *key = data;
++
++	return dsa_mdb_hash(key->addr, key->vid, key->db, seed);
++}
++
++static u32 dsa_mdb_obj_hashfn(const void *data, u32 len, u32 seed)
++{
++	const struct dsa_mac_addr *a = data;
++
++	return dsa_mdb_hash(a->addr, a->vid, &a->db, seed);
++}
++
++static int dsa_mdb_obj_cmpfn(struct rhashtable_compare_arg *arg,
++			     const void *obj)
++{
++	const struct dsa_mdb_key *key = arg->key;
++	const struct dsa_mac_addr *a = obj;
++
++	return !ether_addr_equal(a->addr, key->addr) || a->vid != key->vid ||
++	       !dsa_db_equal(&a->db, key->db);
++}
++
++static const struct rhashtable_params dsa_mdb_rht_params = {
++	.head_offset = offsetof(struct dsa_mac_addr, ht_node),
++	.hashfn = dsa_mdb_key_hashfn,
++	.obj_hashfn = dsa_mdb_obj_hashfn,
++	.obj_cmpfn = dsa_mdb_obj_cmpfn,
++	.automatic_shrinking = true,
++};
++
++int dsa_port_mdb_ht_init(struct dsa_port *dp)
++{
++	return rhashtable_init(&dp->mdb_ht, &dsa_mdb_rht_params);
++}
++
++static struct dsa_mac_addr *
++dsa_port_mdb_find(struct dsa_port *dp, const struct switchdev_obj_port_mdb *mdb,
++		  const struct dsa_db *db)
++{
++	struct dsa_mdb_key key = {
++		.addr = mdb->addr,
++		.vid = mdb->vid,
++		.db = db,
++	};
++
++	return rhashtable_lookup_fast(&dp->mdb_ht, &key, dsa_mdb_rht_params);
++}
++
+ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 			       const struct switchdev_obj_port_mdb *mdb,
+ 			       struct dsa_db db)
+@@ -183,7 +258,7 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+-	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
++	a = dsa_port_mdb_find(dp, mdb, &db);
+ 	if (a) {
+ 		refcount_inc(&a->refcount);
+ 		trace_dsa_mdb_add_bump(dp, mdb->addr, mdb->vid, &db,
+@@ -197,17 +272,28 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 		goto out;
  	}
  
- out_free_mdb:
++	ether_addr_copy(a->addr, mdb->addr);
++	a->vid = mdb->vid;
++	a->db = db;
++	refcount_set(&a->refcount, 1);
++
++	/* Can fail, so do it while there is nothing to undo in the driver */
++	err = rhashtable_insert_fast(&dp->mdb_ht, &a->ht_node,
++				     dsa_mdb_rht_params);
++	if (err) {
++		kfree(a);
++		goto out;
++	}
++
+ 	err = ds->ops->port_mdb_add(ds, port, mdb, db);
+ 	trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
+ 	if (err) {
++		rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node,
++				       dsa_mdb_rht_params);
+ 		kfree(a);
+ 		goto out;
+ 	}
+ 
+-	ether_addr_copy(a->addr, mdb->addr);
+-	a->vid = mdb->vid;
+-	a->db = db;
+-	refcount_set(&a->refcount, 1);
+ 	list_add_tail(&a->list, &dp->mdbs);
+ 
+ out:
+@@ -235,7 +321,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+-	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
++	a = dsa_port_mdb_find(dp, mdb, &db);
+ 	if (!a) {
+ 		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
+ 		err = -ENOENT;
+@@ -255,6 +341,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 		goto out;
+ 	}
+ 
++	rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node, dsa_mdb_rht_params);
+ 	list_del(&a->list);
+ 	kfree(a);
+ 
+diff --git a/net/dsa/switch.h b/net/dsa/switch.h
+index 5362ee9bf..b5a2f9003 100644
+--- a/net/dsa/switch.h
++++ b/net/dsa/switch.h
+@@ -115,6 +115,8 @@ struct dsa_notifier_conduit_state_info {
+ struct dsa_vlan *dsa_vlan_find(struct list_head *vlan_list,
+ 			       const struct switchdev_obj_port_vlan *vlan);
+ 
++int dsa_port_mdb_ht_init(struct dsa_port *dp);
++
+ int dsa_tree_notify(struct dsa_switch_tree *dst, unsigned long e, void *v);
+ int dsa_broadcast(unsigned long e, void *v);
+ 
 
----
-base-commit: 9b5851b2827ebc361426082874a1d274aa989799
-change-id: 20261227-mdb-del-replay-15b8ccfa2621
-
-Best regards,
---  
-Anatoliy Oleinikov <admin@wizle.tech>
+-- 
+2.47.3
 
 
