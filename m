@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217683;
-	b=qOQtHOjp5IJ7h2f74dx1JWnb7Y1lxfN2KzARaOABUPzCGAIjfmsfsaUQLH3E6yveJKS0
-	 QBfEb/qLeKaMEAQiEILRuqQytgEwrHWIuucPmbtZWA6L0xBp5USZWB1AJ8AhRBZa+Lidg
-	 eVK7V+wEuPi63HsSbmHddv6c+O/Dks269yn3C7K+19hDhbqXSWoxgTCA96k6q3SW22bLg
-	 iCSPzq6a4S0TIoffS+/M/8nE/Qp6Yio9NekF2rxq0vej0iidDYmzuee4i8k+YEOBiPBPe
-	 zohGKKSX4BkAAw+OBllyWyeBTVVhgzLiqokfGLHIK+qhFaHevsb3J+oJ4GiUaTylcRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-	b=euN9pl/O/OiK06edlN779tUTaKhErZ4dj+Zez3FN6+45PjvzfrivqfjjYwkjd2bhiOq3
-	 PAaoRrffZPlFoCBt8CZJQfJMTEVy9UKegm+kwiHyOWdKSJp0vAkZoQIpnZfzxYezZNOYw
-	 kit8Pct0D1dZ67DYkxqu2sl0JluNGRCwJ2mex2HSXjP8S2rSXmKY8l6PhXmAVxccHLkih
-	 fYUUwBXrxiwLxTDwULnROGLx8I0O9fDW1wcEjhq1OpLcjjvjWlprkCyu1y45/PGssJ0qn
-	 jINKEHORMYCAlc0n9O4sOe1iuWVYpJUfZwB5W3HoYXK7/B0frLFcjAM3iPrwfBRIcMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ByjnZQSz;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798366237;
+	b=fbxA0TrTa1IFzKx+qriWevgK4uERv6XxVtWBHVb3r2B9SZ6mMlhLjPd9/oZtfODvQmyn
+	 eqoKHD68+qjuxj5iDzXzvgX9P1Lw7pcOov1+ilgscQsxul5hPG03V9jv+Z+omiC14FKZF
+	 bdPmyKgBRy3Bu8jD0zN+mdghny1J6r7mXxK+jo9PBtKOibGSpxqAd47bn89jTkuVAThUJ
+	 By6TLZF5I57mTUfJDNsY+AIjHfNPiWtFaWceRCGJ6EdpwbRJZS+8bF3kGLkeiC/OMxTtR
+	 gKuOVS3A4lw4fvph9+/W6v8+cqVFWknyEEBnczqmyrVhvkR2Hv7sth9NM7WpKgdrKxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366237;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	b=nP1MWreTBZQU0a3beLtrGgGpTZanPKhWSf+kR8e6DUIKf8zad9rNVhZ6aqJpn0/1uhkr
+	 TF1r5oFe3amJT5SI2wyq48aNFfIsvJk/lEVKFoJKeJWDWPg8DbGo4jXslvlvmA7LRVx2A
+	 UkFFQN2xlMAe14G2pOwL8rV54m+nKl2wJ+5dYLYvO7JR+0f2Rmt32Q7+ks1IVEsPMbsyq
+	 rmWy3JCrXNF1biKA8Hz9irpyzNA68eFF0wuPLTlSISNkxx7vbMvDbnX9DBuyVvoPOBc+d
+	 R9bJkTeZZcienof8u52f7QDZFc5IzxXqhyXc1zw4Wsdtnlv9tlTxVs/1mPNckObxjqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B09606A31A;
+	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798366236;
+	b=n848d3a1NlrpcTOJJjK8+15707/MmEgG38GM6MPyLPLRph7U8cc2z6RbkDS8JPoL7n1C
+	 AHkdVzvSiIisacwlbhfAKzB3gYlBASF10z1NwrzsnZ+/30cmztKzpq3Ic15KKiXzNXKUA
+	 SIJzG0PFanoZ7Llm5hhzt/vJMWEydncJGySFyWk5aW9Nn3+VSsxO2hvzI1EHa0hV/OiRF
+	 +pDNKldOzXBL4I+rLbxbfUpBS7vPevhvDmGkQLMcAebV3pDMmp64EuSwC8PJs17ter3bL
+	 WcjBOqWBWEnfDGXrgzNEZe3ODorAHWSX2dpZnKAVQEpK7X4KPNITc99BubQdYrHCKsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798366236;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	b=Rg92iwWJN4lBeGJP5U8PMDovgtEvl2WpVR/1pOy/rvInuvR9I9BsKFh3zRWTMP0013f4
+	 KsLO1u2Wfte9feyHd8RqAJs/pYfbN5rHX4IPNrWQszYMDm+1VAkt1L86GOGSWDZ3otcZg
+	 OM0rzm11Jc/6qNwbaDoCwZ6dB48aVqnilcKwlGc9pZxfGzS3c8q1Uh1/A4BKcf9f+kE73
+	 C388Yq6/U1PtyqV0/GHXIeXMwtIr0XwZXVeFsW+oxqeWVShPHEXd3MqJfGHHSYruDasfp
+	 rFDL8JppI8oKcFaBRuzH8JuLG7n7YqsNlDTmKrU9Rbp4EwLgNxpRpiw/FO0KH0FeKPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444A5606A321
-	for <bridge@lists.linux.dev>; Fri, 25 Dec 2026 16:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444A5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ByjnZQSz
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9547fb7cacbso756771585a.0
-        for <bridge@lists.linux.dev>; Fri, 25 Dec 2026 08:54:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798217681; x=1798822481; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-        b=ByjnZQSzJdTkFujDqVAvaJKY9qNhaadHzBf2RfVjSgj2s6l+cnMpMKOL2pJ27a5GGI
-         ZWt7CvijHxEXpcZeEtexQjxpTyBXLgGE7C8f8vEUqrX5tn84ULjXglAWW7TZsxOy5jYu
-         umhR7QF4ofZoJaHgL+yYQnRvEO1NEpMO7PTkQaVPMruOqX8340UJiTHF4fopiB+ST1nZ
-         sbZYUm0b9H6xs9Kuw64owwkdHc5YfBqX72ceZwh3GnCR9Kt/3T1rkAl/JHP1dxsH6LIz
-         wEXlBEykG5u18ZoGIZsYyZVsAEncc+TtuwExJWKu+SghH82afM0dLuW6zHj6WLSwO/5q
-         6QiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217681; x=1798822481;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-        b=DNVdP9UFZHI4mBxXvCKUR4Wx4Jb3yK/A/AQRUAIDgfNFaSQXDQQR+2q7GVlts7oT8K
-         3WhqQcTFf5AL0gs2L/td/1mjjoa0k3uFpZdlCz1wdwxULBxyGFvA79xDYaQ4xdOwquwi
-         fe54xy3Hked5ZOyRLLVeX31fMQwGf9l07E7/ANmRfeUhpY932NMqpmzNfsa9C6oR8Rhy
-         D0rnOgZHLXLL/W7vPNNMaYp82NmSPdjK5UiFWdZriT+KpQN0fy+auwq86W1ZKmPeIrC6
-         l9GOxY1atio4vGwMsgP+OsNOTXnetR0wqqCcifQlppfEijqJb2h/CdVkc1Q4ptnlfjyF
-         ++Bw==
-X-Forwarded-Encrypted: i=1; AL+hErEzDW63P/ykQSIuBrAm/dfi1sco6E1tn0Na7bONJASqsabKP6Fnp8nnae6uPASFgoWnDkemnn0=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGiTLxYkE/yR9TugJPCI/qawWC+U4flV4X8gkGmfuh/0DGt6YOF
-	dIJJHpPRVWRHdCDtse+38N1BzG1FK05mQ5NNhVkmjm8npR9UTZMh4XLFa9edmVSSrhfxXWLJKPa
-	myZFiOmigMQ==
-X-Received: from qknrb10.prod.google.com ([2002:a05:620a:8d0a:b0:94b:302:f222])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:31a2:b0:955:7112:6f6
- with SMTP id af79cd13be357-9562c0009e5mr2190473385a.81.1798217680840; Fri, 25
- Dec 2026 08:54:40 -0800 (PST)
-Date: Fri, 25 Dec 2026 11:54:39 -0500
-In-Reply-To: <20261223212209.39051-1-juanagusnicco@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0CAF61F000D9;
+	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798366236;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HwIBbIYteD7tdWMg2K9dTSG9+xvqEKosOIaTGja6HkZx7C7vg2dedYClHXCbk6HQF
+	 dqL+z7hFvRJZtkPRXMLEMMwh7nKi3qpcKvaHqv5oiSCUyWZZ1Mwoi0qmUt3aPGCcpj
+	 RTYygXc3g3dylxCRyCwbC9xr+8w8HB4Jq0FTKAoxppIFXcDr6W/SpLyc6LXWj/XIdi
+	 XqlDhhWoW+G0Dgyymi8w+Hb7oOS36TAXwM2pKl1wcbc7yzJ9KTKVHodnov16MlfGQC
+	 mP3X+CWSs8slRDC0g9FYN9J4h8eRqhOQ1zHymNXa//djgeGkJlZVQPZanrcS4uwl7H
+	 YL/4iuD+fK+oQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5EDD758031;
+	Sun, 27 Dec 2026 10:10:35 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Sun, 27 Dec 2026 10:10:33 +0000
+Subject: [PATCH net] net: bridge: switchdev: continue MDB deletion replay
+ on error
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -77,75 +82,138 @@ List-Subscribe: <mailto:bridge+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
-Message-ID: <willemb.3230431235903@google.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Pablo Neira Ayuso <pablo@netfilter.org>, 
-	Florian Westphal <fw@strlen.de>, Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>
-Cc: Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-mdb-del-replay-v1-1-b24a991553da@wizle.tech>
+X-B4-Tracking: v=1; b=H4sIABjkMGsC/yWM0QrCMAxFf2Xk2aANOMVfER/SNHORrY52E2Xs3
+ 2318RzOvStkTaYZLs0KSV+W7RkLuF0D0nO8K1ooDHSg1hGdcAwegw6YdBr4g+7ozyIdU0sOymh
+ K2tn7d3iFqDPc/jIv/qEy16uaec6KPnGUvqoS7ke2CNv2BSLjvi2SAAAA
+X-Change-ID: 20261227-mdb-del-replay-15b8ccfa2621
+To: Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798366234; l=3427;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=HBFPqKTqCnROfzJejKqcGXscZRLSvxvYrL7UGI/nQYk=;
+ b=a8A6s/+xcbspAd3b4lCWM+1ha0Sx3opbzxNjg4CO6n+9khkGErYUVZhuxCNBI0xK4iuu5Ykag
+ 8PU8ZgTIvncB2fgOQQq8W8HVYILi/4xBDY/8Di3tRKsEcclwxCalE/A
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-Juan Agustin Niccolini wrote:
-> A packet can carry a route of the other IP family, because code that sets
-> the packet's type does not drop the route it already has.
-> 
-> 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> and ovpn.
-> 
-> I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> user namespace. There are both reads and writes.
-> 
-> Fix this by dropping a route whose family does not match the packet's
-> type. Do it once for every received packet, in __netif_receive_skb_core(),
-> and wherever the type changes on a path that can send the packet without
-> going through there.
-> 
-> Link: https://github.com/agusnicco/very-confused [1]
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-This combines a lot of code in a single fix.
+When a port stops offloading the bridge, br_switchdev_mdb_replay() replays
+the deletion of its port groups and of the host joins to its driver. The
+replay stops at the first deletion that fails, and delivers none if it
+runs out of memory while it collects them. The port leaves all the same,
+as nbp_switchdev_unsync_objs() has no use for the error, so the driver
+keeps every entry after the failed one, and nobody deletes them later. On
+DSA these also hold references on the entries of the CPU port and of the
+DSA links, which then outlive the last member of the group.
 
-Can it be split up, a patch per root cause.
+Stopping makes sense for additions, where the error fails the offload.
+There is nothing to refuse in a deletion, so go on past the ones that
+fail, deliver what was collected before an allocation failed, and return
+the first error at the end.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+---
+This was a part of patch 2 of the mdb-pair series [1]. The other part,
+the replay with multicast snooping disabled, is dropped: Nikolay
+Aleksandrov pointed out that it breaks lan966x and mlxsw.
 
-> @@ -6299,6 +6300,9 @@ another_round:
->  
->  	__this_cpu_inc(softnet_data.processed);
->  
-> +	/* A device may have changed the type of a packet that has a route */
-> +	skb_dst_drop_wrong_family(skb);
-> +
->  	if (static_branch_unlikely(&generic_xdp_needed_key)) {
->  		int ret2;
->  
+[1] https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
+---
+ net/bridge/br_switchdev.c | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-This patch introduces checks in the hot path. It is preferable to detect
-and address issues at the root. I think the patch includes a few of those
-already, such as in OVS.
+diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+index 10f3aea6a..dafde15d3 100644
+--- a/net/bridge/br_switchdev.c
++++ b/net/bridge/br_switchdev.c
+@@ -703,7 +703,7 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 	struct net_bridge *br;
+ 	unsigned long action;
+ 	LIST_HEAD(mdb_list);
+-	int err = 0;
++	int err = 0, ret;
+ 
+ 	ASSERT_RTNL();
+ 
+@@ -740,10 +740,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+ 							 SWITCHDEV_OBJ_ID_HOST_MDB,
+ 							 mp, br_dev);
+-			if (err) {
+-				spin_unlock_bh(&br->multicast_lock);
+-				goto out_free_mdb;
+-			}
++			if (err)
++				goto out_unlock;
+ 		}
+ 
+ 		for (pp = &mp->ports; (p = mlock_dereference(*pp, br)) != NULL;
+@@ -754,23 +752,30 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+ 							 SWITCHDEV_OBJ_ID_PORT_MDB,
+ 							 mp, dev);
+-			if (err) {
+-				spin_unlock_bh(&br->multicast_lock);
+-				goto out_free_mdb;
+-			}
++			if (err)
++				goto out_unlock;
+ 		}
+ 	}
+ 
++out_unlock:
+ 	spin_unlock_bh(&br->multicast_lock);
+ 
++	/* A failed addition fails the replay. A deletion cannot be refused and
++	 * is not retried, so deliver as many of them as possible.
++	 */
++	if (err && adding)
++		goto out_free_mdb;
++
+ 	list_for_each_entry(obj, &mdb_list, list) {
+-		err = br_switchdev_mdb_replay_one(nb, dev,
++		ret = br_switchdev_mdb_replay_one(nb, dev,
+ 						  SWITCHDEV_OBJ_PORT_MDB(obj),
+ 						  action, ctx, extack);
+-		if (err == -EOPNOTSUPP)
+-			err = 0;
+-		if (err)
+-			goto out_free_mdb;
++		if (!ret || ret == -EOPNOTSUPP)
++			continue;
++		if (!err)
++			err = ret;
++		if (adding)
++			break;
+ 	}
+ 
+ out_free_mdb:
 
-Additionally, the current checks only detect type confusion when the L3
-protocol switches between IPv4 and IPv6, which is a subset of the class
-of bugs of stale routes.
+---
+base-commit: 9b5851b2827ebc361426082874a1d274aa989799
+change-id: 20261227-mdb-del-replay-15b8ccfa2621
+
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
+
 
