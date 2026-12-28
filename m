@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458773;
-	b=IM+Lky+uHs5WLpeUE9YK/UaLJ7YRtiCkPwWEydp8/kABdf178xnKLNwrcTsZOdB+12Xt
-	 PFvbyeVaRyPNrljILU0x+QPEttMssmDKhyusMcukJzGaG3j2R8u3f4JODcmiuFHDP2eFM
-	 0yICP8dxMHRJrWdZpoo7Sca7h4doyQ83xF/DVo/aiT2IOUF34KL8StxY1za5Oy3BqD2zR
-	 pfJWBB1OVx7PufEvccs6Ywm81CRMAk0UENNElzmvnHOE5N9k8zNrJ30/AE5kAMcZUgt5L
-	 3is04JKk8bIw1gSLNnEE2SRVQCHEn5nOGtomUYw4RkxljA4wEaAWBt6tgDVJzZQsXIg==
+	t=1798466967;
+	b=crK7+RKhkh7psIg2X1MKWBoUjvntyma2Nh/qzk8ubWHSD7+jAkxw/cG1UuNYe7DDtmij
+	 FszqftsgQKo8fxWp4m0RaJ9rYrfEok1znDEe+deT5PrSZbd50rlpPwucME03/Rw6/2pF+
+	 cj0zsDhYlU8WeoiyMrrDvBmEFit75BN6TCWBx+6lY66pizBd5hBIbsV4xepshe6mQeWqI
+	 xl48YXrHHXi48GIhxK3AyFbUavLVX/tf6yhdnwRjnI77CtFpbdInKaxDHm4foYDRvmCva
+	 1ix0bvey7+fOS0mJROnHgwv4pR30nyoV+454n2uQbGxRR7iGDvwQlFVd3n/xO6d/tHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
-	b=0sGJNPlY/6mwoZhutuYG+Uct8tni32rUiJ+jFoST9c4c8kWU2mU8OANE0fTo6feMzGIQ
-	 okvU10yMt+sckq2VpPOejr4fW5acoJ5LEtYvF+QEO2P475YyIJZ6Evyia4fCPh1E5LoRO
-	 luutO3kHVbZ7g5smYHQpAsL8+hazmgaxAK6dpQa2lnhbKmHSfxNW+oZe9oBTgQlR9GINU
-	 w/t4wRI6iunNW1ajeN7hHIaOCY1UxJwf0v1NNd0y6UShsjKHp6+UM8PeGy0oGFlUPo1Uj
-	 umX7PW2sl6NZYaiArMYbnEDqugPKIzIFoU2i1EBnoTnyzEuC+ncZcJFCNRTW7yTCw5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466967;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nz5g453tLmBEFYwmS4+fgS2DXgnvhZf2KSPegmIr4h8=;
+	b=SCuxeuR5h5twQWxvGKMlAN7OShLxI7Xt42CCWdurwf6wSA7Zs8P39noa4ih4ZD38Qau+
+	 iDxz24oGYxyut2F4q48N+lAn2OnyEYOt2/ApzgXCyRT2M+x7wXTF1hGhEpA2qXkngSSD5
+	 p/hqCG8oh8tHWehAifOwfkubNlEXsWvazXm1KMlHnE7AjsAKcsG81bQE8rLMIWQL3onQZ
+	 VBBbbTzuPw9nBL3fHke/YHmnnyXWWjN7IJaEfwnV6INVRiIL/7t3fccKNV9baOX0V7isx
+	 oDqgOsT+1WHfk4BPWyiXJhlZNLW/uGXdA1DMle8aKFj5WZbbyL9YsiLJrADPgwd1jZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtLsBcJ;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n66e+7Ws;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C969E606A31F
-	for <bridge@lists.linux.dev>; Mon, 28 Dec 2026 11:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C969E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38CD606A31F;
+	Mon, 28 Dec 2026 14:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtLsBcJ
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso3311058a91.2
-        for <bridge@lists.linux.dev>; Mon, 28 Dec 2026 03:52:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458772; x=1799063572; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
-        b=YQtLsBcJgyTzC2vEeMRXCAuUdD6wi+mzZy3xOea7oSLioeD5F4jhOy04TJ06aHbmOV
-         c2xi6qqIBGObdVq5eBGYeaOUsZiLAkK46ISHnhthjqD/fIV/Fsp93USA/QG0ImiRw9ay
-         EeHKzF6a4p3V37MICYBf7sDYW/cFdTNwDy/PGSyNwP7iUuEzhItJXi8UQlaJzqq0iYbR
-         bMaWs3nqB4Y8o4WS2ZI+LLtGEtJbjHd53QEtfeCVBkhCNR+lWjCpLqj3Uvw30P6TT0UV
-         Qm5c56bhFWIQVLAkgZmNAEjo/4s7d/7U2l1hi+3gODLB7Lc5QevyqgnOnUbtooDS3AuR
-         WTLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458772; x=1799063572;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
-        b=vgnqCtyX/0sYeYk+KVNSWp5ZJRyFU8rDVw/aTG2q7P++psZlEKcEsK7qFrEM8NjCfJ
-         MGZvmt6cH1U/L+OA1oei5pfAidCapCtj7RtlslQdio4jZzp/2C2pJfnZT63JXgnIvHYY
-         kOMQSvyCyzxYo+0W+Grwbv7Ou+l96MfoJD7AIlKhLXrv2YQGTw7QDMzThrn8bWOXHb14
-         LItT5B9IaQsbyDxKM5rw5TrOf5I03+TEA4zU2yYeMlXviYCxEmkXVUWuHxePVhQec56b
-         gWYnfTEEbf+7o0QMUpgkiUJ6SqdfYGnq4itnAx7K6sM8FY99qlV+fdFjyx0fbko491xk
-         hXCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPhhNtNSjxqTRhPaeSaCr69OTsa85I4IWt8WPvbotrL7J7GQtMjOuV/+qwkjHvWe5N8uUzvLU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGpTC84deR7dnQ1MAoZUp61+yNaFNEQdIjjQItO7J9nPwrbspAK
-	hRm8sWgExc9UXo8cToHnGkBH/sP9r8ZIZDkKWnUESZ3aB/a5PTIr7Ti2
-X-Gm-Gg: AZFdTZc7MU4+jQgBHuz58sHSbwsxnc3uPz7/TgMxD2kO0yL7ptQJPgeTahzqqvJ38fW
-	DOAygkxO3lPhNvqfHosZHHJ/YPGMB3ZmTCeXpPtMBP8DUpF9oIYumXePHlqvRD679XDW7iupor2
-	2dzOnKeNQ51CncXbHaj1nlwlPtWRH/ECwOJyU6t68Mx+3nlIehN4gxFbP2gRG8JaM1JM0yIRE44
-	s4nbovX088IPokzwRgPVAxNM6tOOIQmZmM5amh1TZJXKKH1qp41XkwEYbaastuI1G5z2x04kS52
-	SIp5ntcdIGcNUEpyD+DojmkBMODZPO+dHtecvBXgQcUZl2Ej34kMRigPWsyrgm6oWpFn0aiDNM/
-	tPECljbarWu1hpmfeSXpJQbNlk7Nxlwj1VIT48sQfF8CP7IuM1OCJYlo2jpmrMWhcF8kmGGwsyV
-	OiztAXPAIkvc9z3gsNdbBSItoOppvrRTYwjZsuIBpUM/kLuP/qcNJ6ZtrW8uCrPoVNmfv2HwzFs
-	V32ay5paKegcRtBwb0mH7J4+Y/oC5GqmNfFBkj1iVYxYl0IT6SkZ7qcJRjhQUP6ZdNXplMFoBmx
-	P7x2NyLeuh1zVGM+1VIjdRCHzZQVFfSPodNXTh9ad42L5CGQ5t/QsjRdi+XZps9ToUe9SL1dXSz
-	WaiMTOrAf/ws=
-X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr11593281a91.59.1798458772078;
-        Mon, 28 Dec 2026 03:52:52 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm19938280a91.15.2026.12.28.03.52.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:52:51 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
-	bridge@lists.linux.dev,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: bridge: drop packets without an Ethernet header
-Date: Mon, 28 Dec 2026 20:52:19 +0900
-Message-ID: <20261228115219.875-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n66e+7Ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854161F000D9;
+	Mon, 28 Dec 2026 14:09:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798466967;
+	bh=nz5g453tLmBEFYwmS4+fgS2DXgnvhZf2KSPegmIr4h8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=n66e+7Wsvj4Z+5kqLU+9+j8mvA8ZrqB3mNaxJpbUax7fwsyR80DKx1cRiCRy9au0T
+	 tHr7PguIINqaB2L+UCcFwdr/Er5ICMlF7R7bgOOHH3qrAJkaMFbJj4CNwJkWyR+jQo
+	 tb+kIqZoGoSpwjUu+iH5mcM7Q2La9kIeJvJO/HaJ0q87FFt7Y0slVgBmRjxP1SCoh7
+	 wH+LUPddEsxXyHBVGQKVA1k8VuSUBrLBH4qCZgc/40tQcA2D313gTbMmLwAChH/CHY
+	 irbqV/jX08iTzF2fZKgvS4GiLMsFrjATAYEXlo4O4q2w35/LrUTjPoFvWvu/YJukKO
+	 FkzbY0KJHFPSA==
+Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
+ link-local frames
+From: netdev-bot+sashiko@kernel.org
+To: karol@lacina.io
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ razor@blackwall.org, idosch@nvidia.com, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, netdev@vger.kernel.org, bridge@lists.linux.dev,
+ coreteam@netfilter.org
+Date: Mon, 28 Dec 2026 14:09:26 +0000
+Message-ID: <179846696604.179043.9312235402430392907@kernel.org>
+In-Reply-To: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -108,79 +65,296 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-act_mirred can redirect packets from a device without link layer header,
-for example an ip6gre tunnel, to the ingress of an Ethernet device. The
-MAC header offset is then the start of the payload. If the Ethernet device
-is a bridge port, the bridge takes the payload for the Ethernet header,
-and doesn't check that it is long enough.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
-The ebtables targets snat, dnat and redirect write to that header. With a
-payload of 8 bytes that ends at skb->end, ebt_snat_tg() writes the last
-four bytes of the new address to struct skb_shared_info. One of them is
-nr_frags, and skb_release_data() then releases whatever is in frags[],
-which is not initialized:
+Critical: 0 · High: 3 · Medium: 3 · Low: 2
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000008
-  RIP: 0010:skb_release_data+0xc8/0x200
-   consume_skb
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   br_dev_queue_push_xmit
-   br_forward_finish
-   __br_forward
-   br_flood
-   br_handle_frame_finish
-   br_handle_frame
-   __netif_receive_skb_core
-   netif_receive_skb
-   tcf_mirred_to_dev
-  Kernel panic - not syncing: Fatal exception in interrupt
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-An unprivileged user can do this in a user and network namespace.
+- [High] The commit message says it is "consistently running both
+  prerouting and input hooks on all non-forwarded link-local frames",…
+- [High] The new is_link_local_ether_addr(h_dest) drops in
+  br_nf_pre_routing() (net/bridge/br_netfilter_hooks.c) also hit link-…
+- [High] The new guards in br_nf_pre_routing()
+  (net/bridge/br_netfilter_hooks.c) test the current destination MAC,…
+- [Medium] The commit message does not disclose that existing firewall
+  rulesets will behave differently.
+- [Medium] The new NF_BR_PRE_ROUTING call in br_handle_frame()
+  (net/bridge/br_input.c) ignores…
+- [Medium] The new NF_BR_PRE_ROUTING nf_hook() call in br_handle_frame()
+  (net/bridge/br_input.c) uses br_handle_local_finish() as its okfn, but…
+- [Low] The commit message describes a user-visible defect in
+  br_handle_frame() and says "This patch fixes the above issue", but it…
+- [Low] The commit message says stolen frames are passed to
+  br_handle_frame_finish "instead of br_handle_async_local_finish".
 
-Drop packets with less than ETH_HLEN bytes between the MAC header and
-skb->data. There can be more, a VLAN device with reorder_hdr off leaves
-the tag there. bpf_redirect() and generic XDP also check for the header.
+--
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64: the
-reproducer does not crash the kernel anymore, and ping still works between
-bridge ports, with snat and dnat rules, and with a VLAN device as port
-that has reorder_hdr off.
+net: bridge: Run prerouting Netfilter hook on link-local frames
 
-Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
+This commit runs the bridge prerouting hook before the input hook for
+link-local frames that br_handle_frame() delivers locally. It also makes
+br_nf_pre_routing() drop IPv4 and IPv6 frames with a link-local destination
+MAC, using a new drop reason, so that br_netfilter does not divert them into
+br_handle_frame_finish().
 
-act_mirred itself can't refuse these packets: redirecting packets without a
-link layer header to an Ethernet device is a normal setup, for example from
-ppp to ifb.
+> Before this patch, arbitrary frames arriving through bridge ports with
+> a link-local destination address would only be processed by the input hook.
+> That contradicts the user documentation for nftables, which unconditionally
+> says that the prerouting hook is called before any routing decision is
+> made.
 
- net/bridge/br_input.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+[Severity: Medium]
+Could the commit message also describe the effect on existing rulesets?
 
-diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index 74f8436dd90..4ec5b150ad0 100644
---- a/net/bridge/br_input.c
-+++ b/net/bridge/br_input.c
-@@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
- 	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
- 		return RX_HANDLER_PASS;
- 
-+	/* act_mirred can redirect packets here from devices without an
-+	 * Ethernet header.
-+	 */
-+	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
-+		goto drop;
-+
- 	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
- 		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
- 		goto drop;
+Until now, bridge prerouting chains never saw locally delivered link-local
+frames handled by the default case in br_handle_frame() in
+net/bridge/br_input.c, such as LACP (01:80:C2:00:00:02) and 802.1X
+(01:80:C2:00:00:03).
+
+With this change, any non-accept verdict from NF_BR_PRE_ROUTING makes
+br_handle_frame() return RX_HANDLER_CONSUMED. A prerouting chain with a
+default-drop policy or an EtherType allowlist would start discarding these
+frames after a kernel upgrade, with no change to the ruleset.
+
+A prerouting queue rule would lose them even when userspace accepts, since
+br_handle_local_finish() frees the reinjected frame.
+
+> This patch fixes the above issue by consistently running both prerouting
+> and input hooks on all non-forwarded link-local frames.
+
+[Severity: Low]
+Should this have a Fixes: tag? The message describes a user-visible defect in
+br_handle_frame() and says the patch fixes it, but the only trailer is the
+Signed-off-by.
+
+Documentation/process/maintainer-netdev.rst says:
+
+    for fixes the Fixes: tag is required, regardless of the tree
+
+The message also doesn't say how long the behaviour has existed or whether a
+backport is wanted. If this is intended as a behavioural change instead, could
+the message present it that way?
+
+> Running the prerouting hook on link-local frames does introduce a bit of
+> complexity though, because when br_netfilter is enabled, the frame may be
+> stolen by br_nf_pre_routing, which will later pass it down to
+> br_handle_frame_finish instead of br_handle_async_local_finish. But that
+
+[Severity: Low]
+This isn't a runtime bug, but is br_handle_async_local_finish the intended
+name here? No function with that name exists in the tree.
+
+Both nf_hook() calls in br_handle_frame() pass br_handle_local_finish() from
+net/bridge/br_input.c as the okfn.
+
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd905e..5706ead376b33 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+
+[ ... ]
+
+> @@ -432,7 +432,10 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+>  		 * On 1 the frame is passed on here. The okfn() only runs if a
+>  		 * queued frame is reinjected later, and must consume it then.
+>  		 */
+> -		if (nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+> +		if (nf_hook(NFPROTO_BRIDGE, NF_BR_PRE_ROUTING,
+
+[Severity: High]
+Do all non-forwarded link-local frames reach this call? The commit message
+says both hooks now run consistently on all of them, but two addresses still
+return from inside the switch in br_handle_frame(), before either hook:
+
+	case 0x00:	/* Bridge Group Address */
+		...
+		*pskb = skb;
+		__br_handle_local_finish(skb);
+		return RX_HANDLER_PASS;
+	...
+	case 0x0E:	/* 802.1AB LLDP */
+		...
+		*pskb = skb;
+		__br_handle_local_finish(skb);
+		return RX_HANDLER_PASS;
+
+This applies to 01:80:C2:00:00:00 when STP is enabled and bit 0 is not in the
+forward mask, and to 01:80:C2:00:00:0E when bit 14 is not in the forward mask.
+
+Neither branch checks the EtherType. Can an adjacent sender put any payload,
+including IPv4 or IPv6, behind these addresses and avoid every bridge
+prerouting and input rule? The source MAC can still be learned into the FDB,
+and the frame is still delivered on the port.
+
+The early returns predate this patch and were deliberate. Commit 56fae404fb2c
+says no LOCAL_IN hook will be called for the Bridge Group Address, and commit
+baedbe55884c says netfilter will never receive LLDP packets coming through a
+bridge port.
+
+If that exemption is meant to stay, could the commit message say so?
+Otherwise, should these two cases also go through the hooks?
+
+> +			    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+> +			    br_handle_local_finish) == 1 &&
+
+[Severity: Medium]
+Is br_handle_local_finish() the right okfn for the prerouting hook? It is
+terminal, so an accepted frame never continues to NF_BR_LOCAL_IN:
+
+net/bridge/br_input.c:br_handle_local_finish() {
+	__br_handle_local_finish(skb);
+	kfree_skb(skb);
+
+	return 0;
+}
+
+If a bridge prerouting rule queues a non-forwarded link-local frame to
+userspace and userspace returns NF_ACCEPT, the sequence looks like this:
+
+nf_reinject()
+  remaining NF_BR_PRE_ROUTING hooks
+  entry->state.okfn() -> br_handle_local_finish()
+    __br_handle_local_finish()    source MAC may be learned
+    kfree_skb()                   accepted frame is freed
+
+The frame is lost without reaching the port's protocol handlers, and its
+source MAC can be learned although the input rules never evaluated it.
+
+Frames queued at NF_BR_LOCAL_IN were already lost this way, as commit
+98382d41f92f notes. This patch extends the loss to prerouting queue rules,
+which did not affect frames such as LACP and 802.1X before.
+
+[Severity: Medium]
+What happens here when a prerouting hook sets br_netfilter_broute? Both
+ebt_broute() and the nft "meta broute set 1" statement ask for the frame to be
+routed instead of bridged by setting this flag while the hook returns
+NF_ACCEPT.
+
+The existing dispatcher for this hook, nf_hook_bridge_pre(), checks the flag
+after every accept:
+
+	case NF_ACCEPT:
+		if (BR_INPUT_SKB_CB(skb)->br_netfilter_broute) {
+			*pskb = skb;
+			return RX_HANDLER_PASS;
+		}
+		break;
+
+The plain nf_hook() call cannot see the flag, and br_handle_frame() does not
+check it afterwards. A brouted link-local frame would still run the remaining
+prerouting hooks and NF_BR_LOCAL_IN, any of which may drop it, and its source
+MAC can be learned into the bridge FDB.
+
+If it is an IP frame and br_netfilter is active, wouldn't the new check in
+br_nf_pre_routing() drop the frame that the broute rule asked to route?
+
+> +		    nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+>  			    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+>  			    br_handle_local_finish) == 1) {
+>  			*pskb = skb;
+> diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
+> index e15355ff215a7..9b44b821bc4a5 100644
+> --- a/net/bridge/br_netfilter_hooks.c
+> +++ b/net/bridge/br_netfilter_hooks.c
+> @@ -510,6 +510,9 @@ static unsigned int br_nf_pre_routing(void *priv,
+>  			return NF_DROP_REASON(skb, SKB_DROP_REASON_IPV6DISABLED, 0);
+>  		}
+>  
+> +		if (is_link_local_ether_addr(eth_hdr(skb)->h_dest))
+> +			return NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0);
+> +
+
+[Severity: High]
+Can this check in br_nf_pre_routing(), and the matching IPv4 one below, also
+drop link-local frames that the bridge is configured to forward?
+
+In br_handle_frame(), a matching bit in the bridge or per-port group_fwd_mask
+takes the forward path, as does 01:80:C2:00:00:00 with STP disabled:
+
+	fwd_mask |= p->br->group_fwd_mask;
+	if (fwd_mask & (1u << dest[5]))
+		goto forward;
+
+That path runs the same hook list:
+
+br_handle_frame()
+  goto forward
+  nf_hook_bridge_pre()
+    br_nf_pre_routing()
+      NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0)
+
+With br_netfilter loaded and call_iptables or call_ip6tables enabled (both
+default to 1), an IPv4 or IPv6 frame on this path is now freed. Before this
+patch it continued to br_handle_frame_finish() and was forwarded.
+
+This seems to contradict the documented meaning of IFLA_BR_GROUP_FWD_MASK,
+IFLA_BRPORT_GROUP_FWD_MASK and the sysfs group_fwd_mask attribute, none of
+which mention an exception for IP payloads.
+
+The drop is only needed for frames on the non-forwarded local path. Should
+the check test the path chosen by br_handle_frame() instead of the
+destination MAC?
+
+>  		nf_bridge_pull_encap_header_rcsum(skb);
+>  		return br_nf_pre_routing_ipv6(priv, skb, state);
+>  	}
+> @@ -521,6 +524,9 @@ static unsigned int br_nf_pre_routing(void *priv,
+>  	    !is_pppoe_ip(skb, state->net))
+>  		return NF_ACCEPT;
+>  
+> +	if (is_link_local_ether_addr(eth_hdr(skb)->h_dest))
+> +		return NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0);
+> +
+
+[Severity: High]
+Can an earlier prerouting hook that rewrites h_dest defeat this check and the
+IPv6 one above? They read the current destination MAC, not the path that
+br_handle_frame() already chose.
+
+The ebtables nat PREROUTING hook runs at priority -300, before
+br_nf_pre_routing() at 0, and both ebt_dnat_tg() and ebt_redirect_tg()
+overwrite h_dest.
+
+For an IP frame to 01:80:C2:00:00:03 with call_iptables or call_ip6tables
+enabled and a matching dnat or redirect rule, this appears possible (IPv4
+shown):
+
+br_handle_frame()                 link-local branch, p->state not checked
+  nf_hook(NF_BR_PRE_ROUTING)
+    ebt_dnat_tg()                 rewrites h_dest
+    br_nf_pre_routing()           check no longer matches, frame stolen
+      br_nf_pre_routing_finish()
+        br_handle_frame_finish()
+
+In the non-MST case, br_handle_frame_finish() itself rejects only
+BR_STATE_DISABLED and BR_STATE_LEARNING. The other states are normally
+filtered under the forward label in br_handle_frame(), which this branch never
+reaches.
+
+With VLAN filtering off, could a frame received on a port in
+BR_STATE_BLOCKING or BR_STATE_LISTENING then be forwarded, flooded or passed
+up?
+
+There is a second effect for frames that br_netfilter does not steal, such as
+non-IP frames. br_handle_frame() never re-reads h_dest after the hook, so the
+rewrite has no effect on the forwarding decision and the frame is still
+delivered locally on the port.
+
+Before this patch these frames never entered NF_BR_PRE_ROUTING, so both
+outcomes are new. Could the check follow the path decision instead, for
+example through a flag in br_input_skb_cb? The handling of rewritten
+destinations on the local path would also need to be defined.
+
+>  	nf_bridge_pull_encap_header_rcsum(skb);
+>  
+>  	if (br_validate_ipv4(state->net, skb))
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/d19f5b56-6545-4b7f-a74c-01493598287c%40lacina.io
