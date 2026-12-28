@@ -1,74 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798413109;
-	b=sAiHyW2AnBHmItihwwBbP6Vz/2gsagYntmGce7kTmgvKQGFc/0h1Kdl1uu5DQDHnPfaC
-	 bUdbvclWZNVsbA7+3VJuNVVRUCqo2nqX1c2JqTVWbSgAra8fmo9jn4XeqsyrdF9CuGZdS
-	 abuGJ9GL74tT4fCS9nCxn6dnlgeDwrB50iP6LSMYJleK2s+q5mLQSdf8RMVCHTcv+DyTp
-	 ieYJ84NIkx76nDhBTc8QC2jaA3Dv38xHVOSeuQv3er3RGiQZTE5jQxpBgmCAAMZkIrQnV
-	 PkYBxVxLoBsASQxPOY0xY1Bpt5F1u/Ag5p+ADSR1kzKhHHgazmD1t4MMn1iZaIVc93A==
+	t=1798458773;
+	b=IM+Lky+uHs5WLpeUE9YK/UaLJ7YRtiCkPwWEydp8/kABdf178xnKLNwrcTsZOdB+12Xt
+	 PFvbyeVaRyPNrljILU0x+QPEttMssmDKhyusMcukJzGaG3j2R8u3f4JODcmiuFHDP2eFM
+	 0yICP8dxMHRJrWdZpoo7Sca7h4doyQ83xF/DVo/aiT2IOUF34KL8StxY1za5Oy3BqD2zR
+	 pfJWBB1OVx7PufEvccs6Ywm81CRMAk0UENNElzmvnHOE5N9k8zNrJ30/AE5kAMcZUgt5L
+	 3is04JKk8bIw1gSLNnEE2SRVQCHEn5nOGtomUYw4RkxljA4wEaAWBt6tgDVJzZQsXIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-	b=z84QHdcLCEbJpEqONvrqfBsYWRhG+i+aJJTAWIIWK97UqhBcAncOp7dEjQAKd9UunMmD
-	 UBsJp59bcLZeXOKRYnYZkIwtSJ5ATPiA06JibEMKpIE27ulwnbbBP5w7r/LQaoHRTYVCR
-	 Vm8fEv7JPySj+EXbuPrD5/dAmnesoXYowS7f9wTHnMffWHG9eHcNX9y78ZMrRxfobNHBA
-	 0VJFkwqskVgmQASv4ksdI3aiZ+TF6Eywudi7zzY0PHgTkBaU9VFPjVD/pwh30X1sa7T9k
-	 ncIdrwGxl5ncSPC1ilgklpUbowRAzzNSUmnhINANr2NTgR2N92dskUpw70XV+anCwRw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+	b=0sGJNPlY/6mwoZhutuYG+Uct8tni32rUiJ+jFoST9c4c8kWU2mU8OANE0fTo6feMzGIQ
+	 okvU10yMt+sckq2VpPOejr4fW5acoJ5LEtYvF+QEO2P475YyIJZ6Evyia4fCPh1E5LoRO
+	 luutO3kHVbZ7g5smYHQpAsL8+hazmgaxAK6dpQa2lnhbKmHSfxNW+oZe9oBTgQlR9GINU
+	 w/t4wRI6iunNW1ajeN7hHIaOCY1UxJwf0v1NNd0y6UShsjKHp6+UM8PeGy0oGFlUPo1Uj
+	 umX7PW2sl6NZYaiArMYbnEDqugPKIzIFoU2i1EBnoTnyzEuC+ncZcJFCNRTW7yTCw5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A8TbIo0V;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtLsBcJ;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2355606A31F
-	for <bridge@lists.linux.dev>; Sun, 27 Dec 2026 23:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2355606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C969E606A31F
+	for <bridge@lists.linux.dev>; Mon, 28 Dec 2026 11:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C969E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A8TbIo0V
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95302c86b9aso872864985a.1
-        for <bridge@lists.linux.dev>; Sun, 27 Dec 2026 15:11:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtLsBcJ
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso3311058a91.2
+        for <bridge@lists.linux.dev>; Mon, 28 Dec 2026 03:52:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798413108; x=1799017908; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-        b=A8TbIo0VBDO2Lu8m2X26gYmuLyS8M3v0tL1Pp9EcWLLkqofXb/XOXInxMcA2ViV5gj
-         8/U0+V7f23FElI//PO36cjFVjjfFxnCm1dM00bpzeMjNgCXSiuKFwaw2GECG3ReG69P7
-         xsepN7yjU71tCVXTfKiOf+QcZLFIf6V5dBZuItG6fspzfe++noSNtVYFKRGp1BSQLkuQ
-         y6OgSypeami//AtqKEwblvFiLWfJ1I7S43XSWnvMchrWHJw3PDH2cW/ZFE2sAE7CY0VN
-         Tm9vJPZqKxgJ6ItB6P0haVmUyX6rmn84X9aMVV7VSVPHsEVQEcxdod4HQvpq50wCgwyY
-         BEyg==
+        d=gmail.com; s=20260707; t=1798458772; x=1799063572; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+        b=YQtLsBcJgyTzC2vEeMRXCAuUdD6wi+mzZy3xOea7oSLioeD5F4jhOy04TJ06aHbmOV
+         c2xi6qqIBGObdVq5eBGYeaOUsZiLAkK46ISHnhthjqD/fIV/Fsp93USA/QG0ImiRw9ay
+         EeHKzF6a4p3V37MICYBf7sDYW/cFdTNwDy/PGSyNwP7iUuEzhItJXi8UQlaJzqq0iYbR
+         bMaWs3nqB4Y8o4WS2ZI+LLtGEtJbjHd53QEtfeCVBkhCNR+lWjCpLqj3Uvw30P6TT0UV
+         Qm5c56bhFWIQVLAkgZmNAEjo/4s7d/7U2l1hi+3gODLB7Lc5QevyqgnOnUbtooDS3AuR
+         WTLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798413108; x=1799017908;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798458772; x=1799063572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-        b=WNM60mNwAZLa6/CIxODU8wCJ89WL7W1k3ryJ5UB/QykyRhveEQBIFBTWLbh8ig05MG
-         Ih3TwrThEYsrv203tMP8d2i/DS5dicg+aT4zQzsIiVG8gPdfhyy6HuNaJ5qAMeHvK6uQ
-         nZAXtdrpfLdUvtU2QsmpiRWTpi/pi8pNFxnwTWmJYm0EtoP38yGqrdKwxsCSU6DDOIIt
-         h9GQc6Lg/U8cG2J756LLxUmnwTmCJvVNTHv3ZY+RQSx9DsSSECFxvb4AZJTjXh1QeM9U
-         EHeGXQP2QJU8xNRwT9YYFKSVQh9JrgoYHNPK5KHA+ZCwsHwuSUes/GZnRUPSKRKdonyW
-         HBpw==
-X-Forwarded-Encrypted: i=1; AL+hErEH77xAqxBGRkih3RakCAk7Sy0ObwF/EG0EXhgKuElWXkAbtXkYijRaTge+SB28/T1+vBySMok=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF2Q0Xk5bfXbmURrgH0DjN25OqyWftrOqlrjPgzTpj9hcqxkOgI
-	mMJoj8R7U46q5om7WiCxQpRkZ8Am82fp2dBM+AZJGqrtvTEI2zvWtPI5epvee0j1CJBP4ZmhZ8W
-	RiFXwwoXOGg==
-X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1788:b0:94d:6c7c:f990
- with SMTP id af79cd13be357-9562b3666c6mr3397668685a.27.1798413107419; Sun, 27
- Dec 2026 15:11:47 -0800 (PST)
-Date: Sun, 27 Dec 2026 18:11:46 -0500
-In-Reply-To: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
+        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+        b=vgnqCtyX/0sYeYk+KVNSWp5ZJRyFU8rDVw/aTG2q7P++psZlEKcEsK7qFrEM8NjCfJ
+         MGZvmt6cH1U/L+OA1oei5pfAidCapCtj7RtlslQdio4jZzp/2C2pJfnZT63JXgnIvHYY
+         kOMQSvyCyzxYo+0W+Grwbv7Ou+l96MfoJD7AIlKhLXrv2YQGTw7QDMzThrn8bWOXHb14
+         LItT5B9IaQsbyDxKM5rw5TrOf5I03+TEA4zU2yYeMlXviYCxEmkXVUWuHxePVhQec56b
+         gWYnfTEEbf+7o0QMUpgkiUJ6SqdfYGnq4itnAx7K6sM8FY99qlV+fdFjyx0fbko491xk
+         hXCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHPhhNtNSjxqTRhPaeSaCr69OTsa85I4IWt8WPvbotrL7J7GQtMjOuV/+qwkjHvWe5N8uUzvLU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGpTC84deR7dnQ1MAoZUp61+yNaFNEQdIjjQItO7J9nPwrbspAK
+	hRm8sWgExc9UXo8cToHnGkBH/sP9r8ZIZDkKWnUESZ3aB/a5PTIr7Ti2
+X-Gm-Gg: AZFdTZc7MU4+jQgBHuz58sHSbwsxnc3uPz7/TgMxD2kO0yL7ptQJPgeTahzqqvJ38fW
+	DOAygkxO3lPhNvqfHosZHHJ/YPGMB3ZmTCeXpPtMBP8DUpF9oIYumXePHlqvRD679XDW7iupor2
+	2dzOnKeNQ51CncXbHaj1nlwlPtWRH/ECwOJyU6t68Mx+3nlIehN4gxFbP2gRG8JaM1JM0yIRE44
+	s4nbovX088IPokzwRgPVAxNM6tOOIQmZmM5amh1TZJXKKH1qp41XkwEYbaastuI1G5z2x04kS52
+	SIp5ntcdIGcNUEpyD+DojmkBMODZPO+dHtecvBXgQcUZl2Ej34kMRigPWsyrgm6oWpFn0aiDNM/
+	tPECljbarWu1hpmfeSXpJQbNlk7Nxlwj1VIT48sQfF8CP7IuM1OCJYlo2jpmrMWhcF8kmGGwsyV
+	OiztAXPAIkvc9z3gsNdbBSItoOppvrRTYwjZsuIBpUM/kLuP/qcNJ6ZtrW8uCrPoVNmfv2HwzFs
+	V32ay5paKegcRtBwb0mH7J4+Y/oC5GqmNfFBkj1iVYxYl0IT6SkZ7qcJRjhQUP6ZdNXplMFoBmx
+	P7x2NyLeuh1zVGM+1VIjdRCHzZQVFfSPodNXTh9ad42L5CGQ5t/QsjRdi+XZps9ToUe9SL1dXSz
+	WaiMTOrAf/ws=
+X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr11593281a91.59.1798458772078;
+        Mon, 28 Dec 2026 03:52:52 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm19938280a91.15.2026.12.28.03.52.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:52:51 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: bridge: drop packets without an Ethernet header
+Date: Mon, 28 Dec 2026 20:52:19 +0900
+Message-ID: <20261228115219.875-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -77,137 +107,80 @@ List-Subscribe: <mailto:bridge+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
- <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
-Message-ID: <willemb.2ff2257b5b6f8@google.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Juan Agustin Niccolini wrote:
-> Willem de Bruijn wrote:
-> >
-> > Juan Agustin Niccolini wrote:
-> > > A packet can carry a route of the other IP family, because code that sets
-> > > the packet's type does not drop the route it already has.
-> > >
-> > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > > and ovpn.
-> > >
-> > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > > user namespace. There are both reads and writes.
-> > >
-> > > Fix this by dropping a route whose family does not match the packet's
-> > > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > > and wherever the type changes on a path that can send the packet without
-> > > going through there.
-> > >
-> > > Link: https://github.com/agusnicco/very-confused [1]
-> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> >
-> > This combines a lot of code in a single fix.
-> >
-> > Can it be split up, a patch per root cause.
-> >
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> >
-> > > @@ -6299,6 +6300,9 @@ another_round:
-> > >
-> > >       __this_cpu_inc(softnet_data.processed);
-> > >
-> > > +     /* A device may have changed the type of a packet that has a route */
-> > > +     skb_dst_drop_wrong_family(skb);
-> > > +
-> > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> > >               int ret2;
-> > >
-> >
-> > This patch introduces checks in the hot path. It is preferable to detect
-> > and address issues at the root. I think the patch includes a few of those
-> > already, such as in OVS.
-> 
-> I don't think the same mistake in 14 different subsystems has 14
-> different root causes. The root cause fits in one sentence, it is in
-> the commit message. It looks like one flaw with no clean fix to me.
+act_mirred can redirect packets from a device without link layer header,
+for example an ip6gre tunnel, to the ingress of an Ethernet device. The
+MAC header offset is then the start of the payload. If the Ethernet device
+is a bridge port, the bridge takes the payload for the Ethernet header,
+and doesn't check that it is long enough.
 
-There are a discrete number of causes of a previously correct
-skb_dst becoming stale
+The ebtables targets snat, dnat and redirect write to that header. With a
+payload of 8 bytes that ends at skb->end, ebt_snat_tg() writes the last
+four bytes of the new address to struct skb_shared_info. One of them is
+nr_frags, and skb_release_data() then releases whatever is in frags[],
+which is not initialized:
 
-- tunnel devices that decap but fail to drop the cached route
-- TC actions that rewrite
-- BPF programs that do the same
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  RIP: 0010:skb_release_data+0xc8/0x200
+   consume_skb
+   dummy_xmit
+   dev_hard_start_xmit
+   __dev_queue_xmit
+   br_dev_queue_push_xmit
+   br_forward_finish
+   __br_forward
+   br_flood
+   br_handle_frame_finish
+   br_handle_frame
+   __netif_receive_skb_core
+   netif_receive_skb
+   tcf_mirred_to_dev
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-These should drop the cached dst. The skb->protocol no longer
-matching is a strong hint.
+An unprivileged user can do this in a user and network namespace.
 
-The exact number and locations of these possible spots is indeed
-hard to establish.
+Drop packets with less than ETH_HLEN bytes between the MAC header and
+skb->data. There can be more, a VLAN device with reorder_hdr off leaves
+the tag there. bpf_redirect() and generic XDP also check for the header.
 
-But we try very hard to avoid adding tests in the main hot path
-like __netif_receive_skb_core, adding cost to every packet, for
-such extremely rare edge cases.
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+reproducer does not crash the kernel anymore, and ping still works between
+bridge ports, with snat and dnat rules, and with a VLAN device as port
+that has reorder_hdr off.
 
-One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
-For instance in a DEBUG_NET_WARN_ON_ONCE.
+Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The reproducer is not posted here, I send it to the maintainers separately.
 
-Or instead where these structs are being cast, e.g.,
+act_mirred itself can't refuse these packets: redirecting packets without a
+link layer header to an Ethernet device is a normal setup, for example from
+ppp to ifb.
 
-    #ifdef CONFIG_DEBUG_NET
-    #define dst_rtable(_ptr) ({                        \
-        const struct dst_entry *__d = (_ptr);                \
-        DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
-                       __d->ops->family != AF_INET);        \
-        container_of_const(_ptr, struct rtable, dst);            \
-    })
-    #else
-    #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
-    #endif
+ net/bridge/br_input.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-> Also, is the code diff really that big? It adds a new function and
-> puts it in a bunch of places. It does touch a hot path but it is only
-> 4 extra instructions on the common case, and I tested L1 or L2 cache
-> hit rate to be 99.9%. It is not the most elegant, that's for sure.
-
-It's less the size than the precedence of adding a branch to the hot
-path for a rare edge case. That is death by a thousand cuts. We've been
-here before and usually can find a way to avoid it.
-
-> A serious option I have been thinking of is to add some quick and
-> dirty padding to rtable so it is the same size of rt6_info. This would
-> reduce the impact of most of these into a crash at most. I have been
-> finding these type confusions all around.
-
-Interesting. Yes everything I wrote above is only _detection_.
-
-> > Additionally, the current checks only detect type confusion when the L3
-> > protocol switches between IPv4 and IPv6, which is a subset of the class
-> > of bugs of stale routes.
-> 
-> True
-> 
-> Let me know your thoughts.
-
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd90..4ec5b150ad0 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+ 	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
+ 		return RX_HANDLER_PASS;
+ 
++	/* act_mirred can redirect packets here from devices without an
++	 * Ethernet header.
++	 */
++	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
++		goto drop;
++
+ 	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
+ 		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
+ 		goto drop;
+-- 
+2.43.0
 
