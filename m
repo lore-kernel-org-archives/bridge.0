@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.26
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798517788;
-	b=U4fHwcI4OY3hqlbf+J/PRnG/f3IZajqgehbQOHlQf6gF2HL6OAbmu/noeVZecVxCcp5A
-	 ZUxC75kjxqSMwqpIoka0wYwhwSdy18T6YPCryyPEtqL8FdCk1s1PpIZl9ILZqXskpkTsC
-	 7GLuYU2YouM0axAegRV7Ro/AL6ubnSsj7M71qu5hpDNgDyBuQ1diUEgjcb8x5yhbMS4qI
-	 z9uD1WVXyJyKyg81qwnwfNkNN7/a35VkCG6RPe9tK0ECSXkN22CAp/Qxxcht6uxs8vFef
-	 6DLLLVO1ZoexgO1dTLXg42EkPOS9aeHToC5LOUQiWzahvoshbkNTHZHqTaXWij8fsvw==
+	t=1798543596;
+	b=RS1WRXZj3MX3nhk641yYPgXJtUvzI+EOZGnn9A7WCxKgYCYULJ72ViimBrTfd8qRmuIU
+	 avXCUu4CIJUpt+IsO+0wKFv/e1GPoknp3Uuf8rIl9uRqp8HK/wC62UBRS9gi1Q3AL3Ig1
+	 D5r9TuT8MWFrt/m/I2wW8X3sSXWUiu3k5ahbLnzNyIWv9OAPthduutzC9I+jxRyWX6+be
+	 AqVskRFo2SVsuI80GIzgOusZR/qxhZ5YYgW3Vz2L9N/G4mjAaUU1O4SZrFFoDoAUtQmru
+	 qudVCs3GmLjKuq/ksliFQ+FelUFUDh1gkLwbsMpTC9XS8v46ymXrc0nvnmb3aAAbWTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-	b=oJAGZBvRw9FE7KE0HEQED9lxT95yr60FnfxT0PzPM1n5Bg8VoR35fgtlX6Gqordr6VdS
-	 8hm58ygPC+/oFQOEet/AxwZ9x+ct1etQ++yThOGf6hz7Q4uPkd6lBNZ1PD20A1SWzuIlL
-	 2hako4SY9oe3SA+cY5WnQ9H111FE6he+j4oKZW+J+HCwO1a2PU/7iZk+ytvNpNbNC/Y/8
-	 FaD3W8MW1aBtUy/P9t+MOvWwejdrw6A50Ay1/C3BKVZEtPbDbxA90IDVXEo0e7BfHHFtF
-	 s68hKcvAksDcBPWaTZYmRfM/D0ZbVZCFu5EfkxIb8qovAUfRoQ4XPMmT/oeI4HH/Y1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543596;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+	b=ypK6AP2Ade2rrlepN4w3jc2x3vxrh70R0tO/jTk+2Klb7aHAlCG72tSkBou9wGyKF5dK
+	 V8v9u4727pqPIQkW5RzzgF4JEmVF/oTNqeXJs2iTMl64Z7/3x3PgegegfPne1EdNDc2CA
+	 HxZSQQsr3IGsXSCl5QoMmW7ayQxnYK2q76OPWFi5Lg64k1iva+OstcKKRtJoC4xRxJmT0
+	 1qdAcV3+XzmseHTwVzR40+vQkN3NUKjMjY2J/KMNgKqqJe9q6TgTI18xNKISK1sgJu/fe
+	 OtGVu+AZbDQdflVnhz9JOvqVO7d+8ctefsNfxeve2XEb2JWL8g2BwT06ENzR9px2DxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VzTJabeS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="m44a73g/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.26
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012026.outbound.protection.outlook.com [40.93.195.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A43606A330
-	for <bridge@lists.linux.dev>; Tue, 29 Dec 2026 04:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A43606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEA4606A330
+	for <bridge@lists.linux.dev>; Tue, 29 Dec 2026 11:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECEA4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VzTJabeS
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so8250102a12.2
-        for <bridge@lists.linux.dev>; Mon, 28 Dec 2026 20:16:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798517786; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kTptOH5300UAag62bK3pHOJNnmDoyKSbNYpOq63s1LDThMU53T9BU0hU/2zugbFnyq
-         gLzpVpb7V1K7u0jXavBegXsvv2ofLp4jx7ugIvK+ZTKwnX+AN8Ma2Ath/qWAUh78odzK
-         GyuFZ4jGE+0uFT3qPOrlhI+VkCct4rXq0XzODHzXD7uvvhaRkY10UotY6X1Alk4e9VzD
-         HmduBluRVmxivVwg5/GDXKkKDHNEw0kKiswfxMZkij8vXXbnlNx9BscKkvfLhQWdQ6NB
-         p7oR/exiEivAU2cPoX7qsjuK+EEWlBg3SS9JcR1Xvp7FMKKCYcoSZEHAZeli7LNTVAm2
-         JKFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        fh=TkVWmh0k/dF2VbAW4xKFePdX1MWlDTTO8uuqwRrm0Do=;
-        b=A99EV55UbTfcbiHDuogsWec2WZathOF7NX6Y7w4h0GjWxyo4CLyimxXX3Q9IIKkHIj
-         DTcnub/ZvXPsHCRgP29k+P4AjVla9f7XkECpRI2qb2JTV3RggMhn8Nafw0i2xvA5RIL+
-         7CNTQZEwoumQ+gosmgMq74svh9TuZJMtvz7eBW1hPkDtyN4s8T531YII1cg9FjO6l6Qo
-         cXsVEfkAr5qpshLherrDD7pJ1xDXt0pJJvajWFQc8MuOCAHMi57SCQE41yU91YjcEkoD
-         EAtli0VcVNsTmGvPrZ+vvvoL76u4C1d0HpPj/d3e1tpaib+MB/uQ0faKYs6vuHWSWW3q
-         CfCQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517786; x=1799122586; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=VzTJabeS4rt8YiNvkoiTpHNRgoYuMfPJjNWdf3omgW5GH0Fm/IXvw/L7K9SZORBwI9
-         0xdu+inF+a/flhGCxNawfQ55JLFjjMwyCnk8zbMU7T6XlrFhl1hBnOFf+6TR3PG2qafq
-         jBXbhTxk+J6bgdJ+k/XJGWXHKkMS1kzo0dJJd012xiAefGeUBPay6L+AzXPuODRVKouM
-         M0Z3vMJuvzMtmYPV/LnduPJcKLBcZ1+TEOW915xhvJUdCHA7IaG4PWQHGeWzqiqcl065
-         M69O8aMbrqcxE9ibI+viWrfvbvgjVR77D/lE3YFgXE+nHx4VH2KJepcfEj0u53IdQ7Zg
-         EzVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517786; x=1799122586;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=pA/JOM+YyytJZ2IL85utJeCEGtq5big+P1XeAhiHxaKLw0OmMPcGV1ZrUHtNz+agM8
-         eZEhtIZSLpeBZe9BXxObYK0lqTfw6UEMrkieo2EhvTjhsxxfuG/vX5v3i6weFoIVo8q6
-         bDCjwkkIKw2xK/CszO+RfBOzZHs1BFTG9FAoNb9dMZ7KMVlBwd2OHCAJCQGKxAWb6zmr
-         9MY+hAd36lxgXLB05MZtgsDSSfFIW1hfvz4VhFWlZYCePf7jolUFoPz5MHN9McmhTZHi
-         QT0ckPJGv+DsLRaePTdo7qpYi0zH7v1ivAhQvApwcEyHGQut0CoJFtkyK/gEBDKc/tKr
-         B1Rw==
-X-Forwarded-Encrypted: i=1; AL+hErGSPArX9T1oJuFCPeKk6s6AljxKnVq+e4BHS9D6BM5xbjz5GUn7JCb/FSORn7i0J6SAZHjb32Q=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEK45Y8r5VSf3xq91UYo0LDBLX+8UVH85RHqjObvMsPhIWy3isU
-	lH4c9m42clFAhTh5RNzkD1JnYegWJuqDHZvxt7u8vpPTMmP5oPrG+cjqcK5PP5fiMwmBxlJ7M/X
-	Q6enQMyIq0mm8wl1O5VtR8H5TG4F/pCU=
-X-Gm-Gg: AZFdTZfhvPLQvY7N3B9QkrsgcqQ0kKCRRi+/F/70gggUeYWes5W8STH4+XSzM7dpBFp
-	VgEmXYbFtQEf15NXPZwFA2BI8KEndDjsKKN2z9emFRTmD1+gClqcdniwWpqzz4yHl5rhBnzo3lx
-	I+KEtQTvmDNKL9cRp1so4wRXQIwptbqlXlnbxZDbXr35cSt3x6ShgZ+YcIt84KNldb1UjoGphOJ
-	ErpRXFQWlEiHozBJ7R2y62KmeqktJvhCQiJirOJijEkENaKOIhrwFi14j3HSe8yHh12JHjpW98T
-	I5UMDWT4MARt7UgkAYJiHH24t0BdKnMSBtIaTp/PUD4iQZ2XgSWfxiPajePMRxm0s+njgikzC0e
-	hxvivx3emuQWMLkZG9iDfcigJs5irLhVf9j3o0lYPdxZhxLCY817yivZQ8rw=
-X-Received: by 2002:a05:6402:1f06:b0:6d6:bf01:e293 with SMTP id
- 4fb4d7f45d1cf-6d6bf01e600mr6085366a12.37.1798517785806; Mon, 28 Dec 2026
- 20:16:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=m44a73g/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GmYBNG7ZDiLPsL6KovVhSC7QTj/MthvYkh8z3gFEZNPC/MSPqpWxIvnBzUXsVov0dU6G6bRIgnmqhxC31VKe0Z6vpQBNyJ3Hdz4gamIMFuTOtcXqPo+FXauVFlDnOspkYBNVvaF/C/1ooYlfR+0PzXBTy+Yi3WsqwowWlDQFVSABdjEafBriNq1yyQemNaDOr4By5Zy/4sHhFAu6Jgw08wXZDR6aRXAYVVC8GikfcoPxNYSWkmI/MU/p1FklfsU1xkLeNUXHzMtPgfVtKmvb7IUTmPDd71IwKCc9nrdcAaavqAgeNbAAmUEkTQ8pmgV56lKTXsLM3Lqd9+OP/Vz7hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=MkZlO/E0Xloi/FsZubQmm6gYqVhEBR4Azv3Pvoq1+O097YLyA3z8VK9EL/y43RXxE355UVGCSsFRI9HKK0npxni7aH8Igleeqhrp+m6i4yeg1g2njY4CAC0/0VIPYBM9qjiAbPlQz7MWv1kk+E/fezwz/RmuNYplYPdoC2Rz6wNv5XdPPzccHSke3IxkTkP7gp47coyq/p/Nd6QfUri8laQlM1TstrDxv/elzZrV3B1NdH8AaHA7krlOPu0m9dLR9LKzPxDcJMsUZQbmdIC8wUFahQSp/qmJhp1nL9A9gRcN6wM3d48xn5JzU6zDUgQTwL/1e897EuJv2nSq/yTelA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=m44a73g/fQFD3OcfEpoQGCFX9FJ5n3sXO/cHV4vyPZxW48ng2+rb9WSKjC8x1k5ubuLdtjONUV4P+FcIaem6yMLLY+ncL4No9hsOMthzjRfdIM0Q5WkB8mTs34Jq0V4x/ddrkGYltkbkys5hYSFINt83yC4Dms0qRJHB8G61JFE3dVpg1DFKqlup/gA050U6k72kbqjZ9bleY6wDAlic+lKxpoqunc2gpeXBxwXv9vFgJUu5Q4c1ehq6k3Zv5fI1vXiZUPuRegNW9M5CB0GEUxSJZMrJuWiBx1Vl3lV4XsUmc27wR+183DSUOk9JQxHx9u1rAep3jVQUdwGWiV5KKg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by MN0PR12MB6032.namprd12.prod.outlook.com (2603:10b6:208:3cc::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 11:26:30 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 11:26:30 +0000
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	razor@blackwall.org,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	bridge@lists.linux.dev,
+	karol@lacina.io,
+	Ido Schimmel <idosch@nvidia.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+Date: Tue, 29 Dec 2026 13:25:49 +0200
+Message-ID: <20261229112549.769437-1-idosch@nvidia.com>
+X-Mailer: git-send-email 2.98.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0009.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::6)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -103,155 +103,127 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
- <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
- <willemb.2ff2257b5b6f8@google.com>
-In-Reply-To: <willemb.2ff2257b5b6f8@google.com>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Mon, 28 Dec 2026 23:16:14 -0500
-X-Gm-Features: Aa3M54pF0x0i1VWDujSRkRTvn52u45UQsFPHK5wSYHoF76f6HlfDWM_GpGpPOHo
-Message-ID: <CACQ4Acg=Hc51VHeqMJtY49mVMVs8HKKU6QzohjBduMuJJfW2QQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-To: Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|MN0PR12MB6032:EE_
+X-MS-Office365-Filtering-Correlation-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|261026121527099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	AwzD/nqOTgEMFgBvRhPD6dFu8nNle4TiFaTBVjRsEATpt5v4CVbNqQpv6Cyo6sO8W5Kt3DQNwbqdxdfb5f+yUC5/EqnUeQho/anfvXRszKMVGMGnGAvjTctzZtqkx3H3j/ebGWdDrpaW43Uc675qqLnISLArjNzDnraaL7XCUctUh98GMualVFDegChS2StZm87eszDi+skICECwW9UIZ5hhaaS+RNv5r6Qf6cS2ajFZIxi7i0yrMRIs107UG/QcIr/kcnUB1rmvuub9J9x7THr0sAoLqwX0MZKtaCcDuhuGIWKAA1ZFtumcKCgxvTPw2DGwez/Fsp/XTwOwwnbrqmOC3obd4MiLJRoUzchwTkUpCp4J8WMhnz6EyKn0act5AhurwqXS6Kj6pV+uo6OYLg0eZ6Mmy+xKHvxSbIpF1xNB+ZQFeRsH9EWyI6Ldc26dEBPkLAx1psAtq89ES+2Fy+UiXZG1CKU4UK1DFBu5b1tVL4zflD2L5+wdGTR7k5+4e0f2bhLioYOZjEUQfhRMa1ON3yDAnqlsE91fM6f+3YpyPnXRykp8Kq5LjifWo1nfUh6+8iaBMSpnBQ44swexeJIm2jtckXcWLyuSm0tz2nn6AMMfZoFspet/qKn8M0SL5rBxSoUPWq16x8n/WvLbOue8Z/moWHRq5uTo4ApCcI8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261026121527099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NmI4eVdNazFaUzg4dHlUUGtIM3I5eGxmazJZMXBTeUQzV3dJU0hSMkNRMUxr?=
+ =?utf-8?B?STVFUStrL0lRY0xIWjdpdWxQOUg5Yzc1SkVIUDdIY0NaWmZJMnRPYkpaOFl5?=
+ =?utf-8?B?OWkzUnZ3UENpWC9XcEZBMnYvaEdGczVuRlBOTVAxN3p4ODhPSXJ5ZUFZTk1Y?=
+ =?utf-8?B?NWNpQXlzNURrNnQvc2lPWnpWUHQ0WmwvL0dZS0tScFNUME5FbHdPeXE0bGFN?=
+ =?utf-8?B?eklqZExYRGpqYlF0RnpYaDcyS3NlREJxUGZtYXNIekRPOWRRUlhuZnd3VWpr?=
+ =?utf-8?B?RWJ3WjYvaW9WbHhSNXk1R2ErK0IxTk9GS2VIKzhmdDN0VTR6eDJWODRjY3li?=
+ =?utf-8?B?am92Q1lJWTIyUGM1WkZ3aWtIT1Z6MGlHWWJVVjE0R1M0Z3ljZHB6MU04QTFM?=
+ =?utf-8?B?eC9yZGtxcTgxSHhWNnFOOTZJQnRPWVpPRW82SkJtbXlsZ0xKMlN0VS90dXhQ?=
+ =?utf-8?B?YVgxaGlQOWh0dURIdkJYV1RmeGdtZElWb3QyWWFMbWtGcGx0dmNlVVY3OTE4?=
+ =?utf-8?B?RGxwNC80OFJWdU5aUWdsbGNLbHlIUExuKzd1RWxUNkRhaGhReGJzQjdUSktn?=
+ =?utf-8?B?akFwVTByTFNKWmNzcHBXb2pNbEZrZWk0dTVQS2lCeGVzNWNIVmR3MVZ4V3R1?=
+ =?utf-8?B?bDI1ZmFPQnpXUHBIUU5ySlMzMGFjc2RJZC9HdE1RYjVnV2VJdVNkUVZKekVv?=
+ =?utf-8?B?ZkVzUkh0RjdaVkU4dXQ1dkNJNEtqczhPTk9vNjRwY2w4MTcrK01qWTVKaWxq?=
+ =?utf-8?B?b0U4dlhyMkdCQ2Z2OVRrS0ZTUGk4SFhWZXdCanZqRTdOSzRFdG9mbzJHUTdJ?=
+ =?utf-8?B?ZW15enZVZDV2WVd0OGtyRE5WVmgyeTZyaWhCTURkL2NxSVpwOHRjVDF3YUtZ?=
+ =?utf-8?B?RlU0aU9mV0grams5dHozU3pLVkdvRFhHNnFQTVNPak44OURSOFhVVDJXd1N5?=
+ =?utf-8?B?QURCWktQcE1TMlk5SUxkeWk1a0VRb3FNR1F1bXVTUkJVSEZLQkpiank0cUEr?=
+ =?utf-8?B?UUIrOEg1RW1UVXRGZ2JydU11YWFQN2UybEwwSHJoaSt5STgzRDZxdUZqRHhJ?=
+ =?utf-8?B?bVM3N3FxWmdvMFJQaFd2Z1JoRHg2RFBLRmdNRk8vNDRxQWpublB0eDdzSlAr?=
+ =?utf-8?B?eVBvb2o3c2xXNGs0SnRGTExOUzhNYjdzb0FvaHJHRXJxNnB1L0JmUU9WdHpX?=
+ =?utf-8?B?cDBnd21UVDVmV1A0a0Foc3dzeDFKMVQvWGxJS0ZTY1hCSmJpQTlGQmNwYjA5?=
+ =?utf-8?B?d2NhaWZtRDVzOWtZa1dvcnJaRHF5d21EMnlDemVhWTZILy91YzJJVU10WFpW?=
+ =?utf-8?B?Z0QxTTlaWTVCdFRYYWh6UlpVa0ZyODlHUUJkMmdFZGxNcEZrZVZ1NnJaSXk2?=
+ =?utf-8?B?SkNTN3RzdGdDelRGbjhjbmY4S2Q3OXhZdlN4L3BKeEt5c1lOYnFDVG9UekVJ?=
+ =?utf-8?B?TFl2U3hhbVVTbDltT2FKbVlDU1p2a1dQd3NQdzVzaVBGL2xrdk9WNXFvdlBD?=
+ =?utf-8?B?ZzQ3cVdULzJodk5iTHpIWXppU0NVeG5pcTFNUjk3aVF4djN4b29LSDI3cjhz?=
+ =?utf-8?B?RHYxL2lkeitwNXFyV0Z4Y2NJVlduOXBULzdOMlhRVFF1MEVZMWVySS9NUDQ3?=
+ =?utf-8?B?SVpRN3NHM2kzRW1reVB4Y2YrczNlR1JrYXR4WXM5dGdhZmRNRWtMSnNWMDBM?=
+ =?utf-8?B?UlA0QW0reUNPdUpsaHlwWkNYN2xNODdaQnc1T1hkdjVtRFVSVHgxWkZFYnFG?=
+ =?utf-8?B?QTVwR0pMdFBTSVNIMVhXODV0VkJMZlpIdXBkeHlKZmZ5NXNQSFdzaHd2SFpG?=
+ =?utf-8?B?NUxzUFNWMUUxdXppZU9uMWdObXpvK1J4RjErcEZrdzJQOW4xOWx3dlUwNnho?=
+ =?utf-8?B?Tyt2Y2l5THhyMElwSUFDSWNNWUpxb0c5azdSenFnWjV4R3V6Nm1FVGUyeHVL?=
+ =?utf-8?B?RE85UlY4RDhlZHJsdGN4M1pNdGhxaUVoOExvdTV0dFZkaDIvQytqN1FXU2x5?=
+ =?utf-8?B?Yy9aN0cxamtScWY3L1VKZmNyS2lVWGdPdFFoQ0pacFBCcWppNm5kZG9ydDcw?=
+ =?utf-8?B?L0RJV3JXMER5MDQySG1TR0VaZDdhTWhEK0JrZEdrN0FyL2lkWnAzMk8yVm1u?=
+ =?utf-8?B?MHBOOVRIcmlmV1JiaStFZ3pQeGE4Z05wVm1oKzlrQW5kbTNQMmJTWlZEVmpL?=
+ =?utf-8?B?eVdaY2UrRTFBcHlsMkoxNVdpTHgwLzkydjJBSlF1ejFBSTVpQ0F4RTZHRENB?=
+ =?utf-8?B?ZlZYUC90aUpneHhqdXFTdzdrcHFBVTJ4SFlZNGZEdTVVMjQ5c0NNZ3gxN3Zi?=
+ =?utf-8?Q?W1yB6JOXxuR4gxVtyG?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 11:26:30.0399
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4YEjx+NB5Q6QtxbqRMjrpatxA265TEg8tU03NgsZb9a7SZiVit9CZotjujEtDfqr0Ifp9kent3wtXLPth8N4Cw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6032
 
-Willem de Bruijn wrote:
->
-> Juan Agustin Niccolini wrote:
-> > Willem de Bruijn wrote:
-> > >
-> > > Juan Agustin Niccolini wrote:
-> > > > A packet can carry a route of the other IP family, because code that sets
-> > > > the packet's type does not drop the route it already has.
-> > > >
-> > > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > > > and ovpn.
-> > > >
-> > > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > > > user namespace. There are both reads and writes.
-> > > >
-> > > > Fix this by dropping a route whose family does not match the packet's
-> > > > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > > > and wherever the type changes on a path that can send the packet without
-> > > > going through there.
-> > > >
-> > > > Link: https://github.com/agusnicco/very-confused [1]
-> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > >
-> > > This combines a lot of code in a single fix.
-> > >
-> > > Can it be split up, a patch per root cause.
-> > >
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> > >
-> > > > @@ -6299,6 +6300,9 @@ another_round:
-> > > >
-> > > >       __this_cpu_inc(softnet_data.processed);
-> > > >
-> > > > +     /* A device may have changed the type of a packet that has a route */
-> > > > +     skb_dst_drop_wrong_family(skb);
-> > > > +
-> > > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> > > >               int ret2;
-> > > >
-> > >
-> > > This patch introduces checks in the hot path. It is preferable to detect
-> > > and address issues at the root. I think the patch includes a few of those
-> > > already, such as in OVS.
-> >
-> > I don't think the same mistake in 14 different subsystems has 14
-> > different root causes. The root cause fits in one sentence, it is in
-> > the commit message. It looks like one flaw with no clean fix to me.
->
-> There are a discrete number of causes of a previously correct
-> skb_dst becoming stale
->
-> - tunnel devices that decap but fail to drop the cached route
-> - TC actions that rewrite
-> - BPF programs that do the same
->
+Frames sent to the LLDP address or to the Bridge Group Address (when STP
+is enabled) are passed up the stack on the bridge port without
+traversing the bridge's LOCAL_IN netfilter hook. Only the destination
+MAC address is checked, so any frame (e.g., IPv4, ARP) can bypass the
+rules configured in the input chain by using one of these addresses.
 
-I think that works. I will go with something like this on v2. I am
-thinking of a 3-5 patch series covering everything.
+These frames did traverse the hook until the commits cited below. At the
+time, frames accepted by the hook were re-injected to the Rx path with
+skb->dev set to the bridge device, which broke the kernel's STP and
+lldpad. This is no longer the case since commit 3b2e2904deb3 ("net:
+bridge: fix per-port af_packet sockets"), which made the bridge pass
+such frames up the stack on the bridge port.
 
-> These should drop the cached dst. The skb->protocol no longer
-> matching is a strong hint.
->
-> The exact number and locations of these possible spots is indeed
-> hard to establish.
->
-> But we try very hard to avoid adding tests in the main hot path
-> like __netif_receive_skb_core, adding cost to every packet, for
-> such extremely rare edge cases.
->
-> One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
-> For instance in a DEBUG_NET_WARN_ON_ONCE.
->
-> Or instead where these structs are being cast, e.g.,
->
->     #ifdef CONFIG_DEBUG_NET
->     #define dst_rtable(_ptr) ({                        \
->         const struct dst_entry *__d = (_ptr);                \
->         DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
->                        __d->ops->family != AF_INET);        \
->         container_of_const(_ptr, struct rtable, dst);            \
->     })
->     #else
->     #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
->     #endif
+Fix by restoring the original behavior and passing these frames through
+the hook, like the rest of the locally delivered link-local frames.
 
-I had not thought of that. syzbot may be good at hitting these edge
-cases and flagging them.
+Note that BPDUs and LLDP frames are now subject to the rules in the
+input chain and need to be accepted by rulesets that drop or queue by
+default.
 
->
-> > Also, is the code diff really that big? It adds a new function and
-> > puts it in a bunch of places. It does touch a hot path but it is only
-> > 4 extra instructions on the common case, and I tested L1 or L2 cache
-> > hit rate to be 99.9%. It is not the most elegant, that's for sure.
->
-> It's less the size than the precedence of adding a branch to the hot
-> path for a rare edge case. That is death by a thousand cuts. We've been
-> here before and usually can find a way to avoid it.
->
+Fixes: 56fae404fb2c ("bridge: Fix incorrect re-injection of STP packets")
+Fixes: baedbe55884c ("bridge: Fix incorrect re-injection of LLDP packets")
+Cc: stable@vger.kernel.org
+Reported-by: Karol Łacina <karol@lacina.io>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+---
+ net/bridge/br_input.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-That makes sense. I can see how adding small checks can add up.
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd905..1eb5ab5f7a28 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -401,22 +401,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+ 			if (p->br->stp_enabled == BR_NO_STP ||
+ 			    fwd_mask & (1u << dest[5]))
+ 				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
++			break;
+ 
+ 		case 0x01:	/* IEEE MAC (Pause) */
+ 			reason = SKB_DROP_REASON_MAC_IEEE_MAC_CONTROL;
+ 			goto drop;
+ 
+-		case 0x0E:	/* 802.1AB LLDP */
+-			fwd_mask |= p->br->group_fwd_mask;
+-			if (fwd_mask & (1u << dest[5]))
+-				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
+-
+ 		default:
+ 			/* Allow selective forwarding for most other protocols */
+ 			fwd_mask |= p->br->group_fwd_mask;
+-- 
+2.98.0
 
-> > A serious option I have been thinking of is to add some quick and
-> > dirty padding to rtable so it is the same size of rt6_info. This would
-> > reduce the impact of most of these into a crash at most. I have been
-> > finding these type confusions all around.
->
-> Interesting. Yes everything I wrote above is only _detection_.
->
-> > > Additionally, the current checks only detect type confusion when the L3
-> > > protocol switches between IPv4 and IPv6, which is a subset of the class
-> > > of bugs of stale routes.
-> >
-> > True
-> >
-> > Let me know your thoughts.
->
->
-
-Thanks a lot for the feedback
