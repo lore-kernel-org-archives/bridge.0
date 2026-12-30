@@ -1,182 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798592916;
-	b=SBwkf9PaF3N8KZyqLGgkW+QcVcKWPSxcDxprsKiu7ZZjuQh28h1yIS82e9GxoOMpaVH6
-	 B5QyHO8YROJR3hW4vOqaJ0iS/nvZsqgGi1GlpTPY3+7iyy8lcARK9K0bJUWqWFuTFr5qG
-	 xtiQNTCbY+y5yKYRuA++j0EBsHfyjmh3R2VVZFWWtkmIqBKBhprFOtGUu08Uk3Pwj1YnI
-	 2AbHRW7RFWQpNYdFkbtWLn6nSwLG1LJwuonF3YbxGizk+QWo9IIdxShp+rtVMLBRmvwCY
-	 cMlWQyl5WPkK//AkeGHiRB9aXLEis4QI6mfOO2hbiimOFSpm7tsd+iLtpKLonyo+4PQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592916;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=O4DjbkZJXLx+szjlGreVirqmDe3MH0T5jZBDH1Y+XL8=;
-	b=MRbbuWjZT64vGApO2FDytbFYQne3aDuUiqiyCqOEI3LdkByczoDNB0PASkO1jw4xD8+p
-	 L9bN/ifgzRCFkoGLFBEW3BFXqJuTvQX4+qEtrZ0Gdmyl2dcK+vTzCMeHMXV01dDzdg8ef
-	 VxQYI/eBedgyrprqp4xBSttHUBClbpUJ45ZQjPwgcjr6ajhnbWoroqIUgoKpg36nbJLmX
-	 tHFPhsyBWClofa9w83ATt6gXY6WUJJpQm+E3A4XKghyoXGvMCX3jmGy6w1diCb0VPpeWN
-	 mHoLSQmNQOXW6E1ZdYDbZI44oqpujqo1l0VGfF5aeC1fAIaz1nmLE0il2b0f6ywle+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.co.jp;
-	spf=pass smtp.mailfrom=hotmail.co.jp;
-	dkim=pass header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b=iQa2EHSe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.1
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010001.outbound.protection.outlook.com [52.103.43.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798630070;
+	b=mL6Leo3MoQk6KKfWuFngW656XtKZWHEfzQH8ZFSOMtxdBcXV2AqsZ7cI1TwUBAu6ginD
+	 1Z/PIddN8cZ7TnjVpgyFbTAl7kmSRpENlXL8aRZmMy4afRRbielSmEMlOlRDBQ63EOD87
+	 Mcx6pqBDWQ3WGU9RkTPiCyxhO8eneRxSIW2PTBVI3DX/lgKb+x1rnzREeWUWd+HkZqO/t
+	 nFlibVsgP8nvXLkno87d1yls0oe+ZU2Isd4z7YVLXEdmMGc0jTEEK6cyW5omP09rxgPWT
+	 2TuwMXB5aDjQKjplBtBccBNerLc5598BH9R4Sd/PSwxbhOIgQJQ5OS1gIOqOcfj2/uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630070;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vNF3k5Z9o3hxcXFBMRoujefXD4qxjE/WH2amfJMaQy4=;
+	b=5jEW4n4B31+YdcRSYZBVYLvyO/YQy4suPwCmN7Sf4V0g5ZK0cJP53T3Ge3LqNgFfJ5BX
+	 /2FJ7Cj53YQHkBMjBtVuqqyABd+L0cszgT/9Zmu6lmW8oGKWdrOEQDt7VPgtJyJRlJaw8
+	 O1q9eJc3ZTya6TVkdiI3mKkoaWkGJkfNIZgmkYOQqzAgzeVgYWlFP63NsKg3eodUbYqiq
+	 0Cyg1zSl3jmPHQGVesbOqcopPPjcbQFcv7b6yK9n8DHa2Q3OPnd3ju1xUMn8T1q9eFjCD
+	 zhrL7EMBMI+x0W7wr9uZ+prBr3OyfiT3tiscPFc20oALkbk3WyOK9pIkjNL2Fcy9SAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP6MAkgk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF0E606A335
-	for <bridge@lists.linux.dev>; Wed, 30 Dec 2026 01:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF0E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40AFB606A335;
+	Wed, 30 Dec 2026 11:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b=iQa2EHSe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YwvlmtPzMvUjzxxKNNdwPYk5sjBYSSXMmco/wtHZDV9/ZwG1sexVEWJrnDo/Dtkl1w8yBizl/ZdanaCMpkI7lycivgIfhmeg5uOqXLBp+tXyNMmK4xyKJvNwx3rJFLVTQuskrSNk6uVUTfH7cwnvyzOSqj3GKb5C9lm6cM6XQH7eXKT6p+biZxTLiE01wgwbooyV8BHX2XighFHC/tw5/jFNd/cW4K5vIhwUfGy6etzL1ZzmKtvfQWTlTYh+dLl/QRM0QX2x/7NLZT9tuL1eYXDEunjEsqWT6MLQ7pPxjn3+IEXfPEaCDJFLIzja7X1p4QYmAOxpLxqngEWkmTYP3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O4DjbkZJXLx+szjlGreVirqmDe3MH0T5jZBDH1Y+XL8=;
- b=zETOtkJFHR2YWyr4lFX7wzRYePWxUmbwdX/0LAPeH7W5WepJ8lXU2/llG+jUHAxJkzK6gG/3K6Rahf5H9q2RCMZyVqpiBu52nlcNuynSmF52TXkzyC/PSe00rDj9hGmryidimqso1kavzT7dfYNpIS1mE/bXoOJLhW+XBjpMeHXtcyUZ01s+p0dqhCpzT/QJ17S7nOjUBowkplPJLdd4E4p+fzL+KgHWPp2XtctDAHoZ1koHti0MkHK+G46SVEPJo6LT96MD6NbqQQle9SfohzccnhkNfJgh5+KDClO8r5ccP7ZVI/009s7BsmdmfczdHBQANJCMJVKRGmVFuy3g3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=HOTMAIL.CO.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O4DjbkZJXLx+szjlGreVirqmDe3MH0T5jZBDH1Y+XL8=;
- b=iQa2EHSecMP7Ib8h0TzTqs5+wxgSgw/EC6bx9fMCWZJLPtn8x2vvQeA0Axnd3hSrUGC79fgL+oXhbShyZbC3ss4AE4MIQ9EQe/S8HDa8zrtLY60g5T1gfcaVUApPGurBvZzxbV8rmCYSAhyv3itpmKwUPBrALDzrIBhUtzRPUfVcZ7mEUeZK5rFSAWfUOt359fYVf5nhDn6jBa01mKpmHQ3kBmihUbxKY5GNPT16lTeuzYOxlAqPosM9l6ChdKTPu4dHhbMCnKqgFp8hxw7r01JnseKtwo5xtU/7Kdh/9sTj6RcysTyMeRySXIQnjnT+9qB2w5zT4KUASMvoH/6piw==
-Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
- (2603:1096:405:1b1::10) by OS9PR01MB12181.jpnprd01.prod.outlook.com
- (2603:1096:604:2e3::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
- 2026 01:08:30 +0000
-Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
- ([fe80::aa9e:3896:8dc9:d9bf]) by TYRPR01MB12901.jpnprd01.prod.outlook.com
- ([fe80::aa9e:3896:8dc9:d9bf%5]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 01:08:30 +0000
-From: YAMAUCHI Hiroya <Hiroya@hotmail.co.jp>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "jiri@resnulli.us"
-	<jiri@resnulli.us>, "ivecera@redhat.com" <ivecera@redhat.com>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
-	<willemb@google.com>, "horms@kernel.org" <horms@kernel.org>,
-	"razor@blackwall.org" <razor@blackwall.org>, "idosch@nvidia.com"
-	<idosch@nvidia.com>, "olteanv@gmail.com" <olteanv@gmail.com>,
-	"dsahern@kernel.org" <dsahern@kernel.org>, "shuah@kernel.org"
-	<shuah@kernel.org>, "bridge@lists.linux.dev" <bridge@lists.linux.dev>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to DSA
-Thread-Topic: [RFC net-next 0/3] net: bridge: propagate port FDB flushes to
- DSA
-Thread-Index: AQHdlfzu0Kgbk4hjiEyFgAN2gBbqfbd0QquAgAAJc1qAACC9gIAAWzLC
-Date: Wed, 30 Dec 2026 01:08:30 +0000
-Message-ID:
- <TYRPR01MB129010989668376813E33AF059220A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
-References:
- <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
- <8de22951-0430-42c2-a019-bb07a6498d5a@lunn.ch>
- <TYRPR01MB12901F905B94686749D16C14F9221A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
- <ba5b72b6-2df1-4c7d-90db-1b88eab5d1ad@lunn.ch>
-In-Reply-To: <ba5b72b6-2df1-4c7d-90db-1b88eab5d1ad@lunn.ch>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYRPR01MB12901:EE_|OS9PR01MB12181:EE_
-x-ms-office365-filtering-correlation-id: 0413b015-be74-46b8-ace8-08df66116ada
-x-ms-exchange-slblob-mailprops:
- bHQ38DpbEWCyI6jAQxstdxgywVhfORYInfSphwDQ2pOH2tSFFxlmBXgUyK3pD3kIY4muMgPFpvuHhZVf/mFJpT7qanhY3TPKRbBuAZBEhq/+ykps0GWMfGvBzfFUIRiTJB1rbr3oTW4V3CeCABPdYS+0u9obVoiwgZX6N5aBA4yRwwIRzpWprgHPryfdgxutb4DARY7DZmrX9zVuz60OD38NALnTZnCnk4TrpJ4Lh9zZslxmf8JyK0WWNs2Y1F4tY+MCcu/8i1wxgY5kh1d8YeRs8rKsSLzk/iAY5h7ImbTBHDezGZfz4Fs7iMYGcOM5eaALK2UhWPR5uyB1TzxsTSvBOr9gn4iWhmtMmnaXR8VNqRs79hlunZQLybv75P+WX6ff4ZpgSzop+okfHIB/K56W1vBY66lVJUZreEopuTCTu0exIwWF5mB1Aqu7KryWi8jz752Lt7HoO7QSCQ4JMdHyZmImR7HIzpQf9Wxfu71vNTsLncFnZnm7XxfLqgJgn+i2/JYz9VWNJpOSJ+ue1NDE2OGUIEo2kwW4PRtU/c0zV1keIV82b6LwhMBpD9smpUOXK4+VoAfZ6hATMLentQCKArTa0moeLmfSEo4DG1AOa5tlSZ01gJbnN88cKHOAocFjOHpYB2FMOPla9T84Bj0WAyPIx9lLKy15OE4PCYs338tYpv9Sew==
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24121999003|22091999003|15030799006|24021099003|15080799012|8062599012|5040399003|31061999003|19110799012|8060799015|51005399006|261223233016899003|40105399003|26121999007|3430499035|102099032|3412199025|440099028|1710799026;
-x-microsoft-antispam-message-info:
- =?iso-2022-jp?B?NGhYUnVpcWwzN0FqenZXbm9WZXNBNE8vNkcxeFhTUll1N0VlRUtUZnBr?=
- =?iso-2022-jp?B?TURmV0VLZ01ocmVCMUtnMGt3S1hKQzdaenlwcVRsNk44N1FYZXpiMWJm?=
- =?iso-2022-jp?B?a1lTUUk5aDBVdGgvdUFFMkxiNHpleGhjRnUvTTBwdlBSRjlPTHdIYUNt?=
- =?iso-2022-jp?B?VlJ1ZFFEdVk2TFZIdEluSzVueVE4VmFUemdiYVFKMkErbzFHS3U2Vlhq?=
- =?iso-2022-jp?B?UVBxZjd1WlNEREd6bjFsLzdUbWlEZVZGcVJINFkzN3prK3dpZUlWdDZU?=
- =?iso-2022-jp?B?em85VXJSR0VOa0lOemtYY0NUOExmU1dVaWtWWW96MjhWOExNYTVkcFlu?=
- =?iso-2022-jp?B?d3NneWQ4U1MxUUdFbWVxcGtKVlFmSlJ0UmNRN1hrY2hKK1oyNldiVnRk?=
- =?iso-2022-jp?B?RXBkZ0JGRVBmMkFXMjJRejBXNk1BaWhsRlE3Ri9oMmRhVncvdEx1b3Yw?=
- =?iso-2022-jp?B?MGFRNkdPajU3MjBZdUs0aGoraEp4NlpSLzBzZmZ6ZDZjNWtUb1dJcDcz?=
- =?iso-2022-jp?B?WDlxTStNd1VsbHQwNTRQSC9xNTRRMW9iT1lmUmVWdDlESS9QaVVzVFl6?=
- =?iso-2022-jp?B?M2x2WW5KTlVxWXdjazZnWWVFWWRCMm8zQ3JUSDRycW9BM0J1TWlUOVN4?=
- =?iso-2022-jp?B?aWxVM2N3S3A5aGdTZkdmRW5zV0tjY3RDWURXUmdpK05Ra0c2dThuRGpi?=
- =?iso-2022-jp?B?R004Y3JMZ3RKbjhreUd1alh0cFVjdFJ5eHYyeTE5N3dHTjY4L3JacUt6?=
- =?iso-2022-jp?B?UGRCREllcmZscU5CSkNHTE5sL1lWRnF4L1BwcUFUTmlLQXFBcHErdGlG?=
- =?iso-2022-jp?B?UXMwaHkwZ0V0L1M4c1A0V3A3RFN2a2VwK3k0dzRjTE8rUUhYbEtSWnJw?=
- =?iso-2022-jp?B?SXdzM3ZIbFA0bFlzYU5QYjF5bC9VdmwzK0NaVDRUYXpTRi9MNTZsMG5R?=
- =?iso-2022-jp?B?TnFiRTRFa2pZeFY1bEtzWEJaWFNqL0szbWpNeFBqVldtQk0wRXUwT1Bv?=
- =?iso-2022-jp?B?ZDZrbDhNVW96S1JiNnVxdHd5SXRJZEVjbGpwUDFzdy91RS9lRlBCV1BY?=
- =?iso-2022-jp?B?SGNZc3hhY1dxMzRDM1RiYVZRaGVOVE1TZC82RGgwL2sxYzRtV0VaVnMy?=
- =?iso-2022-jp?B?VU56WU1QYnFRVWlGWFQreVowUUVnKzFiNWlvY1o2bk5RUHJvOFg4N1R4?=
- =?iso-2022-jp?B?RmdNaXFiUitwMVFEWE95RDlRdnBRcnErU2d5LzEvcjBCZEdvTzgrY2Nm?=
- =?iso-2022-jp?B?VEozNm9Cc2VKNUN5dHgxR3B6RE5qZ3NqbEloMnlic3R0WmcweXc4c3FW?=
- =?iso-2022-jp?B?QXM0VFROTTUwZFdIYWNPdjMvZG5IQlRZSnE2UkZLcEVDTUhndVZ1UFB5?=
- =?iso-2022-jp?B?K0NGRmJxeFljSTROR0NSMC9nVjNaZnR0YU96bEpzbjZVTkNTY3pUaXhs?=
- =?iso-2022-jp?B?NTJEZCt1U0hSa3dXL0d2d1Y5U1BrWWc1M2JvNDJuZWoxTXJhN1UyTDkv?=
- =?iso-2022-jp?B?blZiWW9DQ2lJendqUEtaMnZXUk1wQjlCQjhvTUZKK1NwQ0R6RHJNOEdL?=
- =?iso-2022-jp?B?am9nQUR1dlIrL0d3WDJTb2l3PT0=?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-2022-jp?B?NWwzM3J1cHhyUTlkcWFzTDRrUUpuTFRzczdIV25VY0V2TU9xbXc5U1Vm?=
- =?iso-2022-jp?B?YkpJcmRubFhhc2N6K2Y4ZEdzRGdtMWtndGFXNkM0WEVvbzA5M3JXY1c3?=
- =?iso-2022-jp?B?NlduNGE2S2c3T1JaaDBuTm9XdmVmMVVuYnQrK25NMUh6V3hyYlQ5S0JR?=
- =?iso-2022-jp?B?T1FlSnFJMkswenN1RmJ0R3U5b1ZuSzlBNHlEekh1VGNFZVR6SjhNQlZP?=
- =?iso-2022-jp?B?ZVNwNi92LzdUUzc4d3cyQ2d2MGl6THFKaFhWVHlYekYzdGhtL1oyaXh1?=
- =?iso-2022-jp?B?ZXpGWmpzaTRsaVdzMHl3ZXhldDNWTy9iSTZIa3JRTmVRTjNvdk9NcE1u?=
- =?iso-2022-jp?B?eHBnOFdXVGhPNnV3V3RtNFJmdVFLSkNCcThZM1M5bTNGTnBVV0VrWWJJ?=
- =?iso-2022-jp?B?RVczbGZNV3cweitxOURMVkRTOGQrbGwzSFFIRVZyVW9yVjNxNGNxN2NI?=
- =?iso-2022-jp?B?RmdwKzZwM0dha2UwZEZmZ0Z6TVRoRERLbXFVWVZwc0YxOU0yT2dDUVlw?=
- =?iso-2022-jp?B?WmFnenlpRDlRQnJtYjF3STAvdVBjdUVLQWRGZk1HdUFLQjV2NXdLcHQv?=
- =?iso-2022-jp?B?Y21RK1BzMzk5eDV2NHdjWlp5RmNZbS9vcU9QdW01UjJwVU9hb05qSEtq?=
- =?iso-2022-jp?B?SGhLZHNDSlhTMVZKaUd2RWlSMlRCZHhla2wzL1E1L0pWMG9lWjY1bjNx?=
- =?iso-2022-jp?B?VFg3S3ZQZlZEaEhOaGpmeXdXUlZoV3pRUGVvV05pck9YRGY0NlVNbXFB?=
- =?iso-2022-jp?B?TUhzeU0zOHBFMlBHdWhZaXgyWmdwQVlBR2l6ZDFLNXdrZmk4eCtrZVBR?=
- =?iso-2022-jp?B?cG50RE4rZXNvdStmbHN2K2p0SnZBdUJsZ0ZWeURlSGZHa2s1WU1PYVdh?=
- =?iso-2022-jp?B?NzZsdzFjTVQ5V1FKRnlITGVzYndrV1JUekU1V1orQU9xMyt3a1R0R09E?=
- =?iso-2022-jp?B?eGpZbU92VWozb01sWkpTK2NDLzdsOGJFaTBsRUllVXcxZSt6dENOT3R2?=
- =?iso-2022-jp?B?TTFGQ0NVcWdOMFgvNUJSU3NrUkJCRU5RbW1LSXYvSHduV2hpSFBOTi9o?=
- =?iso-2022-jp?B?TndGc3Rlb1RRemFTTGlsM3RsUlNlZTRKL0pDanpTeXdyTGJKM1JMazNL?=
- =?iso-2022-jp?B?ZGJ1MkRpbjI0YlIwbEJONG5UaVU0eUtFVDllMHBzdlRwa3VMQytXaGpz?=
- =?iso-2022-jp?B?STdzSlpvMlZxcEo0NDlUSzExSWlIRUFqMEtJN3JLWnljK0xPY1FuOWJQ?=
- =?iso-2022-jp?B?ekU5M3dMY29SVFFMczE3a0pkNnc2TVIrZWdhR2x3Y25YVTlqMDY1bnU0?=
- =?iso-2022-jp?B?R1BtYUtjL0k2QnhSMzJ1L1FnaGVwbWx3MFExempQMllnWTZmU3RKeHEz?=
- =?iso-2022-jp?B?OFc4aDE2WmN4dzUxdXZZd0kwemJxdFVvY1BZM3JocCsvNjBzQS92Vk1P?=
- =?iso-2022-jp?B?YmQvMitWSlR4ZDlsTW9IY2RMUkFXb3FSZW9zeWN0RXpBMDkzd0lodjlt?=
- =?iso-2022-jp?B?SUJvYytrWU92ZzAvRUdtMjlFbUlDWWIvV1JlUUI1YjI1ZGxzNExwMVo0?=
- =?iso-2022-jp?B?VEUzWml2TUNXajRQQ2hGekN0ZWJ0SXpDL1NXck44TXhZM2F6RVg3dFNi?=
- =?iso-2022-jp?B?MVNIYk1Dc1lmQSswaE5pbTBzVDhkZGt3OXRBTEtuYlRqbnFpUGNZRUFS?=
- =?iso-2022-jp?B?ZEQ4M25FM280TjdWQkRUNm9WbG9XeVo0aURkNUtGNUhvYkhaZWxaTEM4?=
- =?iso-2022-jp?B?VFhJekQvYWllZmxWUGM2cTM3dS9pTkFCelVaTGZFODFEcXVOck1URG1P?=
- =?iso-2022-jp?B?enB2T3Z5QVNxTWNZbHl3aW9iVjFha1VWbzZYY2pBQzNPdU85VmVPbHBW?=
- =?iso-2022-jp?B?OUtxY2RBdktZckE4WUVtWE83V0thU1N5ajJxc0laNVBPc3g1KzM0b1RX?=
- =?iso-2022-jp?B?NGQyZWRJczJmWVNTWS9kTEhEMVVqeVU3RzkwRFpHVGN1Tlh5a3E0RlpF?=
- =?iso-2022-jp?B?az0=?=
-Content-Type: text/plain; charset="iso-2022-jp"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP6MAkgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720521F000DA;
+	Wed, 30 Dec 2026 11:27:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798630070;
+	bh=vNF3k5Z9o3hxcXFBMRoujefXD4qxjE/WH2amfJMaQy4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fP6MAkgkwd8GNAdp7/mnrxqGl5f+Ud6wbEfaS9xml/PHuTV9aKaZLRQ1D7Ud629/t
+	 TVWSzm5WvjkCRVvVUjPCoG6l4XytOaBNOnVaUIwDjIPjuoKjL4zX0zKD8uynMSwmeg
+	 MMYgTJd5yk7x8ofOYEdTIcUpBTvNWWUB0VCi3XCe+hRYpU9W7t1XHJy4Se8I145oBd
+	 pn27bOibyDMElNpCI+D6IyMiB4BB1uVMYoUc/pDnOYBjQYBHQJkkl07rVg/4KR4lEc
+	 mY4trbtOukqhKzp2K5I+mvE7PtK9+COexHFrbjcAVBIbMQejIF2VL04kJuTv4r5D+G
+	 QAjroZ8397TPQ==
+Subject:
+ Re: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+From: netdev-bot+sashiko@kernel.org
+To: idosch@nvidia.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
+ razor@blackwall.org, horms@kernel.org, jiri@resnulli.us,
+ bridge@lists.linux.dev, karol@lacina.io, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 11:27:49 +0000
+Message-ID: <179863006900.2435140.8931680971187310191@kernel.org>
+In-Reply-To: <20261229112549.769437-1-idosch@nvidia.com>
+References: <20261229112549.769437-1-idosch@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -186,28 +64,167 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYRPR01MB12901.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0413b015-be74-46b8-ace8-08df66116ada
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 01:08:30.2231
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB12181
 
-Hi Andrew,=0A=
-=0A=
-> The symptoms are useful, but they are secondary.=0A=
-=0A=
-Thanks for the helpful advice. That makes sense.=0A=
-=0A=
-When I submit the formal patch series to net-next, I'll revise the=0A=
-commit messages and cover letter to explain the missing offload of=0A=
-brport/flush and IFLA_BRPORT_FLUSH first, followed by the RSTP example=0A=
-to illustrate its impact.=0A=
-=0A=
-Best regards,=0A=
-Hiroya=
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 1 (2)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] BPDUs and LLDP frames that a bridge input rule sends to
+  NFQUEUE are dropped even when userspace returns NF_ACCEPT.
+- [Low] The patch is tagged Cc: stable but does not mention that the
+  shared LOCAL_IN path it now uses was corrected by 98382d41f92f ("net:…
+
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but
+  Documentation/networking/bridge.rst:81-82 says a port in the…
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above br_handle_frame() (net/bridge/br_input.c:351) says 'Return NULL…
+
+--
+
+bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+
+This commit makes frames sent to the Bridge Group Address (when STP is
+enabled) and to the LLDP address traverse the bridge's LOCAL_IN netfilter
+hook, instead of being passed up on the bridge port directly. It does so by
+removing the dedicated return paths for these two addresses in
+br_handle_frame() and using the path shared with the other link-local frames.
+
+> Cc: stable@vger.kernel.org
+
+[Severity: Low]
+This isn't a bug in this tree, but should the changelog or the stable tag
+mention commit 98382d41f92f ("net: bridge: fix skb leak of reinjected
+link-local frames") as a prerequisite?
+
+The shared LOCAL_IN path in net/bridge/br_input.c that STP and LLDP frames now
+use was corrected by that commit. It added the *pskb update in
+br_handle_frame():
+
+	*pskb = skb;
+	__br_handle_local_finish(skb);
+	return RX_HANDLER_PASS;
+
+and the free in br_handle_local_finish():
+
+	__br_handle_local_finish(skb);
+	kfree_skb(skb);
+
+If a stable tree took this patch without 98382d41f92f, would STP or LLDP
+frames replaced by skb_share_check() be passed on through a stale *pskb, and
+would each queued and then accepted frame leak its skb?
+
+98382d41f92f carries its own stable and Fixes tags, so it may already be
+present everywhere this patch is going.
+
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd905e..1eb5ab5f7a28c 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+> @@ -401,22 +401,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+
+[Severity: Low]
+This is a pre-existing issue, but the comment above br_handle_frame() in
+net/bridge/br_input.c looks stale:
+
+	/*
+	 * Return NULL if skb is handled
+	 * note: already called with rcu_read_lock
+	 */
+
+The function returns rx_handler_result_t, an enum from
+include/linux/netdevice.h, and reports handled frames with
+RX_HANDLER_CONSUMED. Could the comment be updated to match?
+
+>  			if (p->br->stp_enabled == BR_NO_STP ||
+>  			    fwd_mask & (1u << dest[5]))
+>  				goto forward;
+
+[Severity: Low]
+This is a pre-existing issue, but does the STP section of
+Documentation/networking/bridge.rst describe this check correctly? It says:
+
+  * Forwarding: The port is fully operational and forwards both BPDUs and
+    data frames.
+
+With STP enabled and no forwarding mask override, br_handle_frame() delivers
+received Bridge Group Address frames locally rather than forwarding them,
+regardless of the port state.
+
+> -			*pskb = skb;
+> -			__br_handle_local_finish(skb);
+> -			return RX_HANDLER_PASS;
+> +			break;
+
+[Severity: Medium]
+Are BPDUs and LLDP frames now lost when an input chain rule sends them to
+NFQUEUE, even if userspace returns NF_ACCEPT?
+
+With this break, and with the 0x0E case removed so that LLDP frames take the
+default case, both kinds of frame reach this call in br_handle_frame():
+
+	if (nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+		    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+		    br_handle_local_finish) == 1) {
+
+If a rule queues the frame, nf_hook() returns 0 and br_handle_frame() returns
+RX_HANDLER_CONSUMED, which ends receive processing for it. When userspace
+later accepts the frame, the sequence is:
+
+nf_reinject()
+  entry->state.okfn()
+    br_handle_local_finish()
+      __br_handle_local_finish(skb);
+      kfree_skb(skb);
+
+So the accepted frame is freed after source learning, and never reaches
+br_stp_rcv() or a packet socket on the port such as the one used by lldpad.
+Before this patch, these two addresses returned RX_HANDLER_PASS without
+entering the hook, so queue rules did not affect them.
+
+With the kernel's STP, if all BPDUs on a blocking port are lost this way, can
+the message age timer expire and move the port towards forwarding?
+
+br_message_age_timer_expired()
+  br_become_designated_port()
+  br_port_state_selection()
+
+Could that turn a redundant link into a loop?
+
+The changelog says:
+
+  Note that BPDUs and LLDP frames are now subject to the rules in the
+  input chain and need to be accepted by rulesets that drop or queue by
+  default.
+
+This seems to hold only if the ruleset itself accepts the frames without
+queueing them, since an accept verdict from the queue listener is not enough.
+
+Could reinjected frames be delivered on the port from the okfn, or could the
+changelog state explicitly that queueing these frames loses them?
+
+>  
+>  		case 0x01:	/* IEEE MAC (Pause) */
+>  			reason = SKB_DROP_REASON_MAC_IEEE_MAC_CONTROL;
+>  			goto drop;
+>  
+> -		case 0x0E:	/* 802.1AB LLDP */
+> -			fwd_mask |= p->br->group_fwd_mask;
+> -			if (fwd_mask & (1u << dest[5]))
+> -				goto forward;
+> -			*pskb = skb;
+> -			__br_handle_local_finish(skb);
+> -			return RX_HANDLER_PASS;
+> -
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229112549.769437-1-idosch%40nvidia.com
