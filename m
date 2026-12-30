@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798652946;
-	b=KwSSBb35FJ+KQKKYgK8W/px2o9NN5f7TQEOZRf7DhPdzUgzNUeW9kYua7g4kps0+l7ih
-	 CiAb0mWZ8tZgwgqTaSuHeIwtCeNq83LhaL1RbsgtAGBgUEMvIVr1BatTvICC8W21rLQda
-	 BpqLaESpQFqv84nJTOUYSGXdIC/C/O+ElskDYg/xZM5x+1fk52f8+OrsNyBLLoqtvXWdF
-	 fZ7MnSFlH/wnmgr2RasYpv9c49QjESruHqY3Eca8v474dGpd5MDDFxXi8XbHBpyoW+BjX
-	 +4SuvrZ3fegKQxj8/1rer2/McB2VUTZ3V6S/iJt2R3OmQ1jLvNPtrfULpiwJUvuNIdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652946;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2Bdf3OQJK6zH9LHxzZBpzJWBdH11RuZF1zJcqyCYFkg=;
-	b=q9/ftX45+mUkUr8pB3SbFKLVE0KF0fS6iMLelmwKSruHE3dDViAwlUlAPXLjt9Wx0SY+
-	 QkDG7MIUZSUhtP5jU43LhIOF26Z3aa5No8ZOJ0mRoHngy2sqPm/HVJFXwhr2cBzbQCn4S
-	 DoFWJiII6WDEvsSZtbSx4TGCVbt0p01rC6w8rwEWJfrBtC5DjAHoTA3MPnJnWqt8MtELT
-	 iD5AbuqxcGAeMOQDaTrCd+9hg2dQLge47LQzjsIK0A26TM7tn21vHqV91+R7DWjdHHiyI
-	 J67JUzyGc9GG/jD3k6ATjFv7s7fDy6p0V1O9xvAbXUsfj9lpkIaPzS9rpa5brefbhoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNrS1sZ0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4067A606A697;
-	Wed, 30 Dec 2026 17:49:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNrS1sZ0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798652946;
-	b=IhVL5c9NgksBOYYKNf4KCYOjlJqYHgbP6aPSW8+EPDS46GqMoDc/5Pj8twItDoJZL/PD
-	 gl2dVkDfTXgqNhkHeSAzyOEcj1bGdmPf4WdmEiKU0MzBsMJvqxX41AJz9BAF+sdq9Se2j
-	 +II1VuaHH0qvqhxao2ei0xmyyqEd/MzeR3QmhMKH+A7ZxYimB9z0mUDnq7zoTZJZv5iHH
-	 8ZsYq8gO0TYb4KtaT0ZLB3KHzpyc/hFimQAfujdIOyuT/LHYJGujRG3JqX7qrviSrDv29
-	 +f0E7dIlfz3IM01ek2dNKWst3Rd4kK5JZB398fHaWXhM6xbDlpn/UnO+ZXEO33PkG7A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798652946;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2Bdf3OQJK6zH9LHxzZBpzJWBdH11RuZF1zJcqyCYFkg=;
-	b=HUxDjZnWeyTK1tiOR3XtMEPcPH0c2oIM1PbW7h8CKW+Fm4YInkzz/YGgLz3rL/tK5j3q
-	 hDObVYfA3bWLdqfXyEg/vr4df2g+nruZC+R37WpThnLibO/SVEdPUKP2s+rS9qPgeA9e8
-	 qoVBxEtzxR0XenYOxaW0OlBT/V1ZqzlfW2cRFoOE0163DjJDDydy3OqU37Ua1KVUP+Q0f
-	 yxS56j5z6mDEDad1b4SEnFD/zrFLcAHWpFEK+i4zIpFssbGQ99vLoIlP4XwxodmWxiMiv
-	 YSAnZQf9/3E0p3yArcAYajBkThuZQodGu3niSWuzO1m1gPHg+jBwU21YK/rNmZLhKzQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798673276;
+	b=39qv0aQ6gjQG7gkv0rv5ZSHW/xH2Z2Ex+9BiBZdsVdM5ETyYLwo3xA71PyQFGqs5SRM3
+	 mCSxzETdRW8Z/LQv8pw//TmXmlJnYgOI5NBxCs4GBuD/oBu69+7DyRif0SZfcqjY2OjJb
+	 a6sB7alXwPXQJYhqwK//ub5HfEhSIUw6k46pIJ2FtufjHTx21NH6ctQ9p1PqTwERgILEu
+	 jnydJTmAkN/t2FmyVZ3is8kX1/Y5sQ/35OsH53gzXgxnx9l+XjOD1Prr777WQDeYZ0SYA
+	 6VYx7u6IABA0u6hAdFJZ5SSrLWKzYBz2e7odz5s65pgZCBzEcVUSw0az48Lw46k7ghg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7sNU+uM9q6fkR9+3d5+ZRTfum+T65pdlaInK1VT4msQ=;
+	b=ike9ZApfX2j1XVTPZdwZ3s/AJjhYBJaAoT9PqiYmhKuNyH6+dF6taBh0uG38nqxejx8Q
+	 0iK8LyenMNP5gAxAkI/YjaKvq5kIq3MxG9wW2LKBnnhA4A/u4iBLbnnyfMtyPC4mU+t2D
+	 ylWiJjgEsJMPyODrjV7m0Kz1R2sq7hjuzfsEYVjC9Lv/uaRwk0a660BhIeGhyG5LRlOfs
+	 V2VobQS36F5NUotv/nL9HK0Vt0sB+WX9O0N6zRpHXcDyz6HybTADU9p3ca1xznH54gmdC
+	 +9xNpCusbMtxiRcC5CWVl9KVxp8YTETnWsIG2WfzVzFAvHfbjVC63ds8r42u9v8onOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVbvU3Yu;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 995851F000C2;
-	Wed, 30 Dec 2026 17:49:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652946;
-	bh=2Bdf3OQJK6zH9LHxzZBpzJWBdH11RuZF1zJcqyCYFkg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oNrS1sZ0h73L/Wma/ge3VAoMnnienkz7GXEQSWctZvg7s/W3W+irbMZ/fGw1Gp76S
-	 y7nMdcRDe0cr2ycymCkbbiqwi7XAJUDkbA9lKSmlfoiObMMaLYswMDvMgKeL8k+F9d
-	 kpF0sWhUORm2XSAFLoid2kjPUZ303DNJVAqjb8RGgBOMzDmaAEsq6U91o4WaOamWi1
-	 uMbAoaerCi3txOV5imj3sKzNr8sJ4mc8+61alC8GxHSoqhGLrkIzqJB44Sfp9gxg14
-	 PVRsmIPin6O2con85oRNRI5CuyAPf2FLEBggOT5F4yotCf940X+Ix6OAMAIPx3Kt+q
-	 aoKUc+66OwynQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED7E658BEF;
-	Wed, 30 Dec 2026 17:49:04 +0000 (UTC)
-From: Zeng Wenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
-Date: Thu, 31 Dec 2026 01:49:01 +0800
-Subject: [PATCH net] net: bridge: use RTM_NEWLINK for VLAN membership
- notifications
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF972606A31F
+	for <bridge@lists.linux.dev>; Wed, 30 Dec 2026 23:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF972606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVbvU3Yu
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso52336125ad.1
+        for <bridge@lists.linux.dev>; Wed, 30 Dec 2026 15:27:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798673275; x=1799278075; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7sNU+uM9q6fkR9+3d5+ZRTfum+T65pdlaInK1VT4msQ=;
+        b=FVbvU3YurGCbcwTluxwjZvHLsrmtdNQJFDRqbA5rEPtR3X94snEKWBUZ4s2dA5EFVi
+         QF72vSu1ekWf2b3ni/jbcW2i7sRXUVswk1iy2LHt6mXRAKuBjp8oj92XCQ/K+qpFLqAg
+         RuodI5hmeinh5ibzZPk6ha/WfPw3t1mlttXIKlRfy7pSWHsN3xNL1/ieBnyzDDlE7CbE
+         Vs2kFQDXVFSY1+dnugWpA2qmGododm0zlMytE0/tJkxlXw5Zwt/wNVWtmDAqk2inuSYF
+         JomGQOYySRMpqkzGMH+sHumZVPvpAzHlyeNvRpfEn1xSYlqMaxVEUYuZ473joxRxVem/
+         pUSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798673275; x=1799278075;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7sNU+uM9q6fkR9+3d5+ZRTfum+T65pdlaInK1VT4msQ=;
+        b=XaWr6XP4nNjyXv3WdE8JM/+fzkHEX8pRsVwnyWkZgsTxcbqJusdh43eW37MsHlPtUr
+         dsvSH+qr/N3qB6GBHEuqG3SPdcsc6CO6cwh4tFLG0NtIRALDfFogp6JLlWMO7majLFGR
+         /fe/eWCUx23BwSm24FONS6LhPFucZfgWAjGNkSVqo9rTRXfwutJkUY9hjrVlTHJLaLtz
+         o266DtkkVdBV5pKn6seBDeIwbnu6mCp2S4QYen/l3n279mfygKk4rYAeuSc1c/6ynz52
+         qqpB71xGk3p9kduzrLcSEdsQ+gZvSTznTTnR76fPL3sDD3amfua5VHYHtzzqCu/ftaCb
+         L4Bg==
+X-Forwarded-Encrypted: i=1; AL+hErFbfx6/wlQredq5mxaSwReBby+yIwd/tdFIJ1RUmP3AMV1mX1+PVPDjjS/sc1PEcD3EYz6MgtQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHoekex6sGIcHO+eJcST/2FKbH/O8t+TTzpvW6dQIfFNT+z77O8
+	jW0sjMbMZ8WAb71xfBMKhA90oU8lEG8SbfuuP6JDUd+Wgt9XXG+9+wi3
+X-Gm-Gg: AZFdTZdAplxrBDBwoDx0TwXuoCEB9JEneB2bvxcN3E/eB9+EXLxb4rPFzzeOXX/vr1K
+	Ja4SUcUDwqZvSafjDqAb9GnNwFdPgNZWr4qmldkD/SxtOHd3I5Hat91/Kq0BSbKcg/JLUFspIKx
+	F/3c0btG4lTEfEg4mHv5SFEI/SNIApsx36/u5dsNlFxr0BvwlCL+AICzKRU9nPUl9YbK73w/d5c
+	hkFu50Xf/PSF4HQJO/z+X+QHgBpf6Jtn8iSQxL78oniGIZJeoyXlFpzRCYeZnHcPmYlXWZhi5jf
+	K8rr82yNeQg6V65Al1cfuyU2sHAhWXiTI8InLd9kUm0ZUFzJBuriTQNcRYFDOPNdf+i6Mran3iZ
+	Kbro+TpdbH44MSi7AnjdSJ16q2aq4OTzL+2J+WCT4DRGNbzI7aRRo67e02I0xv2XFxnPMhlRrsh
+	ya+nyw4B7pquwkCQzcqQfj+wKvkuBYOb/F9Rb+8ECQLUfq5dVLw4pgInvKzM/sH4t4+Md2NKKPD
+	pf9fk4AGKfydOiqUOlBSVnV9oMQYt4bCJaHSXaNr4ZbTDo24dtTrWPPc+bpekiRum7xOf/dGh78
+	Z5uSzF1/uuh8McLGfRwWPVHym68Et0xlXoDSjE73gfmmcAUUUrus6w6bE3Wbp34N
+X-Received: by 2002:a17:902:e891:b0:2f7:20be:acc8 with SMTP id d9443c01a7336-2f7722ff46cmr214792585ad.34.1798673275030;
+        Wed, 30 Dec 2026 15:27:55 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm231649245ad.49.2026.12.30.15.27.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 15:27:54 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for Ethernet devices
+Date: Thu, 31 Dec 2026 08:27:46 +0900
+Message-ID: <20261230232746.1618-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <b768de97-473c-4e5b-9ab1-324bc57971d0@lunn.ch>
+References: <b768de97-473c-4e5b-9ab1-324bc57971d0@lunn.ch>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -83,84 +111,54 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-bridge-vlan-notify-v1-1-f6ec739fe2cd@ncti-gba.cn>
-X-B4-Tracking: v=1; b=H4sIAAxENWsC/yWMQQrCMBBFr1JmbaBJQMWriItJMrEjOpUkFqX07
- k50+R7/vxUqFaYKp2GFQgtXnkXB7gaIE8qVDCdlcKPbW+etCYWT2uWOYmRunD8m2YMPGTEd/Qh
- 6fBbK/P5FzyDU4PKX9RVuFFvP9VnASppDiVNXD2SBbfsCNkmReZIAAAA=
-X-Change-ID: 20261231-bridge-vlan-notify-d173bfaad830
-To: idosch@nvidia.com, razor@blackwall.org, netdev@vger.kernel.org
-Cc: horms@kernel.org, teel4res@gmail.com, pabeni@redhat.com, 
- kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
- bridge@lists.linux.dev, willemb@google.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798652943; l=2119;
- i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
- bh=rb0+zZ3A2Ex5CYqXM3xU9I9VyyzMt8Q8tQU9jM+Z2sw=;
- b=hmUXw7duUF4DMGXLPal65j1sBgHwDqMu+I/AkVfLy9vwoK2m0lDHgR4C+YbySBzj+QFCzzpbc
- 8JC34AW8zq5BPp49qcavOPxYf6IZO21uw805E7Ylrh7hkc72xRHxYe6
-X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
- pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
-X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
- with auth_id=2044
-X-Original-From: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
-Reply-To: zengwenzheng@ncti-gba.cn
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
+On Tue, Dec 29, 2026 at 11:42:21PM +0100, Andrew Lunn wrote:
+> So if we do need to add a hot path check it should be in ntf fwd.
 
-Cheng Yongkang reported that adding a VLAN with RTM_NEWVLAN sends
-RTM_SETLINK to RTNLGRP_LINK listeners. Removing it with RTM_DELVLAN
-sends RTM_DELLINK even though the port is still present. Both events
-also lack IFLA_PROTINFO because br_fill_ifinfo() only includes it
-for RTM_NEWLINK on a port.
+I agree, the bridge should not pay for this. But mirred gives the same
+packets to the bridge and to bonding, so nft fwd alone is not enough.
+Jamal, would it be OK for you if mirred gets the check too?
 
-br_vlan_rtm_process_one() maps the VLAN command to a link operation
-for br_process_vlan_info() and reuses it as the notification type.
-Keep the mapping for the operation, but notify listeners with
-RTM_NEWLINK, as br_setlink() and br_dellink() already do.
+I would start with only this:
 
-The report described a multi-agent workflow and QEMU testing.
-To reproduce, attach a dummy port to a bridge, listen on RTMGRP_LINK
-and add and remove VLAN 123 on the port using the VLAN API.
-On x86_64 and arm64 QEMU guests, both operations now emit one
-RTM_NEWLINK with IFLA_PROTINFO. Repeating the add emits no event.
-The legacy link API still behaves the same. The test used a standalone
-rtnetlink client, without kernel instrumentation or error injection.
-Kernel selftests were not run.
+- nft fwd, nft dup and mirred drop a packet that has no Ethernet header,
+  if the target needs one. bpf_redirect() already does this.
+- When mirred gives such a packet to the ingress side, it adds an empty
+  Ethernet header instead. A drop would break [1] and [2], which
+  redirect from a tun device to the ingress of eth0 and of lo.
 
-Developed with assistance from OpenAI Codex.
+Only packets that are redirected or mirrored pay for it. I tried it, as
+a test only, it is about 60 lines. With it, redirects from a tunnel
+don't crash the bridge, bonding or macsec any more, also not through ifb
+or a shared block. [1], [2], PPPoE to ifb and an MPLS L2VPN still work.
+What stops working is mirred from a tunnel to the egress of an Ethernet
+device without vlan push_eth. I haven't measured the speed.
 
-Fixes: f26b296585dc ("net: bridge: vlan: add new rtm message support")
-Reported-by: Cheng Yongkang <teel4res@gmail.com>
-Closes: https://lore.kernel.org/r/20261022091618.3651826-1-teel4res@gmail.com/
-Signed-off-by: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
----
-net: bridge: use RTM_NEWLINK for VLAN membership notifications
----
- net/bridge/br_vlan.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It is not a complete fix. An unprivileged user can still crash the
+kernel with a filter on the bridge port or the bond itself that only
+removes the header, like vlan pop_eth. That could be refused when the
+filter is added, so with a one time check. A few setups are left too
+where the device type doesn't match the packets. I would look at these
+separately, and leave alone what needs real root or only reads.
 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index f88b8c0d4da0..ecc8854d7baa 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -2295,7 +2295,7 @@ static int br_vlan_rtm_process_one(struct net_device *dev,
- 
- 		/* notify first if anything changed */
- 		if (changed)
--			br_ifinfo_notify(cmdmap, br, p);
-+			br_ifinfo_notify(RTM_NEWLINK, br, p);
- 
- 		if (err)
- 			return err;
+Is this first step worth a patch, or does it cover too little for you?
 
----
-base-commit: 6fd6541e74a6a6b6e5d5683230fd2df8d6eefaff
-change-id: 20261231-bridge-vlan-notify-d173bfaad830
+> Does the qdisk look inside the frame? How does it know if there is a
+> header?
 
-Best regards,
---  
-Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
+fq_codel and cake look for flows, but they start at the network header,
+which is set before the packet gets to ifb. So they don't need to know.
 
+> When does the OE bit happen?
 
+Below ppp0, so packets on ppp0 never have the Ethernet header.
+
+I won't send a patch before there is agreement on this.
+
+[1] https://github.com/nanmuyao-tools/ghostwire (README.md)
+[2] https://github.com/1orz/tailmask
+    (patches/0011-router-android-vpn-ingress.patch)
+
+Thanks,
+Minjun
