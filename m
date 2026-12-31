@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733077;
-	b=RKWtmrdQA1sDbpg40CJpY/X8JQu3QrXR/c8t5WKLiXeGFaE9CP/HGvKv4qVB0fA1UOTR
-	 maC9wNzuSwn7dDpEhejkTaYmEsKibFEq3ub4FFSiBq2Uvif6MHvuaBa80VL6cCTL9YAhj
-	 1DNkm8npOfjegx0MUWPZcIpd4zTTwagHDNite4EgyBhorZIjmHPmh6xalrAaMdBcBm6VL
-	 nproT3BnoML9ZDNhslN9dvlrEY9ABgJtcxsD53ZCN+pBJuEX3Xnpc28ZHOAUyrofyl3RG
-	 GozQJ+JO0SXI+3mN3eKkeLrKJ8gcZRaRJpjDIgf/7T+y6+dKomNnp05D7wZDxxuSRmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733077;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798735400;
+	b=xLy1QxZvfxFNx6hRF72/vFWCZ82tMOZdnsQMJ5xfns1wONANeJoMWxDwxYfFaeAiJ/QR
+	 Y517EwG4iCFF79b2QulcUBw2Z4mT0WRztaPQWPKJfxQoAtmgBytyAOjBA/o8VhXik+GXK
+	 4oyWhrJi23XPjlIEdH9OkSTqSrO5NCjMP+YlTJq3QIvUwemJcZT3Bt4+DxztqNmBKBOMP
+	 ao/FLazvyf+LXnN+9mH7MUgQ2w/EiAqAZbSqj/yK9wjEYAJjYrx6q9nGxkXUybAXOc16a
+	 K1K9slpxD1O3QD5wffRYhyBAdPtR3mzsvQzZOgTB0ndP89rEY1aRJ8eXPM/bw1gGycw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-	b=TB73YqKFnoF3cGfb9OEwpFQWxhxNtNdQp0pqRyHUGcG2H3BvAzYGhozrt3dywMjMnQNQ
-	 dBFI3dlYALHvH8r9vX8oU+UPqfNaZdD2U+1MyvCDEyP/CiZJ5QI3+62Pzm81ugOqt1wEh
-	 4TYHsOACYakkXNsqNwoZWLPYjLx+OEa/3MmlWcUDuSXCiHO/16eOwREqrgYgfip2nwwZ3
-	 sssVh5dRA07tmemBKO8HGKu191kSDSxhB6S4p/0oif/86Ai7KrAPApZVxK1dzoLoakKjp
-	 TXZS2bolhGEh6yyjPCSkmEOV1CR66LOQs8NNNCAgaTczs3wD9DwuF/oUxOtKLpzCBfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b="Z6WiVO/I";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+	b=3lDIewgmT+gn4tzjDUlk1bOyQ4zOXkW9JraO+lHwk3RHG3mbQVUhl0KBgFxLPVhJwph6
+	 zQyfUIMpyemzmwnozPO+thP3OUlRPBjSq/1QVbwwax2Zwq1cyvmBtdB7ix1uCdrIWORje
+	 yzdWb/PEVP5aR3Z6tSCTqA9cIyIDpR7e2Lo8dQw6L8abbfoLQA7TKGcIErpceovMsRGpG
+	 4lGWbe79lBiA0yWs/h5E5Ds+V1tCt3+ISoHw1JnzjfTIXbRBMGJjV6Yg3t6znrt4f8YeW
+	 bQoEjZJCYcY3Qlm9azmg481ufA+3lcv1naTRFj8jhf9TMVWNqbhEW4RRMJra8oOyi6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmPXTZTK;
+	arc=fail smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03499606A683
-	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 16:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03499606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4AD606A683
+	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 16:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4AD606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Z6WiVO/I
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so55738195e9.2
-        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 08:04:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmPXTZTK
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso4437322f8f.3
+        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 08:43:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798735399; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VoMtk3xePTPegDhmM5sLNoazeS2PTXr8cv0jIOyR7EznZ1kGrILwvkPcrO9bcHQ9Cw
+         TXdaV2qUzGM/1qLG+FLIbInfvuM/ka5ABQDtIIKqaXXxKM14AtQPhWWoMpMBYGboCfwd
+         CEzZ06nZB7rxoOZreEloUALX6g8HH5wCuhjHydIunXdkB/lQxTEEZuMHKbRYDIOe45Oe
+         AsvRz3iKV00RdHwLoAzPupSUV+ffkVHsjHi6WckTJXNyGVKwHi4QuSFZJ8/2rG7QILpk
+         RBCscNry3c1sUX8nVxUUtAmZwLGB/KL7lGBh3AxzSb9nW1VGNRJpv+XyIgb1m5qbopyA
+         /1FA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        fh=avCvZbEwqT7Aja4p92oGffkbsYVwAgIkDj63ZkLM7Z0=;
+        b=rZjpz4QFEI5g5ky3eVcBMGP/E9FTX5gFSArIrb3tvCljT+2Dz75pu+bQaiRMeX2wAV
+         ID93HqPrHwKpsVb1rLKlQukutTf47TzPL1Q7xM4lN4qPM+YCMRWIm+UReRCXkvHFzcwX
+         i9+skgOZWT6aIh/0ae4vDXYROt7KMx/jbt+pjPs/lxsi2TLxLNEbbLm59xp+EnMPb0/9
+         YWh5EbIP2nb28hPahO6lxmjj7qI89kW4uRksMZiqk53nrRcNtPuqofrpCmJtIWWAWeGw
+         NRwk8HBUcEeLCgVdw3/vEGtwIUO/J8HWHRSm/mQrb8YJfGcsRo27KKyVXPxAqPOrxnH0
+         mGnQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798733074; x=1799337874; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798735399; x=1799340199; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-        b=Z6WiVO/IgPki43TUEzDRDniV5PszjwOz3aUKiHkwbaxOs7HbWsiWugoq2ePGQnZHIx
-         4A2dwKZETR9eCQdIgE1NrCudjlyo5+ke9ipdgADb7bK9COGD0zhH0Ky1lQ93Zu3zUOq6
-         RxxmJUxPbbMTkJgVkZT4wDfXXwsOBhaR0eTf4XIMGjRRl9fRpiJWEBZFSYRAnhkEwi9v
-         YuWcjdTAJI0JrJRcK4fTPA8wriKL08Lo62EbHCF1iqXNOutsvsn9XOFwRzdWKrbzd6ot
-         /VrybsoDJuOYG8rUdn99ktSD7/DimroFHWGkVnyIiIhVZkknDlFZSufDtxE6tnGpn7UY
-         5ZFA==
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        b=ZmPXTZTKQ7+sGiGwIJUch/Lj34+ZcjSpOyhUmX8ASJ4Cm1lGr3Cu/3iyXWreGzJHSs
+         aS6/B9wwepFzOPkHECoGZi4bHRc7fFbLGFAZa9R3MLX3/II0abAx26RCdxysn5NLY4Zh
+         AyzCApfp9/BqvlItdSX/tdjEnLv7YBrtkIvr6UFkN6QisLEFJ0bOvj3tXA8yIT7qTCtb
+         1I36xG9qxgFu8UbfpGufYLWB6CwXlgmOCDL7j5UpNF8zMtY8cLXbn2GZLoZzqxcnsSXN
+         BYVvrQHvS1pBSS//cV/d6sjf0WzKmMxmnBvAR/6dUVm7h9h4g+QzQvs4AyJW02dZ4b/H
+         mbMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798733074; x=1799337874;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CU+lMX8RKh8RV/JaudXwHmljlIB5r6IjOxGtb3ZnmLY=;
-        b=ay+SuNvl5ZHybl1bssVR4ZeDT4V4nWiPC/AUrhcGsYbIKKTMTTg86Hr5dzxYSMhpXw
-         WPx7rWCQI3xr/solPHzURv9ONNzvi6lss0st/0z9cs3QVrH+YLxkL6zb8XY5A+J2k0VE
-         zbRNKljXCwg0gULGnt43ijQ6NV1vI4WH0mwrMbJWkXzfNWENw3boEzQr6Fj/D0TnZW8I
-         0c54SW0Wcttn6v24rEW9rufujlVdB3gQ2Xb8GTZ1IGn93vF7qH8979wOWiFgVbOs7m/q
-         VBKicukieywVlcqSiSzoRp8rFUe9CtGKHJkQzOkN1r8JcCCvEHq2o1qMQuyrM0Lpv6Fl
-         R9Vw==
-X-Forwarded-Encrypted: i=1; AL+hErFIBn3WRCT7cgsIHVYguBoOsiM3UaNGLBaWyw43vdJgQ+NMDgteOE8UcnpUP/6Jj3MOo989OWA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHgQ4EzWUlAz+bSwMQM49izGIJ/dkZ8WR8VcCzQLUb9FjFOqQXN
-	YvHaSQEp9LLMVv+dy7Gm8GFNCl0W+wxrvTtvsnrRHAAwjmPDTdf1nHZipRACknN19P4=
-X-Gm-Gg: AZFdTZfQ39Lqwkts7htMY5GRBmDqlWQJP7yKvaav7+KNjwFjlz+3gv5a2Xs06V2gfE4
-	4/hC3HQ8m06swNS7NcH3lROAiAig8Jgmicu/0JfobLrkZU15rdM98UFPDEpdpPOVRXAgRdmTiaR
-	7NM3lyoDLaegoN/taEvAP2xb80IdZBAYH+s/EVDxyGtMAAtajvdWGxBjpuUivN6UqH+/FB/z7Sl
-	fGcmI+n50zSZ5uXT5Dn1+VSlWZFodw5sCgvoPu9v2pWfGm9R6xedfLy2x7SPiraM+k90zkTGVS0
-	0IEsTAbVatWB27A4+koHuk322bfUeNJxVxtAaT8fRv5rATavvsrGMjStRU1vKxhPPAOoS8l2TlM
-	XYNnJ9fjvjEBJwe70618KQ67TfH2L5XJb3ctbMxHdXSl0U3ZY5IFtPM6oLyjAX8w3r/Dlx0gBVg
-	8FabMAopLuExzoUCtfrJJ2/Y2nX/lVZOsIiiafRjaLcmpq6YwC96sJ0pvoi1Vsk9+78celeF5Mp
-	+TUc4oWaUgrlLcMtaiD7gyn0FYBNSHP7U01lu4L5HukmKhTDIyzsF3m5ssLScVNao085HNFrjYA
-	6yJlSDvD+K+vwtKkJv9pxGvPcDJidGpM07isMlzrO+UFUsCkFBSR6NgvaFJ53pQRwEN1/hOdBcv
-	3
-X-Received: by 2002:a05:600d:8492:b0:4bd:cccd:44f with SMTP id 5b1f17b1804b1-4bdcf8b8a7amr308514235e9.28.1798733074102;
-        Thu, 31 Dec 2026 08:04:34 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm715971255e9.10.2026.12.31.08.04.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 08:04:33 -0800 (PST)
-Message-ID: <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
-Date: Thu, 31 Dec 2026 18:04:31 +0200
+        d=1e100.net; s=20260707; t=1798735399; x=1799340199;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=agiuShlFKNsIvt5ndBCPhN066W3hmFMQL6x8q30uolA=;
+        b=MUgCOQSdFvP2JjLlPVV/fP4A5clIJVEQHi+Y0nwT2F4vX9Sc7h8Azo5iPaXtwzOPN2
+         EHpU5c73Ds3zTT1r2prYLfy+BY0p2WHdugXkRgJ8TTYTluoi1RO8/neeYEqi4K4+Q13i
+         3qH1NRGr8vof5Ytwx6um8nlXcMdYByRwslpfUIzWXL/qn3a92qik5fO0enK/EfyMbBMp
+         BT+uq/WX2Ilg7aFFvIyMxkIvnRf6zrS4+0ZDWk3vNLNpUz5Kxg2f29SZfesUI0XrPGhp
+         RXTRZ/3YAn5C3P07XQBVhMv4WDo9y9+8ju6LeD5H1iDA6P+D33I+lKprNrYLpFdUr3zc
+         8I9w==
+X-Forwarded-Encrypted: i=1; AL+hErH5dpBSdkZSykocqigcLnLvoGDqy3r0j6SpvnRtCf35MU+2ULUUeVNizz/m3S+RQH6UAFvddu0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGnf8nMbKrQJxjAgzRe8jcjOco8XR4vcF8kh9Ug7fAj4MMvrjnj
+	4sDjCTSl/ORtzimfZBOt3uBI29jVCUAowrDQgRQx2Fds1V31SwKcX4gmW62P9PrM87YgDi81RBP
+	PRwzr2EvXYO/DASeIovH7taZFmvDEpVk=
+X-Gm-Gg: AZFdTZe2S+ZvaJBZcSsvqUnlGO9/P+CtCUPrabfKAs8SeQfgnZ3IQfbpNrMUmew3Rwf
+	I14qubSxracPXxgjCzrzvo8tPK/eGsFf8UhDMgtb6M7ywyJRznG731MNMBuu42q90QEaoUvQZx7
+	IjxhfcfM5Hpj3g8EdkCB5K7buzGTtD/hjEvCbp8Jkcqsb+SULCCBJb15/zE08GrKUsJBWF2xwHO
+	IzAxnaeNBYc3E9akV35ApOGQ1M7ZM8OajGNs7WgmDkH5/dpUing1ta1HUt0aZM3Jjv3dvRKlGp2
+	syv7E99Ik8LDDJ6IgO72gMHUCBiYjLCi9WFo/+3yeSUXDSuIba8E0418dATXeyeMBKhjUsUF7lw
+	YgIPzI+aRODiCyC4Izn1HujCh7OrHintwx3Nvh7YS8FnZuquPK77VyJiqEnYUBeP7LUYoAUJLWT
+	xCKzgnDbjlQnFs
+X-Received: by 2002:a05:6000:2881:b0:4ef:b417:8a8f with SMTP id
+ ffacd0b85a97d-4f00dbfa333mr40893606f8f.56.1798735398777; Thu, 31 Dec 2026
+ 08:43:18 -0800 (PST)
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -93,104 +104,30 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before
- forwarding
-To: Nima Shirzady <shirzady.1934@gmail.com>, Ido Schimmel <idosch@nvidia.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, bridge@lists.linux.dev,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-References: <20261231153734.410780-1-shirzady.1934@gmail.com>
-Content-Language: en-US
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261231153734.410780-1-shirzady.1934@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261231153734.410780-1-shirzady.1934@gmail.com> <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
+In-Reply-To: <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
+From: Nima Shirzady <shirzady.1934@gmail.com>
+Date: Thu, 31 Dec 2026 20:13:07 +0330
+X-Gm-Features: Aa3M54o8R6EIlrLeB34dERPbfkr6jvu1C0aZr1aRCCGwFcXPzHMQ8YGogfemDcY
+Message-ID: <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
+Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
+To: Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/31/26 17:37, Nima Shirzady wrote:
-> bpf_sk_assign() can attach an RCU-borrowed listener to an skb at tc
-> ingress. Such a socket is held without a refcount and is only valid
-> within the RCU read-side section.
-> 
-> The bridge rx_handler runs after tc ingress, so an skb that carries
-> such a socket can enter the bridge. For a unicast forward, and for the
-> last port of a flood, __br_forward() forwards the original skb rather
-> than a clone; br_forward_finish() -> br_dev_queue_push_xmit() then calls
-> dev_queue_xmit(), which queues the original skb past the current RCU
-> section. The skb, and its sock_pfree() destructor, can then run after
-> the borrowed socket has been freed, i.e. a use-after-free.
-> 
-> setup_pre_routing() already orphans such an skb ("Must drop socket now
-> because of tproxy"), but only on the CONFIG_BRIDGE_NETFILTER path; the
-> native forward path does neither. skb_do_redirect() and act_mirred
-> orphan a prefetched skb for the same reason, see commit 47a06e426ed8
-> ("net/sched: act_mirred: orphan a prefetched socket before redirect").
-> A clone never carries a socket (skb_clone() clears skb->sk), so only
-> the forwarded original needs orphaning. Orphaning earlier, before the
-> rx_handler, would break local delivery, which consumes the assigned
-> socket synchronously within the RCU section (br_pass_frame_up() ->
-> netif_receive_skb()); __br_forward() is the single point on the
-> forwarding arm that every non-cloned skb reaches.
-> 
-> Orphan a prefetched socket before forwarding, as the sibling paths do.
-> 
-> Verified with KASAN (generic): a cls_bpf filter on a bridge port
-> ingress assigns a listener to injected SYN frames via bpf_sk_assign()
-> with no action attached, so the frames continue into the bridge, which
-> floods the unknown-unicast destination to the second port with the
-> original skb. A plug root qdisc on that port buffers the forwarded skb
-> indefinitely. Closing the listener, waiting out the RCU grace period
-> and then releasing the plug frees the skb afterwards; without this
-> change KASAN reports slab-use-after-free in sock_pfree() from
-> skb_release_head_state(), with it there is no report.
-> 
-> I investigated this issue with the help of an AI assistant. Prompted to
-> sweep the forwarding paths that can carry a socket prefetched by
-> bpf_sk_assign() for ones the act_mirred fix did not cover, it identified
-> the native bridge forward path and drafted this change; the KASAN
-> reproducer described above was also written with its help. I reviewed
-> the analysis and the patch, and verified the fix on a KASAN kernel
-> myself.
-> 
-> Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nima Shirzady <shirzady.1934@gmail.com>
-> ---
->  net/bridge/br_forward.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/net/bridge/br_forward.c b/net/bridge/br_forward.c
-> index 321e634955..e2d70637e3 100644
-> --- a/net/bridge/br_forward.c
-> +++ b/net/bridge/br_forward.c
-> @@ -14,6 +14,7 @@
->  #include <linux/skbuff.h>
->  #include <linux/if_vlan.h>
->  #include <linux/netfilter_bridge.h>
-> +#include <net/sock.h>
->  #include "br_private.h"
->  
->  struct br_fwd_dst {
-> @@ -110,6 +111,11 @@ static void __br_forward(const struct br_fwd_dst *fwd,
->  			kfree_skb(skb);
->  			return;
->  		}
-> +		/* A socket assigned by bpf_sk_assign() at tc ingress may be
-> +		 * held without a reference, don't let it leave the RCU section.
-> +		 */
-> +		if (skb_sk_is_prefetched(skb))
-> +			skb_orphan(skb);
->  		br_hook = NF_BR_FORWARD;
->  		skb_forward_csum(skb);
->  		net = dev_net(indev);
+On Thu, Dec 31, 2026 at 7:34 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> No, this is *NOT* a bridge bug! Sprinkling these orphans in various
+> drivers is absolutely the wrong thing to do. BPF sk code has no place
+> in the bridge whatsoever, this must be fixed at the root of the
+> problem, go and fix it in bpf_sk_assign. You can check my bpf sk
+> reference patchset, it can be augmented to fix this too.
 
-No, this is *NOT* a bridge bug! Sprinkling these orphans in various drivers is absolutely the wrong thing to do.
-BPF sk code has no place in the bridge whatsoever, this must be fixed at the root of the problem,
-go and fix it in bpf_sk_assign. You can check my bpf sk reference patchset, it can be augmented to
-fix this too. This patch is also wrong, but that is even besides the point, I'm guessing you will sprinkle
-these in OvS, macvlan, nft etc next, which would be wrong, too. 
-
-Nacked-by: Nikolay Aleksandrov <razor@blackwall.org>
-
+Ok, the root fix belongs in bpf_sk_assign, not in the bridge. I'll drop
+this patch, and I won't send the OvS/macvlan/nft ones either.
+I'll read your sk reference series. Do you want me to try extending it
+to cover this case, or are you handling the root fix there?
+I have a KASAN reproducer for the bridge case. I can test your series
+against it.
