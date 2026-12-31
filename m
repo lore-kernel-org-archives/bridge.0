@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798690351;
-	b=MlxqGTrcjg0RkJZBrdxXa7ODY2uEfp4cN8ElYZctsEpbJ2uQkB/lcOwqmO7fJStpUGHP
-	 o+AxBI1jGofIiJ12jfqC9tFAZJ6Y8OIOA632iMtoo4bBuvRIs1e8p6uCeWiS460uAj9sq
-	 okkPF9cC9pu8zgNTXRk82TYJgZfRJVcx06BNiGDps1tRyB8iym8boGByr/eP+7y62Ih+6
-	 dwI2Zqw/lL7NEht0nfVJ2xeWDzu/i23OhwekoxAvGDiX2bvmBuNO1fRw9QyG8dwbEAFLf
-	 URcvrAL6i7Kywcs2m6HZh0J7jXvz9IFlw+Zv+SVwvdCl+VMZ+zUT6sG83H0LKY3dkXQ==
+	t=1798714637;
+	b=RLxqKsJIzexYY4v6/8/IruJmA/nAigzRnQ6gbgABjQq1YPeBUyeAOsqTCp0l3MwZgoYP
+	 7Tx2rwgdWG3K8jYCjlVd63nMmtp+k3o91nE36x8p8vrd5dBqvGPhtG8zXKwW69xvGh8K6
+	 htvtEXRk4u/v+rWEpOrYsLnXnOPyZ1NiHrCknUaLgN0m9ahTr7pxyRCtlJnk3zMN7lt4K
+	 PYut+kdpeR0dDMoW+BVADswkILWCYFW2SiKNpwT9s0/3/2sspHWrsGg90wh2OfoovIi9s
+	 0HN1AK/vDJRBZlzRCM+HICy44Lv6VBkECwzgvRg0uugEe8GLQwiQQnZprgYARpQOE3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798690351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714637;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
-	b=D3T1FCkxiRKYQ+R/LTSSZUQYOn1qk+nxdecU3+/QWMAuPqEmjJoxCIYsO3L2h+4PuL7F
-	 5pA+s5Y9XZ46buKHt3eV1hvGlEo0H2xYn2kgA+NC/i2Sv8DUsQm2hviInYsANs1TENXB5
-	 2yxuW++KFmFiE20My50rDc7szvq5oJauJWrWqhoHFr4U/oOpv3b5RPZ9T1SxoXZewbvEL
-	 KbxxPwjBjLAY/F6D9zeJ82hz0E3sa7sefv12GUHIMimq7XQbAcTMciw3TcGzH29M8nR/v
-	 LfUgHDucq3HFJqUhQwigXSkWSbkuY9pC4LqnTq/29IBxbUNMcooFFqWC0+boCOFLZvQ==
+	bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
+	b=t20xTUXZNOPCdq8JkEo/8obsIDIIJltFexI14w43y7m8IuZ10Nnffraj1KEjQGkZTAYY
+	 iF/Ylb13sLcr9/t8YSC4SZg4ob9sUH/K5Uxhgwv/8v/hJrTIpkn+wdEC3oZJpap6NRp6/
+	 jyCACxA2sdRZ8MDt0QiNi7sjuvU2p8zgOG5feJtXh96Ph9zq/XKY6X/D0B54MzLk6CbmX
+	 Do6Ja7LzOeOWDQ84myYLSjJUTEoWJTK/duzPS5HtaxXKf5fqUGFwgmC3ha6xmggEbHIKs
+	 M7roNgjTDkFdZkgEhKtnOuypAPOc6nP8LGLi/qn4saWNKb53YxUhfprBF3gEy+n/fUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf26phSI;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EbIyiq5X;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2934606A683
-	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 04:12:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2934606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB00606A684
+	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 10:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB00606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf26phSI
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f717c964faso62522255ad.2
-        for <bridge@lists.linux.dev>; Wed, 30 Dec 2026 20:12:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EbIyiq5X
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a456f1491so187174eec.1
+        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 02:57:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798690350; x=1799295150; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798714636; x=1799319436; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
-        b=Bf26phSI1tVTvVCojKZk3raovseYq3T6t5l3iof8hhA3zc3O8T9Rb2eH1l9PVj8UUg
-         0IID+0X9Wrm83qPGZD6hmhtDYCEOIzfm55hyA4M4AU4i/CnV/Am7f6twKNYFyY+O0vjD
-         b+Ubvd2TNWX3QMgcctrZlNQbUKa+rTwG+wkrBFE4gg179Au40VuEhHdWGiwNLHuPTo/1
-         biI7d1pE9tsh8Xthw8ScTiB1B/Pgi1xzl8lk95S2LPNyH4VRD7aZmo3DDFYlUP+O5owL
-         iVrz8nu1aaTC80jktkyf+hK9pNoBlq+Dpe7VKsbcVWoMXAXKVIhB8MG/RYg8g1ALBHIF
-         ckmA==
+        bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
+        b=EbIyiq5X7wxhT5QfEf3NlK/61v2zmRRr5bwgBzurgw6Y+agYNJx+1Vb89ZApSX9lSw
+         TvlqzuMy/iy/fLrJ2IWHWrjvDnYbfrkAh9grTVo0b6/LVzVDWmemppXSrcq0auBF8BRX
+         kBAifAQOtVP4uGXtskO3l3el+8clXuKIi6Sz+PSA8LjW98LDIu07lnh/1l665RAk9prO
+         Oh7TSOID5R0i7Y9mHM3mylMlV7YGAWCGt7PIIvIwkwclZEMldNc3tKeds7MAs9kzuhmN
+         mhQw2xWyBUSSdpOSgr89DgrmtEYd/XaMlq7lMf+IQqXCy4dZGW1bjQm98b0izoWRgbSL
+         ERKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798690350; x=1799295150;
+        d=1e100.net; s=20260707; t=1798714636; x=1799319436;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
-        b=Nwnf6uO7/H1Sta82oNp6vGIAM4hetIKzWkJlhkqQbKKUGnF4elJkOBxIlG1DCGSRaK
-         qwqd+ZXg0qKarzC2GiZzao3WcCTFsTdkULoold8YgXnA74WDGbNf4quWvGeBRm185XPq
-         IkI2KKQRhieKZCV1tXqHJZRA8rIkl6N/ygQHJYZp52YTjkwUZYD023bv3+XdLKu090EW
-         nKtUCezIp37Q5lSlk6HNiA67JIXxi0s5pfqUNjrNNR6MkGpaaIw3SZDferXXue/FJ1Bh
-         WDurIWV/TppN+BQqILLHrYXbhjgFagWshtCdpq3Vxg312Wbl34aval/oYolXrM7qjc5r
-         ScoA==
-X-Forwarded-Encrypted: i=1; AL+hErGWb19E+Jx0uZcEcP5hOfDhwyC0aKgkUPR59dS0ChjLDYp65i+hZAfktA6SqEChdUfzmDXuLEY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGqYJ9okwEVTLZilho/u1r0WDqtE29/liUkCBomYMmq+jic0tDt
-	aDNylGGMCEjOdPtXIS7MZv3Iwe329Me1FAjWiBQ7gycIdjyHIFAvRXxn
-X-Gm-Gg: AZFdTZenZLN2VN2Set7edym3WPUSXJ11AoeTvOboP4Jqz1XSxR+w1xsMJoEkxeTS66l
-	WitiWC20xTNl2qkK0hThuNyQ6gkphfeKIWoijtpLWWqvBUlITz48oxnpSplsHCTeqiU3RL+7qb4
-	CCpi0jkcYjyQfVYktp6HYBX45e7TpBmNGR2m/E6fw+R99csoopAI87KMmzYuKR5qVaGdec9oETY
-	/DGpB1mGftJuHpNf/15AhCd0o6QlekYjpS+D/hl9w17oQS153T4jNfnci87l5VE6iaaAC9lFx3x
-	dpAdg5sU4gHnmzWOCSOzlGON4kjqsbSYqOwVjoIWWipY0ciqpC7lMU2pvhMFwY/WrPZPgr0uKyo
-	xOxs9wxYvyHFP+H1UYRi0NguO7vLn5oh1q66OpXZfz1uWM5GbmXHZ8Rvp1SYD23tRFedIgsWBEH
-	XUrc5YNnvyiRTfwqLbEGB8hdbiyEL3W2snBKECb0wbaTIlXxzy15w8Omut3lt8YBCz5R2RKrYX5
-	hsR8BJZA+OM48nvbQQbhkdlWI4K6KrruBk2bELT7aOFzga9HFFXZMVkwexe3gSYWFNEUT1qNoP/
-	HgWiieY0qP7ET2xAqVKcvTLsIYCUvU+gz+SmiLDHbfGpTbOB+/4+9BamoeUwUPRI
-X-Received: by 2002:a17:903:1cb:b0:2f8:95bf:cac7 with SMTP id d9443c01a7336-2f895bfcf73mr9571955ad.50.1798690349919;
-        Wed, 30 Dec 2026 20:12:29 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm217437195ad.36.2026.12.30.20.12.25
+        bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
+        b=wzIzUIAezQKNplheP0Cf2s3Ks95ia9BOtT+qYlswsdShNyVEcTJaf8XuowobI8LB+Z
+         TosogB0QEQSDN6y1yTrZJsHpYFKO81sZpyZRa/yEN2mKP/gAjrQbgA3tqSrwJBVyjHFv
+         AOdpkOPd6gQuAvzVBqiwSeORh9V9SbIeYflusvBPT2+VUsUOa3YZJg3nbvjMZT1Q4e7l
+         3bJVhZahsnlUq5xEF+rWAlBGNREAhbXKs6PLaQlZn8hD/fjHgtmdQiTilsye58QBB4u8
+         PDAyhm+rYVrNkCDKDOe1dSL30FUBY62rXlpWRnr6XWtWPOhQiWi7t+PuuQWE5YAfqW4v
+         vvig==
+X-Forwarded-Encrypted: i=1; AL+hErG+e/eNG7mF+qfM5mP+oCbwZGNAX4kGYZXC+I1qtvsQjuyb52rKwXYW8PWvMLkokB1ST24Ls+8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHUN1ftIT4KAzEsEMHPApEmyD46BOJB6IFzS0G8KJxG2vvdAVdD
+	pcceoI0Mgb98ZM022cKOAfMHYQp9bqlcbJhvcCHBRdkB5tquZaRC7fmZ
+X-Gm-Gg: AZFdTZd1XpTTXJAp0WcyzOB5JhWo2qtb4h5EUqug4VNf7WbNXicIbQVJaTf3Q2hEMLh
+	PYteTy86Yk3CzB624Vg3MG3R9TI24w08p7PHkm/uFWWqOpRdNlxDe/Q9Nbug3um9CBEDntswVRJ
+	JyBZMTfZDen8gKeH+rCrmG6+/kXpZghzFUsR3Rs5IOfpM8TOiP/28xqLpDYQBMKWw0r4YlELiw4
+	KQSVykV2aL7WyHiD+Q+Tfn2QRvkjLgEo4hO0miTBBsf82c8/JmJ/kuw3ALdCoO8A8MtAmfsZh9K
+	jV/4m4lg/uStZUMiSK4MYWRVIXe4W5a1OD0L3DjkQfZGSkZr/vjQbOOraHLrdxl+dSmS/vLtcvO
+	ojKnzrrGCtzuq10OSMkKyId9k/Dg/NcQGC8d71Yj49ZK2nQaP8PFNulGR2F+houeiZ8l/VKsrd9
+	eibHKivZyCnpNMkx41kUMUn9TMz6Tn1pwn1Qz35fJFsut/YPDAD4ik89SZgJSkdpz5ZgzHE5yHy
+	85Zbkh14L/efbETDzhGEpKwyCN51gYFvsxbBUa62WxS928Nk4365ScQdoCWzaVqM+fTcDGdTvKP
+	qzytqPN5h6k/+mMyZLhvWCDKqfj0kOg3Z5pASwwzoIqERpdxwFQPWpKbYXtbO3RF
+X-Received: by 2002:a05:7300:e686:b0:382:61d0:f375 with SMTP id 5a478bee46e88-38b18205cbfmr46812916eec.7.1798714636306;
+        Thu, 31 Dec 2026 02:57:16 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm77259929eec.29.2026.12.31.02.57.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 20:12:29 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+        Thu, 31 Dec 2026 02:57:15 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	razor@blackwall.org,
+	horms@kernel.org,
+	jiri@resnulli.us,
 	bridge@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for Ethernet devices
-Date: Thu, 31 Dec 2026 13:12:22 +0900
-Message-ID: <20261231041222.1193-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <c23ea81a-e34d-4934-b495-ca90ca5af7ac@lunn.ch>
-References: <c23ea81a-e34d-4934-b495-ca90ca5af7ac@lunn.ch>
+	karol@lacina.io,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+Date: Thu, 31 Dec 2026 10:47:21 +0000
+Message-ID: <20261231104721.337016-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229112549.769437-1-idosch@nvidia.com>
+References: <20261229112549.769437-1-idosch@nvidia.com>
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -113,46 +110,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 01:03:21AM +0100, Andrew Lunn wrote:
-> Where did such a packet come from?
-> Is such a packet legitimate?
+On Tue, Dec 29, 2026 at 01:25:49PM +0200, Ido Schimmel wrote:
+> Frames sent to the LLDP address or to the Bridge Group Address (when STP
+> is enabled) are passed up the stack on the bridge port without
+> traversing the bridge's LOCAL_IN netfilter hook. Only the destination
+> MAC address is checked, so any frame (e.g., IPv4, ARP) can bypass the
+> rules configured in the input chain by using one of these addresses.
 
-From a device without Ethernet header, for example a tun device or an
-ip6gre tunnel. It is legitimate there, an IP packet simply starts with
-the IP header. So that device can't drop it. The packet only becomes
-wrong when it is moved to an Ethernet device.
+Reproduced and fixed. Tested on arm64 QEMU with KASAN, on net at
+32e1a4804, before and after this patch, with a veth bridge port and an
+nft bridge input chain.
 
-> When a tunnel decapsulates the packet, does the decapsulated
-> packet have a sensible number of bytes? etc.
+UDP to the port's address, sent to each MAC, with a rule dropping that
+MAC:
 
-For the devices that carry Ethernet frames, yes. I sent frames of 1 to
-40 bytes into tap, vxlan, geneve, gretap, ip6gretap and L2TP, and all of
-them drop everything that is shorter than an Ethernet header.
+                              before                after
+  stp off, 01:80:c2:00:00:0e  delivered, 0 hits     dropped, 1 hit
+  stp on,  01:80:c2:00:00:00  delivered, 0 hits     dropped, 1 hit
+  stp on,  01:80:c2:00:00:0e  delivered, 0 hits     dropped, 1 hit
+  01:80:c2:00:00:03 (control) dropped, 1 hit        dropped, 1 hit
 
-nft fwd, nft dup and mirred also put packets into an Ethernet device,
-but they don't validate them. bpf_redirect() does it at that point.
+A packet socket bound to ETH_P_LLDP on the port, 20 frames sent:
 
-> But it makes no sense to mirror an L3 device to an L2 device.
+                              before                after
+  accept rule                 20 received, 0 hits   20 received, 20 hits
+  drop rule                   20 received, 0 hits    0 received, 20 hits
+  queue rule, NF_ACCEPT       20 received, 0 queued  0 received, 20 queued
 
-I agree, unless vlan push_eth adds a header first. Then the check can be
-simpler than what I wrote: always drop the packet, and don't add an empty
-header on ingress. I tried it, as a test only, it is about 30 lines.
+The last row is the case Sashiko raised. It behaves as you described:
+an LLDP ethertype sent to 01:80:c2:00:00:03 already gave the same "20
+queued and accepted, 0 received" result before the patch.
 
-It would break [1] and [2] from my last mail. They redirect from tun to
-the ingress of eth0 and of lo, and today that works, because IP only
-looks at the network header.
+I also looped two STP bridges with two veth pairs. With an accept policy
+one port stays blocking, before and after. With a rule dropping BPDUs on
+one bridge's ports, before the patch nothing changes (the rule is
+bypassed); after it, that bridge elects itself root, both of its ports
+go forwarding and the loop opens. That follows from the note in the
+commit message, but it may be worth knowing how it looks for someone
+whose input chain drops by default.
 
-Is that OK for you and Jamal, or do these two have to keep working?
+With group_fwd_mask set for LLDP, the input counter and the port socket
+gave the same results before and after. No KASAN reports or warnings.
 
-> It would make sense to pass a PPPoE
-> packet to a qdisc, because it has an ethernet header, and the qdisc
-> just processes it as normal.
+Not covered: VLAN filtering, userspace STP, ebtables, br_netfilter, a
+real lldpad, and a leak scan on the queued frames.
 
-Yes, that works. When I redirect the Ethernet device below ppp0 to ifb,
-the qdisc gets the whole frame, and fq_codel still finds the flows behind
-the PPPoE header. sqm-scripts on pppoe-wan redirects ppp0 itself, without
-the header. ifb only queues the packet and gives it back, so both are
-fine there and ifb doesn't need the check.
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
 
 Thanks,
-Minjun
+Vineet
