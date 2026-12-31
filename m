@@ -1,100 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798751641;
-	b=H0evBK2OIz8hvs6X/OJlYEJef4lME0nmcjb2203qaolX3znF1K5dVgHhYt0ZyoQSgurn
-	 4glw8LTd4zBSvUMZjNZNhWFsjsqqAgwIcQSyIAg1BNy6jlsXlrs0Ud5AHLKPrZxebsqkx
-	 eO1o8OFKM9VpRNsyz38p4H+6UuLDIpl2sU2N7NgDSG2V+pEC5HWE93TsY9pLvPj9Cknfv
-	 nvLkVlJjVAcmAAP3OnTlSBXgCO4prHIGIhcHmDpQUJvy22U03S3uTcUytB1ofM+Z5e9Fl
-	 h+nvt7Jcm7lIa0ToarvNcXH1jyt0UJKFTfkx5olkYsfeTLqCrjLLt/es31R6NwAVDPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751641;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798757310;
+	b=k5YsXNg4d5rubCIeRv4Oj2NzgQt8t4F5q6V4WxWQ4beFBLOYLuCnkak47f5myrMEfUls
+	 8DkEgM6D7o5SsP65bbIDXmtynKDAmvMwvcsldI6guCQyrEzwm6k6B+mqO8JoCntbt8kVn
+	 gtGYSao+LMWW8GnfN2XzrZ66oUYkWW7BoRbL+qfz2MPdSt4ToDB5PjrJ+MP5hvu/0OEq+
+	 8WMhmdmkzjJGXd/jIT8IPVghZfUIP70ACb6eDF+3nkmE89vv7ESfVaFsNcdeZ2adBLcck
+	 YAmYlvzUE09Pp7/iYq/L/j61teVydUrtfwYmZQwtFqB7Akz16OK889OLZoxJL5D9oFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798757310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
-	b=qWj4MGFQcDeT2sjGS6PbFZSXoSY2QhpKxvrG4HfMvOImnROlqRUVE3h3ZobmKcitJp1l
-	 VxhWLbGnXXxynZ2oyXwdsmuSFsIxYwQTqWSOZpLxTu8/Ud4kLRZXTNIaSdR62tSyA3xOA
-	 tVFrz/rBJcIr8an0+3v7r2U7Of0fBU5V14SPmg67Wv6eduN6KDkq1RL60ygT92M5gVcGr
-	 tkjBSdLgYt7bxb935Fy4OpDPJT5L1oj0XzK5JhmO0dMeufEuEzKDiFt/zkpSzW3tFn2hP
-	 M4q0X2qJaiYxZ9PRq8cjVlI7HjUtFHm/w+PdkLWKpMoQvC8sKepqzaFjGl5PIAU8JrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
+	b=VS6l8MBPo3Zq0XOhlFWIXKynbkaxfklhbau8wfNqGfaVq/5C/TmNJnYdg0mnPZrjuJoG
+	 TyjiBIrsvaf0F1X3tJodPCbWz9XfSJjFGPkgdQP5m8kWfNDN3zc9KLpJrzrN4BLVhRzLT
+	 LA8LcNylM7iemZ86x91ipF0lCpig6vo8M55I44As4SeM67lDvMWEMZZVP/eRNQJ93FSPg
+	 ObRJQCq9+cuvE5bJ2WL3sRLqofICmqZGYIqe5sqh7n0Cd3X4c5uetEnqefRkQHYTwvdKQ
+	 ubvl6hTo+QgjtfgUmV9iksQam2qIqHZwNarwrnNTeGhjWfkbC9lXuXVM45M/qFFeYfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ym6tJsZ4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Y/PS39PN";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F171606A683
-	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 21:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F171606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD312606A31F
+	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 22:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD312606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ym6tJsZ4
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3895991f8f.3
-        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 13:14:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798751640; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Fpn23tWzycZnLAx/QjpFCi31rwhb6QwUis6LRl37Ufs8HL0rrb3/XWEaB3Aurkf0Ar
-         9F/MWKyvvkFRZBmMWpBeiUGXu/X2tJ9he6IcP4TTgN+MwDnCQhY2BPhZMjizYSP6sJk7
-         mfVkBOjw+kAK6LUtI34cY/6zmTNyTGJey2FGaNarlAcCgxS4yS8cRHUSlSzzXkRuisCq
-         qtIsTedXbwTc7kW53Zr6kVDnRMAu2gXLwlNjXw1nPJcKEHrL8AC2ZGLUiWi89lnupPIU
-         CjjjKHVvZMPmILoe9ShKEY7ZVv6deBFMknqYtdtaj6dobJDZuMUrx94cYAFeWDNl4Wg2
-         msXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
-        fh=baB2+jY+KE/y+l2T2mfFtG5PZz1y8kWJD56sTECAP2o=;
-        b=qM8yU8Z0C7yX8B2pN1Rt/iCJjg4GAM0bJkKky7nk+J1TtzsHJXXduDh+xo/112S9tJ
-         czappxDZDnZShN49eXmOvNtDJvtVwcMVJGyuCmT0H2v9ZDn+VZdYATZeC+pI5fJchFC7
-         ZwFhUSrzWjtk7DNAF2BkqtOOkU2ExwaJxQ7C8eFpNNDcirVd/wnH5cOHKGLkE7ZxUvFR
-         aS75991F0t9e7eflFXA4MHdwxXpNOlTnyIGCSi1ktfwAHA4ZHJpmBrdTe35lTPycWn+p
-         rC2ZiqeIBdsNopfiFFqu3tIls8yO6IgOZc4iGlvwlAZX09CE0oib1N9KO9V72/gSSTxx
-         CYMQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/PS39PN
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b324c772so4658116a12.2
+        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 14:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798751640; x=1799356440; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
-        b=ym6tJsZ476w+oVwM2TRZGAMTW14lseQ7BqSPzSbveln5HrD+r+CgM7UBXswKB0frwJ
-         9s8Ci6ioJ6L44E3vpUJTjbRHVL0sWb0PS4T4MktFXW4lCWlW/1OFMQ+jiOowibv8Liq8
-         QLWU1xLjuZ09jXvRcedlcOv6c44kV8HZILDiililXchJ2iHqZcudmzS2it9ly52NLfRr
-         K6ottNM/6bKD6Y+tneLjpEBtSkd273wiI51xHPsh+uN4Cw5zEFUIFSJwVYTzPK07QTzq
-         36iHFM4JO60l+WiK6F+6EEK2au79Dkl0PKXHVjhiVHQ3O0+sDT+Yxnt/J4GH5i9H4K+v
-         wt5Q==
+        d=gmail.com; s=20260707; t=1798757309; x=1799362109; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
+        b=Y/PS39PNdnlCueF9MDEH/EupOfn88LC72PkkVgCbVvn4+hSWBC7UP/CO4/MPcmibtH
+         LZ+aNaN7wcsi8J5BDvX//BIxLB1o4R9OhLXvLw5T4gRpH5XUHYYu9BjonQYvi6Swd4j6
+         ce6V/SqbqHjPTB6luM6WdE+fM1FpuVK0zH++ALYxCZ7dBhLBj3tr+Rk5EtSlMWGFIudb
+         ZA76mnfmvfUTN3+9+qEciefc9/AtgxKHgqOhaK1m0rad2SGRhAH1kkXtltPzefGJWOZF
+         l6gbtYeuZ+fEmwCHxWqrOYphx8KoGKNuu8NJizihZmGZ3NLusJ4+upuhvA1r7r34p8ze
+         FaOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798751640; x=1799356440;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
-        b=HZ22jtE8Pb+diDTarepb7LmQ8/22IMR92V3BIbIxjhobHlqJDO1+8JnETrRWT2z384
-         pe4XMDqOR1kNzDMbaNb7C65M0dO1/NgbR8mF4xadJc+0PftU59DlOPlJccm+9Sr/LK1S
-         e3Iug5Z+LZ2UpOeG/4CzdzDoYW4NTe/N7o9BtOFrV6wiVK6IzjKb8cEFZjrqd2ZGkBUz
-         0mMigxR94qzltgM8fnilR163sjX75ViN4V8ymjmH1DrIOtRqMXAUHefWiUZf2aGegQfa
-         pwGpfIcQLoAkoc7kWMQJZvrM5vQIzklT6FTB4IAGYYXBw8sWYc+N5Rt3vSbeQMwuPalX
-         crCg==
-X-Forwarded-Encrypted: i=1; AL+hErGR1UnUpLJMy/x0J9wGIwl72/PGvFxUxKVlze9rxdHHYSTGA3W+VS33GKtu7625YgCTAV9GW+Q=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH9W67145zqU1xN2fnyO/h3/H+J1cdPfRnXGyKXsIXZEnLwgchW
-	QGYQw3tV4Uc0M1pPOmxkzsHbe6bNgHEl/ZQ1nFp2iJUW5UeCH4rC59JxYu6TkKMheOC2ak/dvFK
-	PwIaYSHinMjkNOBPq5U+Qh6OB86xDhEU=
-X-Gm-Gg: AZFdTZd0T0HaoGKJhPtNVzxvqRzz5lvYGy8SRKcA70tn1kdw5R45Ylh4k+iE6qj8cAt
-	WSpvlLqOuVGOvhT2XlB1HV74v1lB/aIoJtvoHHZFBDdzpy94QksnuFbOGUjddZ9Y6gJzHxd2JN+
-	yxBhSnWfrLr7mqSeTPUumUP6WPp2GL9qAyScumLMTbxvqa7zZIvZ8bB9ZTVRsFHs1Sy505M8RRi
-	A6Asw9JJ18dClgWeDTHMlU3aHzPnFi6hKvBNN3FRaMZAANeA+TobHS0kJX4COC2xwPgffxr42ZT
-	oPPUkmgsIBmvuMgOdwP90dDO23cA6g9rc22JJIN2v8JaVZIW3Stj+2T+op5VgLPrhatezv/tY7X
-	wMyRtRtOD5eHTw51aKVuTugf6sIiD/bhd+RARRkgv/UawMKc35rlhQncFA/sofdB/wRRLhPD24H
-	R7aRJGoKWdmCM=
-X-Received: by 2002:a05:600c:a0b:b0:4bd:cdfe:375f with SMTP id
- 5b1f17b1804b1-4bdcf8b1b59mr471307105e9.21.1798751639474; Thu, 31 Dec 2026
- 13:13:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798757309; x=1799362109;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
+        b=o6kT2bXrrIAIFXnnBsg7H3YnF/1ljCTjJhCO29SAszVeY9TGhBBTWlZztYco4qm7g4
+         glGvDBVBg7TD/SLhbeh238Grqm+suOIqrncFMelaJjIeu/7EUwf0SJTcwJaaAOvg1Dc0
+         mRdf5Oj23CAPx0QhWkeR57ipvHzlcNwGLcZ8suHJWhZjONeCZ4UTJcH3ZEqbk8kWLwtI
+         KFpBpEh8FN/gYhGNr0jagDoS/erkJ3Ekf+f0nj9df6tcgFOTLD43LcjOisb91rLeZWjC
+         PyslVvwmm4bFOoaUB6h3SQEzMwPixX3drbUYDUkUQX43b1MNkyruA0UVoipZP2IRKF9E
+         PVpA==
+X-Forwarded-Encrypted: i=1; AL+hErHs2A0jPjcan03KSrPYFFq7anM8NNXzZ42LwVRw4YSpDCOR+U9lkT+nSOx5xMv8Q2UBAznDXJE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGg7fORTHZ+1vRKu/z2dmyXDp+U49VieX0UKKduVQ1SehfFD32n
+	o/50SzD8ZQ+/Tz2IiTociTaoIVe/2WFDTen+KqWFpGWosh1UrGHeiweb
+X-Gm-Gg: AZFdTZeuh+359Skgjf08rrqEzoZI7KyOeYGLfUW5/BROaXJ+CcwzQQSmi4tiwkvHFYR
+	2mF2qqXUQgFUwG40aIi6t5+rnAjAuy+7LurJM5PFTis8+ASCjXsSzZZQQm8Cd/kcTPB85E4vWFg
+	Q4UYRRXrsnr9CwFU8Q+eUC+IBmVXBtMvHmTn/GNIVflRlj9f+pvsx9T5wtkd5SupvkkUHYX8+Cj
+	SB5VOQbRG5xjkPsTBrFWPPY4NSSL4SJV1fIUHepFFmLcwyXXw5JAW97ZEYBrrzsFVmVw31DFQyZ
+	opCFF/esXn93W5n8xNbH3G9ylTftzHyM1dWur7MyHPAjxKhgTFxHdm1K1PcMXj+La6ln+rIu9kC
+	VU0I/bTAbtJb3PzL8EXrgb5DzPjkRBpdkQKJ2r0PXvGecE+XYdxj9/rX19zAiDv0kax8H/26/j1
+	u1KmK2F9tphglVX7XM4WaVG6ubWmEpIUMi0X6vEJBao5UsD/49yaCFPCIqMseo7lFDkKELPpM9a
+	BmeTtEssNFNdTLOjgHFrvQtpsG35gxImgAl31SxXDGnmyVhFahqL28pumnimE885aZufPVNzHnY
+	ByM3IQGJ9VZOriQaJnB9x2Q1f+/xGqzy5sfIFZzTjyLfQj8AJDLZX+O+OGz4inDtyA==
+X-Received: by 2002:a05:6a21:8201:b0:40a:59b6:1e5a with SMTP id adf61e73a8af0-430dd613ecbmr29610371637.31.1798757308835;
+        Thu, 31 Dec 2026 14:48:28 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4bfeae626sm2908933a12.23.2026.12.31.14.48.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:48:28 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Antonio Quartulli <antonio@openvpn.net>,
+	Ralf Lici <ralf@mandelbit.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	ipsec@lists.linux.dev,
+	bridge@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: apply the xmit recursion limit to devices with a qdisc
+Date: Fri,  1 Jan 2027 07:48:18 +0900
+Message-ID: <20261231224818.317-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -104,40 +120,482 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231153734.410780-1-shirzady.1934@gmail.com>
- <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org> <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
- <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
-In-Reply-To: <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
-From: Nima Shirzady <shirzady.1934@gmail.com>
-Date: Fri, 1 Jan 2027 00:43:48 +0330
-X-Gm-Features: Aa3M54rHJqKIN_QRccIT_DkitODCKmJzTGnASSTQhrQ3s-nz30-981y1ag01CA8
-Message-ID: <CAPHwvGPzKRy1Rhwb=VTj0gdO72jBB=D11BAF_BmhnvjUrFczLA@mail.gmail.com>
-Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
-To: Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 1, 2027 at 12:10 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
-> Feel free to take it over and finish it.
-> Note that you might have to go with a simpler approach and always take a
-> ref in the beginning. Also there are many special cases (e.g. GRO clearing
-> skb->sk) that need to be carefully taken care of.
+__dev_queue_xmit() limits how deep a packet can nest in virtual devices,
+but it only checks and counts devices without a qdisc. A qdisc can also
+call the driver on the same stack, from __dev_xmit_skb().
 
-Thanks, I'll take it over. Get well soon.
+For upper and lower devices that is fine, MAX_NEST_DEV limits them to 8.
+But some drivers and actions send the packet on to an unrelated device, by
+route lookup or redirect, and another stack of devices can start there. An
+unprivileged user can join such stacks in a user and network namespace,
+until a single packet overflows a 16K stack:
 
-I read your series and 7ae215d23c12. The listener ref was dropped on
-purpose to keep bpf_sk_assign() off the refcount path, so always
-taking a ref reverses that.
-The borrow-then-own way has a lot of escapes to cover: the redirect
-and netkit ones in your series, plus act_mirred ingress and egress,
-the forward path, and the GRO/clone/time-wait/syncookie cases. I think
-it's cleaner to just always take the ref so none of them can be
-missed. The cost is one ref on assigned packets, mostly SYNs to a
-shared listener. If you'd rather keep the no-ref fast path, I'll
-extend your borrow-then-own series to the rest instead.
+  BUG: TASK stack guard page was hit at ffa0000000203fe8 (stack is ffa0000000204000..ffa0000000208000)
+   ip_tunnel_xmit (include/linux/skbuff.h:1692 net/ipv4/ip_tunnel.c:800)
+   __gre_xmit (net/ipv4/ip_gre.c:502)
+   gre_tap_xmit (net/ipv4/ip_gre.c:844)
+   dev_hard_start_xmit (include/linux/netdevice.h:5501 include/linux/netdevice.h:5510 net/core/dev.c:4078 net/core/dev.c:4094)
+   sch_direct_xmit (net/sched/sch_generic.c:411)
+   __dev_queue_xmit (net/core/dev.c:4433 net/core/dev.c:5072)
+   vlan_dev_hard_start_xmit (include/linux/netdevice.h:3502 net/8021q/vlan_dev.c:162)
+   dev_hard_start_xmit (include/linux/netdevice.h:5501 include/linux/netdevice.h:5510 net/core/dev.c:4078 net/core/dev.c:4094)
+   sch_direct_xmit (net/sched/sch_generic.c:411)
+   __dev_queue_xmit (net/core/dev.c:4500 net/core/dev.c:5072)
+   ...
+   iptunnel_xmit (net/ipv4/ip_tunnel_core.c:97)
+   ...
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Which do you prefer? I have a KASAN reproducer for the bridge case to
-test either way.
+ - iptunnel_xmit() and ip6tunnel_xmit() have a limit since 6f1a9140ecda,
+   but it does not see devices with a qdisc. Three VLANs with a pfifo qdisc
+   on each gretap device are enough.
+ - L2TP, VTI and xfrm interfaces, VRF devices, ipvlan in L3 mode, PPTP and
+   OpenVPN over TCP have none. L2TPv3 Ethernet devices even have a qdisc by
+   default: 16 of them overflow the stack, if the peer of each is routed
+   over the next one.
+ - act_mirred, nft fwd and Open vSwitch limit how often they redirect, but
+   not how many devices there are in between. Three redirects between
+   stacks of seven VLANs with a qdisc are too much for act_mirred.
+
+Count what is missing in a second per-CPU counter, limit the sum, and check
+it before the qdisc too:
+
+ - Drivers called by sch_direct_xmit(), but only with dev->lltx. The
+   drivers that send the packet on to an unrelated device have lltx, and it
+   is deprecated for real hardware. So for a NIC, this only adds tests of
+   dev->lltx, which HARD_TX_LOCK() reads anyway. Of the devices that an
+   unprivileged user can stack, only vti6 does not have it. It sends like
+   vti, so set lltx there too.
+ - act_mirred, and the users of nf_recursion.h: nft fwd and dup in the
+   netdev family, TCP resets from netfilter, and SYNPROXY. A redirect can
+   also be in a filter of the qdisc of a NIC, so they check the limit
+   themselves, next to their own limits.
+ - IPsec. A policy on a device means one more IP output on the same stack.
+   This also covers VTI and xfrm interfaces.
+ - The IP output of L2TP and OpenVPN over TCP. They send through a socket,
+   without iptunnel_xmit() or ip6tunnel_xmit(), which already count the IP
+   output of the other tunnels.
+ - Bridges in the receive path, as half a level each: a bridge takes about
+   half as much stack there as a device with a qdisc. Up to four can nest,
+   with VLANs in between, and again after each redirect at ingress. After
+   three such redirects, VRF devices that follow overflow the stack. With
+   PREEMPT_RT, even an ICMP error for the packet does, so check the limit
+   there too.
+
+bpf_redirect(), lwtunnel and segment routing already use the same check, so
+they see the new counter too. dev_recursion_level() does not include it,
+because it is also used for other things than a limit, and the limit of the
+IP tunnels stays at 5. The limit for the sum is 8, like
+XMIT_RECURSION_LIMIT. With KASAN it is 6 instead of 4, on a stack that is
+twice as large: with 4, a mirror to a gretap device over a bridge and a
+VLAN, as in the forwarding selftests, loses the packets.
+
+A NIC with seven upper devices still works with a qdisc on each, also below
+a VRF or a gretap device, or if it has to answer from softirq through four
+nested bridges. But some setups that got through so far do not work any
+more (without KASAN, with it a few more):
+
+ - six nested gretap devices with their default qdisc. Without a qdisc,
+   four are already too many
+ - more than five L2TP, VTI or xfrm interfaces
+ - one act_mirred redirect between two stacks of five VLANs with a qdisc
+ - in the receive path, four nested bridges, and then eight VRF devices
+   with a qdisc
+ - three redirects at ingress between stacks of three or more nested
+   bridges
+ - answers with IPsec through four nested bridges, if the request came
+   without
+ - with a veth device in place of the NIC, a gretap device over seven VLANs
+   with a qdisc, or answers through four nested bridges
+ - SYNPROXY through four nested bridges, and TCP resets from netfilter, if
+   br_netfilter does not send them back to the bridge port
+
+Fixes: 745e20f1b626 ("net: add a recursion limit in xmit path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+v3:
+ - Extend the check in __dev_queue_xmit() instead of the one in the IP tunnels,
+   and count redirects, IPsec and bridges at ingress too. v2 said that only
+   tunnels can lead to another stack of devices. That was wrong: the Sashiko
+   review of v1 named L2TP, VTI, xfrm interfaces and act_mirred. I could
+   reproduce these, and found the others
+ - Count in sch_direct_xmit(), and only drivers with lltx
+ - Leave the check of the IP tunnels as it is
+ - Describe that in the changelog, decode the stack trace, and change the
+   subject and the Fixes tag
+ - Move the note about the AI assistant below the ---
+v2: https://lore.kernel.org/netdev/20261229140131.731-1-sbfmt06@gmail.com/
+ - Leave dev_recursion_level() alone and add a separate helper
+ - Leave the limit at 5, and count in net_tx_action() too
+v1: https://lore.kernel.org/netdev/20261228083536.578-1-sbfmt06@gmail.com/
+
+A recursion check in the qdisc path was turned down in March, because of its
+cost in the fast path, in favor of checks in the tunnels that look up a route
+[1]. I tried that first. It took changes in 18 files, from L2TP to Open vSwitch,
+each place that I missed stayed open, and mixes with bridges and redirects at
+ingress still overflowed the stack. For a check in ipvlan, the answer in July
+was to "fix the existing mechanism", and that "a workaround in every virtual
+driver is not an option" [2].
+
+So this version extends the existing check, but adds no counter to the path of
+drivers without lltx, that is, nearly all real NICs. I looked for such drivers
+that send the packet on from ndo_start_xmit(). Besides vti6 I only found teql,
+of which there is one by default and only in the initial namespace, and some
+that send to their lower device, like netvsc and virt_wifi.
+
+I did not measure the speed. What a packet costs is a few more tests of
+dev->lltx, the counter for virtual devices with a qdisc and for redirects, and
+for IPsec the counter and disabling BHs around the last dst_output(), which can
+run in process context.
+
+The bridge only counts and checks packets that it passes up to the bridge device
+itself, not those that it forwards. I tried it without: three redirects between
+stacks of four bridges, and then VRF devices, overflow the stack. If the bridges
+only count and don't check, PREEMPT_RT doesn't even need the VRF devices, an
+ICMP error for the packet is enough.
+
+This limits how many devices nest, not how much stack each of them needs, so I
+can't promise that no mix overflows. In the worst one that I could build, the
+packet comes through four nested bridges, VRF devices with a qdisc fragment it
+again and again, and at the last device, nft dup in the ip family and an ICMP
+error for the copy follow. That leaves 1.7K of the 16K stack with frame
+pointers, and 1.3K with PREEMPT_RT. With KASAN, the mixes that I ran leave at
+least 6.8K of 32K, and 6.2K with both.
+
+6.18 needs small context changes in three of the files. I only compiled that.
+
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested in QEMU on x86-64, also with KASAN and
+PREEMPT_RT.
+
+[1] https://lkml.iu.edu/2603.0/03799.html
+[2] https://lkml.iu.edu/2607.1/08319.html
+
+ drivers/net/ovpn/tcp.c               |  2 ++
+ include/linux/netdevice.h            | 40 +++++++++++++++++++++++++---
+ include/linux/netdevice_xmit.h       |  1 +
+ include/net/ip_tunnels.h             |  2 +-
+ include/net/netfilter/nf_recursion.h |  9 +++++--
+ net/bridge/br_input.c                | 16 ++++++++++-
+ net/core/dev.c                       |  3 +++
+ net/ipv6/ip6_vti.c                   |  1 +
+ net/l2tp/l2tp_core.c                 |  2 ++
+ net/sched/act_mirred.c               |  5 +++-
+ net/sched/sch_generic.c              |  5 ++++
+ net/xfrm/xfrm_output.c               | 11 ++++++--
+ 12 files changed, 87 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+index f6a64e04d9a..cff629a21eb 100644
+--- a/drivers/net/ovpn/tcp.c
++++ b/drivers/net/ovpn/tcp.c
+@@ -404,6 +404,7 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct ovpn_socket *sock,
+ 		return;
+ 	}
+ 
++	dev_xmit_nest_inc();
+ 	if (sock_owned_by_user(sk)) {
+ 		/* flushed by ovpn_tcp_release() */
+ 		ovpn_tcp_enqueue(peer, skb);
+@@ -416,6 +417,7 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct ovpn_socket *sock,
+ 	} else {
+ 		ovpn_tcp_send_sock_skb(peer, sk, skb);
+ 	}
++	dev_xmit_nest_dec();
+ 	spin_unlock(&sk->sk_lock.slock);
+ }
+ 
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index fa95ce92fab..f549f4f5d09 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3710,10 +3710,15 @@ struct page_pool_bh {
+ };
+ DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
+ 
++/* XMIT_NEST_LIMIT is for the sum of recursion and nest in softnet_data.xmit. It
++ * is in half levels, because of bridges in the receive path.
++ */
+ #ifdef CONFIG_KASAN
+ #define XMIT_RECURSION_LIMIT	4
++#define XMIT_NEST_LIMIT		(2 * 6)
+ #else
+ #define XMIT_RECURSION_LIMIT	8
++#define XMIT_NEST_LIMIT		(2 * 8)
+ #endif
+ 
+ #ifndef CONFIG_PREEMPT_RT
+@@ -3724,8 +3729,16 @@ static inline int dev_recursion_level(void)
+ 
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) >
+-			XMIT_RECURSION_LIMIT);
++	unsigned int level = __this_cpu_read(softnet_data.xmit.recursion);
++
++	return unlikely(level > XMIT_RECURSION_LIMIT ||
++			2 * level + __this_cpu_read(softnet_data.xmit.nest) >
++			XMIT_NEST_LIMIT);
++}
++
++static inline void dev_xmit_nest_add(int half_levels)
++{
++	__this_cpu_add(softnet_data.xmit.nest, half_levels);
+ }
+ 
+ static inline void dev_xmit_recursion_inc(void)
+@@ -3745,7 +3758,15 @@ static inline int dev_recursion_level(void)
+ 
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(current->net_xmit.recursion > XMIT_RECURSION_LIMIT);
++	unsigned int level = current->net_xmit.recursion;
++
++	return unlikely(level > XMIT_RECURSION_LIMIT ||
++			2 * level + current->net_xmit.nest > XMIT_NEST_LIMIT);
++}
++
++static inline void dev_xmit_nest_add(int half_levels)
++{
++	current->net_xmit.nest += half_levels;
+ }
+ 
+ static inline void dev_xmit_recursion_inc(void)
+@@ -3759,6 +3780,19 @@ static inline void dev_xmit_recursion_dec(void)
+ }
+ #endif
+ 
++/* For what else can nest on the stack, but is not in dev_recursion_level():
++ * drivers called from a qdisc, redirects, IPsec, and tunnels over a socket.
++ */
++static inline void dev_xmit_nest_inc(void)
++{
++	dev_xmit_nest_add(2);
++}
++
++static inline void dev_xmit_nest_dec(void)
++{
++	dev_xmit_nest_add(-2);
++}
++
+ void __netif_schedule(struct Qdisc *q);
+ void netif_schedule_queue(struct netdev_queue *txq);
+ 
+diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
+index 286ae5a6101..3e70254eb0a 100644
+--- a/include/linux/netdevice_xmit.h
++++ b/include/linux/netdevice_xmit.h
+@@ -11,6 +11,7 @@ struct net_device;
+ struct netdev_xmit {
+ 	u16 recursion;
+ 	u8  more;
++	u8  nest;
+ #ifdef CONFIG_NET_EGRESS
+ 	u8  skip_txqueue;
+ #endif
+diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
+index 9881fcf57b6..6a62ecb444e 100644
+--- a/include/net/ip_tunnels.h
++++ b/include/net/ip_tunnels.h
+@@ -28,7 +28,7 @@
+ #endif
+ 
+ /* Recursion limit for tunnel xmit to detect routing loops.
+- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
++ * Unlike XMIT_RECURSION_LIMIT (8), which counts devices, tunnel
+  * recursion involves route lookups and full IP output, consuming much
+  * more stack per level, so a lower limit is needed.
+  */
+diff --git a/include/net/netfilter/nf_recursion.h b/include/net/netfilter/nf_recursion.h
+index 1ac65f7793f..a29bab5bfa2 100644
+--- a/include/net/netfilter/nf_recursion.h
++++ b/include/net/netfilter/nf_recursion.h
+@@ -10,32 +10,37 @@
+ static inline bool nf_dev_xmit_recursion(void)
+ {
+ 	return unlikely(__this_cpu_read(softnet_data.xmit.nf_xmit_skb_recursion) >
+-			NF_RECURSION_LIMIT);
++			NF_RECURSION_LIMIT) || dev_xmit_recursion();
+ }
+ 
+ static inline void nf_dev_xmit_recursion_inc(void)
+ {
+ 	__this_cpu_inc(softnet_data.xmit.nf_xmit_skb_recursion);
++	dev_xmit_nest_inc();
+ }
+ 
+ static inline void nf_dev_xmit_recursion_dec(void)
+ {
+ 	__this_cpu_dec(softnet_data.xmit.nf_xmit_skb_recursion);
++	dev_xmit_nest_dec();
+ }
+ #else
+ static inline bool nf_dev_xmit_recursion(void)
+ {
+-	return unlikely(current->net_xmit.nf_xmit_skb_recursion > NF_RECURSION_LIMIT);
++	return unlikely(current->net_xmit.nf_xmit_skb_recursion > NF_RECURSION_LIMIT) ||
++	       dev_xmit_recursion();
+ }
+ 
+ static inline void nf_dev_xmit_recursion_inc(void)
+ {
+ 	current->net_xmit.nf_xmit_skb_recursion++;
++	dev_xmit_nest_inc();
+ }
+ 
+ static inline void nf_dev_xmit_recursion_dec(void)
+ {
+ 	current->net_xmit.nf_xmit_skb_recursion--;
++	dev_xmit_nest_dec();
+ }
+ #endif
+ 
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd90..d628bbae547 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -26,8 +26,22 @@
+ static int
+ br_netif_receive_skb(struct net *net, struct sock *sk, struct sk_buff *skb)
+ {
++	int err;
++
+ 	br_drop_fake_rtable(skb);
+-	return netif_receive_skb(skb);
++	/* A nested bridge takes about half as much stack as a device with a
++	 * qdisc.
++	 */
++	dev_xmit_nest_add(1);
++	if (dev_xmit_recursion()) {
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		err = NET_RX_DROP;
++	} else {
++		err = netif_receive_skb(skb);
++	}
++	dev_xmit_nest_add(-1);
++
++	return err;
+ }
+ 
+ static int br_pass_frame_up(struct sk_buff *skb, bool promisc)
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415e..3e2e9a723ce 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5069,6 +5069,9 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 
+ 	trace_net_dev_queue(skb);
+ 	if (q->enqueue) {
++		if (dev->lltx && dev_xmit_recursion())
++			goto recursion_alert;
++
+ 		rc = __dev_xmit_skb(skb, q, dev, txq);
+ 		goto out;
+ 	}
+diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
+index c7902783915..4e77dd2b747 100644
+--- a/net/ipv6/ip6_vti.c
++++ b/net/ipv6/ip6_vti.c
+@@ -920,6 +920,7 @@ static void vti6_dev_setup(struct net_device *dev)
+ 	dev->max_mtu = IP_MAX_MTU - sizeof(struct ipv6hdr);
+ 	dev->flags |= IFF_NOARP;
+ 	dev->addr_len = sizeof(struct in6_addr);
++	dev->lltx = true;
+ 	netif_keep_dst(dev);
+ 	/* This perm addr will be used as interface identifier by IPv6 */
+ 	dev->addr_assign_type = NET_ADDR_RANDOM;
+diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+index aec84c8893b..a321c87a8af 100644
+--- a/net/l2tp/l2tp_core.c
++++ b/net/l2tp/l2tp_core.c
+@@ -1328,7 +1328,9 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
+ 		break;
+ 	}
+ 
++	dev_xmit_nest_inc();
+ 	ret = l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
++	dev_xmit_nest_dec();
+ 
+ out_unlock:
+ 	spin_unlock(&sk->sk_lock.slock);
+diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+index 6b142e8b678..49936cb9bc7 100644
+--- a/net/sched/act_mirred.c
++++ b/net/sched/act_mirred.c
+@@ -239,6 +239,7 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
+ {
+ 	int err;
+ 
++	dev_xmit_nest_inc();
+ 	if (!want_ingress) {
+ 		err = tcf_dev_queue_xmit(skb, dev_queue_xmit);
+ 	} else {
+@@ -248,6 +249,7 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
+ 		else
+ 			err = netif_receive_skb(skb);
+ 	}
++	dev_xmit_nest_dec();
+ 
+ 	return err;
+ }
+@@ -454,7 +456,8 @@ TC_INDIRECT_SCOPE int tcf_mirred_act(struct sk_buff *skb,
+ 	xmit = this_cpu_ptr(&softnet_data.xmit);
+ #endif
+ 	if (unlikely(xmit->sched_mirred_nest >= MIRRED_NEST_LIMIT ||
+-		     skb->tc_depth >= MIRRED_DEFER_LIMIT)) {
++		     skb->tc_depth >= MIRRED_DEFER_LIMIT ||
++		     dev_xmit_recursion())) {
+ 		net_warn_ratelimited("Packet exceeded mirred recursion limit on dev %s\n",
+ 				     netdev_name(skb->dev));
+ 		return TC_ACT_SHOT;
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index b9442dff018..0639504476d 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -406,6 +406,9 @@ bool sch_direct_xmit(struct sk_buff *skb, struct Qdisc *q,
+ #endif
+ 
+ 	if (likely(skb)) {
++		/* The driver may send the packet on, on this stack */
++		if (dev->lltx)
++			dev_xmit_nest_inc();
+ 		HARD_TX_LOCK(dev, txq, smp_processor_id());
+ 		if (!netif_xmit_frozen_or_stopped(txq))
+ 			skb = dev_hard_start_xmit(skb, dev, txq, &ret);
+@@ -413,6 +416,8 @@ bool sch_direct_xmit(struct sk_buff *skb, struct Qdisc *q,
+ 			qdisc_maybe_clear_missed(q, txq);
+ 
+ 		HARD_TX_UNLOCK(dev, txq);
++		if (dev->lltx)
++			dev_xmit_nest_dec();
+ 	} else {
+ 		if (root_lock)
+ 			spin_lock(root_lock);
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 63886ceb55b..71c1e004860 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -605,8 +605,15 @@ int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err)
+ 		if (unlikely(err != 1))
+ 			goto out;
+ 
+-		if (!skb_dst(skb)->xfrm)
+-			return dst_output(net, sk, skb);
++		if (!skb_dst(skb)->xfrm) {
++			/* This is one more IP output on the same stack */
++			local_bh_disable();
++			dev_xmit_nest_inc();
++			err = dst_output(net, sk, skb);
++			dev_xmit_nest_dec();
++			local_bh_enable();
++			return err;
++		}
+ 
+ 		err = nf_hook(skb_dst(skb)->ops->family,
+ 			      NF_INET_POST_ROUTING, net, sk, skb,
+-- 
+2.43.0
+
