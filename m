@@ -1,116 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798757310;
-	b=k5YsXNg4d5rubCIeRv4Oj2NzgQt8t4F5q6V4WxWQ4beFBLOYLuCnkak47f5myrMEfUls
-	 8DkEgM6D7o5SsP65bbIDXmtynKDAmvMwvcsldI6guCQyrEzwm6k6B+mqO8JoCntbt8kVn
-	 gtGYSao+LMWW8GnfN2XzrZ66oUYkWW7BoRbL+qfz2MPdSt4ToDB5PjrJ+MP5hvu/0OEq+
-	 8WMhmdmkzjJGXd/jIT8IPVghZfUIP70ACb6eDF+3nkmE89vv7ESfVaFsNcdeZ2adBLcck
-	 YAmYlvzUE09Pp7/iYq/L/j61teVydUrtfwYmZQwtFqB7Akz16OK889OLZoxJL5D9oFQ==
+	t=1798779669;
+	b=VDGG8lFgK4x7Iq73jomamDzEiUkBwixq9BDJrndT5PHJ1Wi0hgJpNd0O0oIb7cKz6u8W
+	 y+k8+JWFS8/wCrHh90zvq1iFiZX2gT3oquUBFnBxCjN17EmTBn6rBn4KarCtRtOgNuZ3O
+	 UYJzIJdAbuFb7cz3qZisOcQYUuo1tSbS89L3rW74oWssv717IwHb/OsfvSdP2hv4DZ6jF
+	 XounI0NVJsTOJZyWG/yHprIzeKfXxGVZDCFd/b2Z9ojkCnN84i00vy69iyhx9T7C3gBfJ
+	 YJwK5zDHNTfvrwbn8veU9HDI2J7ADyUVSULLvIcCecKoNFfaBeSXISw/nWVfxm72E+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
-	b=VS6l8MBPo3Zq0XOhlFWIXKynbkaxfklhbau8wfNqGfaVq/5C/TmNJnYdg0mnPZrjuJoG
-	 TyjiBIrsvaf0F1X3tJodPCbWz9XfSJjFGPkgdQP5m8kWfNDN3zc9KLpJrzrN4BLVhRzLT
-	 LA8LcNylM7iemZ86x91ipF0lCpig6vo8M55I44As4SeM67lDvMWEMZZVP/eRNQJ93FSPg
-	 ObRJQCq9+cuvE5bJ2WL3sRLqofICmqZGYIqe5sqh7n0Cd3X4c5uetEnqefRkQHYTwvdKQ
-	 ubvl6hTo+QgjtfgUmV9iksQam2qIqHZwNarwrnNTeGhjWfkbC9lXuXVM45M/qFFeYfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779669;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zXAF8BcJ99If+6kmcvAmLyDWfyJClJ3hMLBQBCcmyCs=;
+	b=lWLiGTrOhup9pDuN33RBeqvFfqkqxAF5y+4ZIlY9i2WBZYGHuuuV9RykayUuxBpujKMe
+	 D7UmptrK7Vjj4v74Vw46qvlFNA9wO5Ykdd7qEMZnKtcnK5XkAyFKWLSDovhdTxqa4ZmkP
+	 /qte0oSTvViV7rmWA71VEq2ckBDka0OKuU9Sjo4FEx76CPjW1b5ujty9qM7eYE5HUIEmp
+	 3Bi8NrSViD/ExrgjQ6z1mWSZ5e4l/j24hc4Tn3P4QHeU0Hllb32tEgst0YmVP2iXP9KsG
+	 kM5y+Y2TjSKUNwBYNbCu+Oo0h8VVaqIwZZnP4OnTl2EJngBcXa4fbgnpeZ3FlWBphEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Y/PS39PN";
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZc07B1x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD312606A31F
-	for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 22:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD312606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003F5606A68E;
+	Fri,  1 Jan 2027 05:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/PS39PN
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b324c772so4658116a12.2
-        for <bridge@lists.linux.dev>; Thu, 31 Dec 2026 14:48:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798757309; x=1799362109; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
-        b=Y/PS39PNdnlCueF9MDEH/EupOfn88LC72PkkVgCbVvn4+hSWBC7UP/CO4/MPcmibtH
-         LZ+aNaN7wcsi8J5BDvX//BIxLB1o4R9OhLXvLw5T4gRpH5XUHYYu9BjonQYvi6Swd4j6
-         ce6V/SqbqHjPTB6luM6WdE+fM1FpuVK0zH++ALYxCZ7dBhLBj3tr+Rk5EtSlMWGFIudb
-         ZA76mnfmvfUTN3+9+qEciefc9/AtgxKHgqOhaK1m0rad2SGRhAH1kkXtltPzefGJWOZF
-         l6gbtYeuZ+fEmwCHxWqrOYphx8KoGKNuu8NJizihZmGZ3NLusJ4+upuhvA1r7r34p8ze
-         FaOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798757309; x=1799362109;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q44p0RO+AEJuQqvnExFLL7qGjHSy6jQe4Q0zM90GJ9M=;
-        b=o6kT2bXrrIAIFXnnBsg7H3YnF/1ljCTjJhCO29SAszVeY9TGhBBTWlZztYco4qm7g4
-         glGvDBVBg7TD/SLhbeh238Grqm+suOIqrncFMelaJjIeu/7EUwf0SJTcwJaaAOvg1Dc0
-         mRdf5Oj23CAPx0QhWkeR57ipvHzlcNwGLcZ8suHJWhZjONeCZ4UTJcH3ZEqbk8kWLwtI
-         KFpBpEh8FN/gYhGNr0jagDoS/erkJ3Ekf+f0nj9df6tcgFOTLD43LcjOisb91rLeZWjC
-         PyslVvwmm4bFOoaUB6h3SQEzMwPixX3drbUYDUkUQX43b1MNkyruA0UVoipZP2IRKF9E
-         PVpA==
-X-Forwarded-Encrypted: i=1; AL+hErHs2A0jPjcan03KSrPYFFq7anM8NNXzZ42LwVRw4YSpDCOR+U9lkT+nSOx5xMv8Q2UBAznDXJE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGg7fORTHZ+1vRKu/z2dmyXDp+U49VieX0UKKduVQ1SehfFD32n
-	o/50SzD8ZQ+/Tz2IiTociTaoIVe/2WFDTen+KqWFpGWosh1UrGHeiweb
-X-Gm-Gg: AZFdTZeuh+359Skgjf08rrqEzoZI7KyOeYGLfUW5/BROaXJ+CcwzQQSmi4tiwkvHFYR
-	2mF2qqXUQgFUwG40aIi6t5+rnAjAuy+7LurJM5PFTis8+ASCjXsSzZZQQm8Cd/kcTPB85E4vWFg
-	Q4UYRRXrsnr9CwFU8Q+eUC+IBmVXBtMvHmTn/GNIVflRlj9f+pvsx9T5wtkd5SupvkkUHYX8+Cj
-	SB5VOQbRG5xjkPsTBrFWPPY4NSSL4SJV1fIUHepFFmLcwyXXw5JAW97ZEYBrrzsFVmVw31DFQyZ
-	opCFF/esXn93W5n8xNbH3G9ylTftzHyM1dWur7MyHPAjxKhgTFxHdm1K1PcMXj+La6ln+rIu9kC
-	VU0I/bTAbtJb3PzL8EXrgb5DzPjkRBpdkQKJ2r0PXvGecE+XYdxj9/rX19zAiDv0kax8H/26/j1
-	u1KmK2F9tphglVX7XM4WaVG6ubWmEpIUMi0X6vEJBao5UsD/49yaCFPCIqMseo7lFDkKELPpM9a
-	BmeTtEssNFNdTLOjgHFrvQtpsG35gxImgAl31SxXDGnmyVhFahqL28pumnimE885aZufPVNzHnY
-	ByM3IQGJ9VZOriQaJnB9x2Q1f+/xGqzy5sfIFZzTjyLfQj8AJDLZX+O+OGz4inDtyA==
-X-Received: by 2002:a05:6a21:8201:b0:40a:59b6:1e5a with SMTP id adf61e73a8af0-430dd613ecbmr29610371637.31.1798757308835;
-        Thu, 31 Dec 2026 14:48:28 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4bfeae626sm2908933a12.23.2026.12.31.14.48.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:48:28 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Antonio Quartulli <antonio@openvpn.net>,
-	Ralf Lici <ralf@mandelbit.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	ipsec@lists.linux.dev,
-	bridge@lists.linux.dev,
-	linux-rt-devel@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] net: apply the xmit recursion limit to devices with a qdisc
-Date: Fri,  1 Jan 2027 07:48:18 +0900
-Message-ID: <20261231224818.317-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZc07B1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86DA81F000C4;
+	Fri,  1 Jan 2027 05:01:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798779668;
+	bh=zXAF8BcJ99If+6kmcvAmLyDWfyJClJ3hMLBQBCcmyCs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iZc07B1xu7MoaOHTr0uc83rQDBn9scDvq+FbmU/ox39t1fUuGsYNNNjwsLVCFa7Zn
+	 RW3O24aZ6nmZoSyZDaQpQc3r3Hx9RsbKovm9/s2+FIaeU6UelmZrUU8hDIKQ+5WnpL
+	 rPt9U4cgMDWXWq5RyS77Jl7A5YYRF1KAAgnL/3wF+cYNz5w9MCLcgX+YlQ0gnSz+xz
+	 Ie9ZurkPV/3fpymNQ6yWnDUyCp3nAAV5zreS5d4QmzJR0lO/odk7URsH/B6UsZSuF8
+	 HBDAhGLmqEACaR+h60Jw7M0cfpU09BUEpfsnkY3pf4yVJojtZ4EQ8jSHg4+kePm+Xd
+	 fWKBj9MqE1JtA==
+Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
+ Ethernet devices
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, razor@blackwall.org, idosch@nvidia.com,
+ jv@jvosburgh.net, hangbin.liu@linux.dev, shmulik.ladkani@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ bridge@lists.linux.dev, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 05:01:07 +0000
+Message-ID: <179877966710.2435140.8325271687328164261@kernel.org>
+In-Reply-To: <20261229140106.657-1-sbfmt06@gmail.com>
+References: <20261229140106.657-1-sbfmt06@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bridge@lists.linux.dev
 List-Id: <bridge.lists.linux.dev>
 List-Post: <mailto:bridge@lists.linux.dev>
@@ -120,482 +65,349 @@ List-Unsubscribe: <mailto:bridge+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:bridge+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__dev_queue_xmit() limits how deep a packet can nest in virtual devices,
-but it only checks and counts devices without a qdisc. A qdisc can also
-call the driver on the same stack, from __dev_xmit_skb().
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
-For upper and lower devices that is fine, MAX_NEST_DEV limits them to 8.
-But some drivers and actions send the packet on to an unrelated device, by
-route lookup or redirect, and another stack of devices can start there. An
-unprivileged user can join such stacks in a user and network namespace,
-until a single packet overflows a 16K stack:
+Critical: 0 · High: 3 · Medium: 4 · Low: 1
 
-  BUG: TASK stack guard page was hit at ffa0000000203fe8 (stack is ffa0000000204000..ffa0000000208000)
-   ip_tunnel_xmit (include/linux/skbuff.h:1692 net/ipv4/ip_tunnel.c:800)
-   __gre_xmit (net/ipv4/ip_gre.c:502)
-   gre_tap_xmit (net/ipv4/ip_gre.c:844)
-   dev_hard_start_xmit (include/linux/netdevice.h:5501 include/linux/netdevice.h:5510 net/core/dev.c:4078 net/core/dev.c:4094)
-   sch_direct_xmit (net/sched/sch_generic.c:411)
-   __dev_queue_xmit (net/core/dev.c:4433 net/core/dev.c:5072)
-   vlan_dev_hard_start_xmit (include/linux/netdevice.h:3502 net/8021q/vlan_dev.c:162)
-   dev_hard_start_xmit (include/linux/netdevice.h:5501 include/linux/netdevice.h:5510 net/core/dev.c:4078 net/core/dev.c:4094)
-   sch_direct_xmit (net/sched/sch_generic.c:411)
-   __dev_queue_xmit (net/core/dev.c:4500 net/core/dev.c:5072)
-   ...
-   iptunnel_xmit (net/ipv4/ip_tunnel_core.c:97)
-   ...
-  Kernel panic - not syncing: Fatal exception in interrupt
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
- - iptunnel_xmit() and ip6tunnel_xmit() have a limit since 6f1a9140ecda,
-   but it does not see devices with a qdisc. Three VLANs with a pfifo qdisc
-   on each gretap device are enough.
- - L2TP, VTI and xfrm interfaces, VRF devices, ipvlan in L3 mode, PPTP and
-   OpenVPN over TCP have none. L2TPv3 Ethernet devices even have a qdisc by
-   default: 16 of them overflow the stack, if the peer of each is routed
-   over the next one.
- - act_mirred, nft fwd and Open vSwitch limit how often they redirect, but
-   not how many devices there are in between. Three redirects between
-   stacks of seven VLANs with a qdisc are too much for act_mirred.
+New issues:
+- [High] The fix does not cover bpf_redirect_peer(), so the same out-of-
+  bounds MAC write stays reachable.
+- [High] The same out-of-bounds MAC write is reachable without
+  act_mirred, through `act_vlan pop_eth` on the ingress of a bridge port…
+- [High] The guard in tcf_mirred_to_dev() uses the target's current
+  dev->type == ARPHRD_ETHER to decide whether its rx_handler needs an…
+- [Medium] The new check in tcf_mirred_to_dev() (net/sched/act_mirred.c)
+  tests only the distance between mac_header and data, not whether the…
+- [Medium] tcf_mirred_add_eth_header() (net/sched/act_mirred.c) ignores
+  skb metadata.
+- [Medium] For egress-to-ingress redirects, tcf_mirred_to_dev() checks
+  dev->type when the packet is queued, but the rx_handler is looked up…
+- [Medium] net/sched: act_mirred: cold dev->type cacheline load on
+  want_ingress fast path
+- [Low] The patch changes generic XDP processing for ingress mirrors, and
+  the commit message does not say so.
 
-Count what is missing in a second per-CPU counter, limit the sum, and check
-it before the qdisc too:
+--
 
- - Drivers called by sch_direct_xmit(), but only with dev->lltx. The
-   drivers that send the packet on to an unrelated device have lltx, and it
-   is deprecated for real hardware. So for a NIC, this only adds tests of
-   dev->lltx, which HARD_TX_LOCK() reads anyway. Of the devices that an
-   unprivileged user can stack, only vti6 does not have it. It sends like
-   vti, so set lltx there too.
- - act_mirred, and the users of nf_recursion.h: nft fwd and dup in the
-   netdev family, TCP resets from netfilter, and SYNPROXY. A redirect can
-   also be in a filter of the qdisc of a NIC, so they check the limit
-   themselves, next to their own limits.
- - IPsec. A policy on a device means one more IP output on the same stack.
-   This also covers VTI and xfrm interfaces.
- - The IP output of L2TP and OpenVPN over TCP. They send through a socket,
-   without iptunnel_xmit() or ip6tunnel_xmit(), which already count the IP
-   output of the other tunnels.
- - Bridges in the receive path, as half a level each: a bridge takes about
-   half as much stack there as a device with a qdisc. Up to four can nest,
-   with VLANs in between, and again after each redirect at ingress. After
-   three such redirects, VRF devices that follow overflow the stack. With
-   PREEMPT_RT, even an ICMP error for the packet does, so check the limit
-   there too.
+net/sched: act_mirred: add an Ethernet header for Ethernet devices
 
-bpf_redirect(), lwtunnel and segment routing already use the same check, so
-they see the new counter too. dev_recursion_level() does not include it,
-because it is also used for other things than a limit, and the limit of the
-IP tunnels stays at 5. The limit for the sum is 8, like
-XMIT_RECURSION_LIMIT. With KASAN it is 6 instead of 4, on a stack that is
-twice as large: with 4, a mirror to a gretap device over a bridge and a
-VLAN, as in the forwarding selftests, loses the packets.
+This commit makes act_mirred add an Ethernet header with zero addresses when
+a packet without a link layer header is sent to the ingress of an Ethernet
+device. It is meant to stop the bridge ebtables targets and
+bond_handle_frame() from writing a MAC address past a short payload into
+struct skb_shared_info.
 
-A NIC with seven upper devices still works with a qdisc on each, also below
-a VRF or a gretap device, or if it has to answer from softirq through four
-nested bridges. But some setups that got through so far do not work any
-more (without KASAN, with it a few more):
+> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+> index 657dbc86c31e2..01b8f0872e3b5 100644
+> --- a/net/sched/act_mirred.c
+> +++ b/net/sched/act_mirred.c
 
- - six nested gretap devices with their default qdisc. Without a qdisc,
-   four are already too many
- - more than five L2TP, VTI or xfrm interfaces
- - one act_mirred redirect between two stacks of five VLANs with a qdisc
- - in the receive path, four nested bridges, and then eight VRF devices
-   with a qdisc
- - three redirects at ingress between stacks of three or more nested
-   bridges
- - answers with IPsec through four nested bridges, if the request came
-   without
- - with a veth device in place of the NIC, a gretap device over seven VLANs
-   with a qdisc, or answers through four nested bridges
- - SYNPROXY through four nested bridges, and TCP resets from netfilter, if
-   br_netfilter does not send them back to the bridge port
+[ ... ]
 
-Fixes: 745e20f1b626 ("net: add a recursion limit in xmit path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v3:
- - Extend the check in __dev_queue_xmit() instead of the one in the IP tunnels,
-   and count redirects, IPsec and bridges at ingress too. v2 said that only
-   tunnels can lead to another stack of devices. That was wrong: the Sashiko
-   review of v1 named L2TP, VTI, xfrm interfaces and act_mirred. I could
-   reproduce these, and found the others
- - Count in sch_direct_xmit(), and only drivers with lltx
- - Leave the check of the IP tunnels as it is
- - Describe that in the changelog, decode the stack trace, and change the
-   subject and the Fixes tag
- - Move the note about the AI assistant below the ---
-v2: https://lore.kernel.org/netdev/20261229140131.731-1-sbfmt06@gmail.com/
- - Leave dev_recursion_level() alone and add a separate helper
- - Leave the limit at 5, and count in net_tx_action() too
-v1: https://lore.kernel.org/netdev/20261228083536.578-1-sbfmt06@gmail.com/
+> @@ -251,6 +252,25 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
+>  	return err;
+>  }
+>  
+> +/* Give a packet from a device without link layer header an empty one */
+> +static int tcf_mirred_add_eth_header(struct sk_buff *skb)
+> +{
+> +	struct ethhdr *eth;
+> +	int err;
+> +
+> +	err = skb_cow_head(skb, ETH_HLEN);
+> +	if (err)
+> +		return err;
+> +
+> +	eth = __skb_push(skb, ETH_HLEN);
+> +	eth_zero_addr(eth->h_dest);
+> +	eth_zero_addr(eth->h_source);
+> +	eth->h_proto = skb->protocol;
+> +	skb_reset_mac_header(skb);
 
-A recursion check in the qdisc path was turned down in March, because of its
-cost in the fast path, in favor of checks in the tunnels that look up a route
-[1]. I tried that first. It took changes in 18 files, from L2TP to Open vSwitch,
-each place that I missed stayed open, and mixes with bridges and redirects at
-ingress still overflowed the stack. For a check in ipvlan, the answer in July
-was to "fix the existing mechanism", and that "a workaround in every virtual
-driver is not an option" [2].
+[Severity: Medium]
+What happens to skb metadata in tcf_mirred_add_eth_header()?
 
-So this version extends the existing check, but adds no counter to the path of
-drivers without lltx, that is, nearly all real NICs. I looked for such drivers
-that send the packet on from ndo_start_xmit(). Besides vti6 I only found teql,
-of which there is one by default and only in the initial namespace, and some
-that send to their lower device, like netvsc and virt_wifi.
+The metadata is the meta_len bytes that end at skb_mac_header(). The helper
+writes 14 bytes in front of skb->data and moves mac_header back, but it
+neither moves the metadata nor clears skb_shinfo(skb)->meta_len.
 
-I did not measure the speed. What a packet costs is a few more tests of
-dev->lltx, the counter for virtual devices with a qdisc and for redirects, and
-for IPsec the counter and disabling BHs around the last dst_output(), which can
-run in process context.
+The new header then overwrites the last min(14, meta_len) bytes of the
+metadata, and the metadata window ends up 14 bytes further down in the
+headroom.
 
-The bridge only counts and checks packets that it passes up to the bridge device
-itself, not those that it forwards. I tried it without: three redirects between
-stacks of four bridges, and then VRF devices, overflow the stack. If the bridges
-only count and don't check, PREEMPT_RT doesn't even need the VRF devices, an
-ICMP error for the packet is enough.
+One sequence that seems to reach this:
 
-This limits how many devices nest, not how much stack each of them needs, so I
-can't promise that no mix overflows. In the worst one that I could build, the
-packet comes through four nested bridges, VRF devices with a qdisc fragment it
-again and again, and at the last device, nft dup in the ip family and an ICMP
-error for the copy follow. That leaves 1.7K of the 16K stack with frame
-pointers, and 1.3K with PREEMPT_RT. With KASAN, the mixes that I ran leave at
-least 6.8K of 32K, and 6.2K with both.
+  - an XDP program on an Ethernet device sets metadata
+  - act_vlan pop_eth on its TC ingress leaves mac_header == data
+  - an act_bpf program updates the metadata
+  - act_mirred redirects to the ingress of another Ethernet device
 
-6.18 needs small context changes in three of the files. I only compiled that.
+A TC BPF program on the target would then get the shifted window through
+bpf_compute_data_pointers(). Before this patch, the redirect left the window
+unchanged.
 
-The bug was found, and this fix and changelog were written, with the help of an
-AI assistant (Claude). It was tested in QEMU on x86-64, also with KASAN and
-PREEMPT_RT.
+The kernel-doc of pskb_expand_head() says to call skb_postpush_data_move()
+before writing to the pushed area, and __bpf_skb_change_head() in
+net/core/filter.c does that for the same kind of push:
 
-[1] https://lkml.iu.edu/2603.0/03799.html
-[2] https://lkml.iu.edu/2607.1/08319.html
+		__skb_push(skb, head_room);
+		skb_postpush_data_move(skb, head_room, 0);
+		memset(skb->data, 0, head_room);
+		skb_reset_mac_header(skb);
 
- drivers/net/ovpn/tcp.c               |  2 ++
- include/linux/netdevice.h            | 40 +++++++++++++++++++++++++---
- include/linux/netdevice_xmit.h       |  1 +
- include/net/ip_tunnels.h             |  2 +-
- include/net/netfilter/nf_recursion.h |  9 +++++--
- net/bridge/br_input.c                | 16 ++++++++++-
- net/core/dev.c                       |  3 +++
- net/ipv6/ip6_vti.c                   |  1 +
- net/l2tp/l2tp_core.c                 |  2 ++
- net/sched/act_mirred.c               |  5 +++-
- net/sched/sch_generic.c              |  5 ++++
- net/xfrm/xfrm_output.c               | 11 ++++++--
- 12 files changed, 87 insertions(+), 10 deletions(-)
+Should this helper do the same, or call skb_metadata_clear()? Clearing looks
+safer when mac_header != data, because skb_data_move() would warn there.
 
-diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-index f6a64e04d9a..cff629a21eb 100644
---- a/drivers/net/ovpn/tcp.c
-+++ b/drivers/net/ovpn/tcp.c
-@@ -404,6 +404,7 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct ovpn_socket *sock,
- 		return;
- 	}
- 
-+	dev_xmit_nest_inc();
- 	if (sock_owned_by_user(sk)) {
- 		/* flushed by ovpn_tcp_release() */
- 		ovpn_tcp_enqueue(peer, skb);
-@@ -416,6 +417,7 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct ovpn_socket *sock,
- 	} else {
- 		ovpn_tcp_send_sock_skb(peer, sk, skb);
- 	}
-+	dev_xmit_nest_dec();
- 	spin_unlock(&sk->sk_lock.slock);
- }
- 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index fa95ce92fab..f549f4f5d09 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3710,10 +3710,15 @@ struct page_pool_bh {
- };
- DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
- 
-+/* XMIT_NEST_LIMIT is for the sum of recursion and nest in softnet_data.xmit. It
-+ * is in half levels, because of bridges in the receive path.
-+ */
- #ifdef CONFIG_KASAN
- #define XMIT_RECURSION_LIMIT	4
-+#define XMIT_NEST_LIMIT		(2 * 6)
- #else
- #define XMIT_RECURSION_LIMIT	8
-+#define XMIT_NEST_LIMIT		(2 * 8)
- #endif
- 
- #ifndef CONFIG_PREEMPT_RT
-@@ -3724,8 +3729,16 @@ static inline int dev_recursion_level(void)
- 
- static inline bool dev_xmit_recursion(void)
- {
--	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) >
--			XMIT_RECURSION_LIMIT);
-+	unsigned int level = __this_cpu_read(softnet_data.xmit.recursion);
-+
-+	return unlikely(level > XMIT_RECURSION_LIMIT ||
-+			2 * level + __this_cpu_read(softnet_data.xmit.nest) >
-+			XMIT_NEST_LIMIT);
-+}
-+
-+static inline void dev_xmit_nest_add(int half_levels)
-+{
-+	__this_cpu_add(softnet_data.xmit.nest, half_levels);
- }
- 
- static inline void dev_xmit_recursion_inc(void)
-@@ -3745,7 +3758,15 @@ static inline int dev_recursion_level(void)
- 
- static inline bool dev_xmit_recursion(void)
- {
--	return unlikely(current->net_xmit.recursion > XMIT_RECURSION_LIMIT);
-+	unsigned int level = current->net_xmit.recursion;
-+
-+	return unlikely(level > XMIT_RECURSION_LIMIT ||
-+			2 * level + current->net_xmit.nest > XMIT_NEST_LIMIT);
-+}
-+
-+static inline void dev_xmit_nest_add(int half_levels)
-+{
-+	current->net_xmit.nest += half_levels;
- }
- 
- static inline void dev_xmit_recursion_inc(void)
-@@ -3759,6 +3780,19 @@ static inline void dev_xmit_recursion_dec(void)
- }
- #endif
- 
-+/* For what else can nest on the stack, but is not in dev_recursion_level():
-+ * drivers called from a qdisc, redirects, IPsec, and tunnels over a socket.
-+ */
-+static inline void dev_xmit_nest_inc(void)
-+{
-+	dev_xmit_nest_add(2);
-+}
-+
-+static inline void dev_xmit_nest_dec(void)
-+{
-+	dev_xmit_nest_add(-2);
-+}
-+
- void __netif_schedule(struct Qdisc *q);
- void netif_schedule_queue(struct netdev_queue *txq);
- 
-diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
-index 286ae5a6101..3e70254eb0a 100644
---- a/include/linux/netdevice_xmit.h
-+++ b/include/linux/netdevice_xmit.h
-@@ -11,6 +11,7 @@ struct net_device;
- struct netdev_xmit {
- 	u16 recursion;
- 	u8  more;
-+	u8  nest;
- #ifdef CONFIG_NET_EGRESS
- 	u8  skip_txqueue;
- #endif
-diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-index 9881fcf57b6..6a62ecb444e 100644
---- a/include/net/ip_tunnels.h
-+++ b/include/net/ip_tunnels.h
-@@ -28,7 +28,7 @@
- #endif
- 
- /* Recursion limit for tunnel xmit to detect routing loops.
-- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
-+ * Unlike XMIT_RECURSION_LIMIT (8), which counts devices, tunnel
-  * recursion involves route lookups and full IP output, consuming much
-  * more stack per level, so a lower limit is needed.
-  */
-diff --git a/include/net/netfilter/nf_recursion.h b/include/net/netfilter/nf_recursion.h
-index 1ac65f7793f..a29bab5bfa2 100644
---- a/include/net/netfilter/nf_recursion.h
-+++ b/include/net/netfilter/nf_recursion.h
-@@ -10,32 +10,37 @@
- static inline bool nf_dev_xmit_recursion(void)
- {
- 	return unlikely(__this_cpu_read(softnet_data.xmit.nf_xmit_skb_recursion) >
--			NF_RECURSION_LIMIT);
-+			NF_RECURSION_LIMIT) || dev_xmit_recursion();
- }
- 
- static inline void nf_dev_xmit_recursion_inc(void)
- {
- 	__this_cpu_inc(softnet_data.xmit.nf_xmit_skb_recursion);
-+	dev_xmit_nest_inc();
- }
- 
- static inline void nf_dev_xmit_recursion_dec(void)
- {
- 	__this_cpu_dec(softnet_data.xmit.nf_xmit_skb_recursion);
-+	dev_xmit_nest_dec();
- }
- #else
- static inline bool nf_dev_xmit_recursion(void)
- {
--	return unlikely(current->net_xmit.nf_xmit_skb_recursion > NF_RECURSION_LIMIT);
-+	return unlikely(current->net_xmit.nf_xmit_skb_recursion > NF_RECURSION_LIMIT) ||
-+	       dev_xmit_recursion();
- }
- 
- static inline void nf_dev_xmit_recursion_inc(void)
- {
- 	current->net_xmit.nf_xmit_skb_recursion++;
-+	dev_xmit_nest_inc();
- }
- 
- static inline void nf_dev_xmit_recursion_dec(void)
- {
- 	current->net_xmit.nf_xmit_skb_recursion--;
-+	dev_xmit_nest_dec();
- }
- #endif
- 
-diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index 74f8436dd90..d628bbae547 100644
---- a/net/bridge/br_input.c
-+++ b/net/bridge/br_input.c
-@@ -26,8 +26,22 @@
- static int
- br_netif_receive_skb(struct net *net, struct sock *sk, struct sk_buff *skb)
- {
-+	int err;
-+
- 	br_drop_fake_rtable(skb);
--	return netif_receive_skb(skb);
-+	/* A nested bridge takes about half as much stack as a device with a
-+	 * qdisc.
-+	 */
-+	dev_xmit_nest_add(1);
-+	if (dev_xmit_recursion()) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-+		err = NET_RX_DROP;
-+	} else {
-+		err = netif_receive_skb(skb);
-+	}
-+	dev_xmit_nest_add(-1);
-+
-+	return err;
- }
- 
- static int br_pass_frame_up(struct sk_buff *skb, bool promisc)
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e415e..3e2e9a723ce 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5069,6 +5069,9 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
- 
- 	trace_net_dev_queue(skb);
- 	if (q->enqueue) {
-+		if (dev->lltx && dev_xmit_recursion())
-+			goto recursion_alert;
-+
- 		rc = __dev_xmit_skb(skb, q, dev, txq);
- 		goto out;
- 	}
-diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
-index c7902783915..4e77dd2b747 100644
---- a/net/ipv6/ip6_vti.c
-+++ b/net/ipv6/ip6_vti.c
-@@ -920,6 +920,7 @@ static void vti6_dev_setup(struct net_device *dev)
- 	dev->max_mtu = IP_MAX_MTU - sizeof(struct ipv6hdr);
- 	dev->flags |= IFF_NOARP;
- 	dev->addr_len = sizeof(struct in6_addr);
-+	dev->lltx = true;
- 	netif_keep_dst(dev);
- 	/* This perm addr will be used as interface identifier by IPv6 */
- 	dev->addr_assign_type = NET_ADDR_RANDOM;
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b..a321c87a8af 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -1328,7 +1328,9 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 		break;
- 	}
- 
-+	dev_xmit_nest_inc();
- 	ret = l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
-+	dev_xmit_nest_dec();
- 
- out_unlock:
- 	spin_unlock(&sk->sk_lock.slock);
-diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
-index 6b142e8b678..49936cb9bc7 100644
---- a/net/sched/act_mirred.c
-+++ b/net/sched/act_mirred.c
-@@ -239,6 +239,7 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
- {
- 	int err;
- 
-+	dev_xmit_nest_inc();
- 	if (!want_ingress) {
- 		err = tcf_dev_queue_xmit(skb, dev_queue_xmit);
- 	} else {
-@@ -248,6 +249,7 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
- 		else
- 			err = netif_receive_skb(skb);
- 	}
-+	dev_xmit_nest_dec();
- 
- 	return err;
- }
-@@ -454,7 +456,8 @@ TC_INDIRECT_SCOPE int tcf_mirred_act(struct sk_buff *skb,
- 	xmit = this_cpu_ptr(&softnet_data.xmit);
- #endif
- 	if (unlikely(xmit->sched_mirred_nest >= MIRRED_NEST_LIMIT ||
--		     skb->tc_depth >= MIRRED_DEFER_LIMIT)) {
-+		     skb->tc_depth >= MIRRED_DEFER_LIMIT ||
-+		     dev_xmit_recursion())) {
- 		net_warn_ratelimited("Packet exceeded mirred recursion limit on dev %s\n",
- 				     netdev_name(skb->dev));
- 		return TC_ACT_SHOT;
-diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index b9442dff018..0639504476d 100644
---- a/net/sched/sch_generic.c
-+++ b/net/sched/sch_generic.c
-@@ -406,6 +406,9 @@ bool sch_direct_xmit(struct sk_buff *skb, struct Qdisc *q,
- #endif
- 
- 	if (likely(skb)) {
-+		/* The driver may send the packet on, on this stack */
-+		if (dev->lltx)
-+			dev_xmit_nest_inc();
- 		HARD_TX_LOCK(dev, txq, smp_processor_id());
- 		if (!netif_xmit_frozen_or_stopped(txq))
- 			skb = dev_hard_start_xmit(skb, dev, txq, &ret);
-@@ -413,6 +416,8 @@ bool sch_direct_xmit(struct sk_buff *skb, struct Qdisc *q,
- 			qdisc_maybe_clear_missed(q, txq);
- 
- 		HARD_TX_UNLOCK(dev, txq);
-+		if (dev->lltx)
-+			dev_xmit_nest_dec();
- 	} else {
- 		if (root_lock)
- 			spin_lock(root_lock);
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index 63886ceb55b..71c1e004860 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -605,8 +605,15 @@ int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err)
- 		if (unlikely(err != 1))
- 			goto out;
- 
--		if (!skb_dst(skb)->xfrm)
--			return dst_output(net, sk, skb);
-+		if (!skb_dst(skb)->xfrm) {
-+			/* This is one more IP output on the same stack */
-+			local_bh_disable();
-+			dev_xmit_nest_inc();
-+			err = dst_output(net, sk, skb);
-+			dev_xmit_nest_dec();
-+			local_bh_enable();
-+			return err;
-+		}
- 
- 		err = nf_hook(skb_dst(skb)->ops->family,
- 			      NF_INET_POST_ROUTING, net, sk, skb,
+> +	__skb_pull(skb, ETH_HLEN);
+> +	return 0;
+> +}
+> +
+>  static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+>  			     struct net_device *dev,
+>  			     const bool m_mac_header_xmit, int m_eaction,
+> @@ -316,6 +336,15 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+>  		}
+>  	}
+>  
+> +	/* Receive handlers of Ethernet devices rely on the Ethernet header */
+> +	if (want_ingress && dev->type == ARPHRD_ETHER &&
+
+[Severity: Medium]
+Could the two checks in this condition be swapped, so that dev->type is
+only read for packets that lack an Ethernet header?
+
+Before this patch, the want_ingress path in tcf_mirred_to_dev() read
+dev->flags and dev->state for each packet, which are both in the
+net_device_read_txrx cacheline group, but not dev->type. The type is
+only looked at when the action is configured, and the result is cached
+in m->tcfm_mac_header_xmit.
+
+Now dev->type is loaded for every packet that is redirected or mirrored
+to ingress. It is outside of the fast path cacheline groups in struct
+net_device, and only a few bytes in front of dev->stats:
+
+	unsigned short		type;
+	unsigned char		min_header_len;
+	unsigned char		name_assign_type;
+
+	int			group;
+
+	struct net_device_stats	stats; /* not used by modern drivers */
+
+This can be an extra cache miss per packet. With a driver that still
+updates dev->stats, the line may also bounce between CPUs.
+
+The length check only needs skb_to_send->data, head and mac_header. The
+same function has just used data, head and the adjacent network_header
+for at_nh, so these should already be in the cache. For the common
+Ethernet to Ethernet case the length check is false, and with it first
+dev->type would not be read at all:
+
+	if (want_ingress &&
+	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
+	    dev->type == ARPHRD_ETHER &&
+	    tcf_mirred_add_eth_header(skb_to_send)) {
+
+Neither check has side effects, so the result is the same. This is a
+performance concern only. It comes from reading the source and the
+structure layout, and was not measured.
+
+[Severity: High]
+Can dev->type in tcf_mirred_to_dev() disagree with the rx_handler that is
+registered on the target?
+
+A tap device can be enslaved to a balance-alb bond while it is ARPHRD_ETHER,
+then set down and changed to a type such as ARPHRD_NONE with TUNSETLINK.
+bond_slave_netdev_event() in drivers/net/bonding/bond_main.c refuses this
+only in 802.3ad mode:
+
+	case NETDEV_PRE_TYPE_CHANGE:
+		if (BOND_MODE(bond) == BOND_MODE_8023AD)
+			return NOTIFY_BAD;
+		break;
+
+bond_handle_frame() stays registered on the tap, and the bond itself remains
+an Ethernet bridge port.
+
+If the tap is set up again and act_mirred redirects a short L3 packet to its
+ingress, this condition is false and no header is added. bond_handle_frame()
+then runs with mac_header == data:
+
+		if (unlikely(skb_cow_head(skb,
+					  skb->data - skb_mac_header(skb)))) {
+		...
+		bond_hw_addr_copy(eth_hdr(skb)->h_dest, bond->dev->dev_addr,
+				  bond->dev->addr_len);
+
+Would this still write the MAC address into struct skb_shared_info when the
+payload ends at skb->end, as in the changelog? This comes from reading the
+source and was not run.
+
+[Severity: Medium]
+Is the dev->type check still valid when the packet is delivered in the
+egress to ingress case?
+
+There, tcf_mirred_forward() calls netif_rx(), so tcf_mirred_to_dev() checks
+the type at queue time, but the rx_handler is looked up later from
+process_backlog(), in a separate RCU read-side section:
+
+  tcf_mirred_to_dev(bond0)
+    bond0->type is not ARPHRD_ETHER, no header added
+    netif_rx()
+
+  the non-Ethernet slave of bond0 is released
+  an Ethernet slave is added, bond_ether_setup() changes bond0->type
+  br_add_if() registers the bridge rx_handler on bond0
+
+  process_backlog()
+    __netif_receive_skb()
+      br_handle_frame() sees a packet without an Ethernet header
+
+An ebtables snat rule could then write past the payload.
+
+The packet has to stay in the backlog across several RTNL operations, and it
+was not shown that such a delay occurs in practice. Is there something that
+drains the backlog in between and rules this out?
+
+[Severity: Low]
+Is the change for generic XDP on ingress mirrors intended?
+
+This condition in tcf_mirred_to_dev() applies to mirrors as well as
+redirects, but only the redirect branch calls skb_set_redirected().
+netif_receive_generic_xdp() in net/core/dev.c has these two checks:
+
+	if (skb_is_redirected(skb))
+		return XDP_PASS;
+
+	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
+	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
+		return XDP_PASS;
+
+A packet mirrored from an L3 device used to be skipped by the second check.
+With the added header it passes both, so a generic XDP program on the
+Ethernet target now runs on it and sees an all-zero Ethernet header.
+
+This matches what already happens for mirrors from Ethernet devices, but
+could the changelog mention it?
+
+> +	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
+
+[Severity: Medium]
+Does this length check in tcf_mirred_to_dev() recognize ipgre tunnels that
+use ipgre_header_ops?
+
+These are tunnels with no remote address that are not collect_md, or with a
+multicast remote and CONFIG_NET_IPGRE_BROADCAST. For them, __ipgre_rcv() in
+net/ipv4/ip_gre.c leaves mac_header at the outer IPv4 header:
+
+		if (tunnel->dev->header_ops == &ipgre_header_ops)
+			skb_pop_mac_header(skb);
+		else
+			skb_reset_mac_header(skb);
+
+The distance from mac_header to data is then at least 24 bytes, so no
+Ethernet header is added and the target parses the outer IPv4 header as
+Ethernet.
+
+If the target is a bridge port, the is_valid_ether_addr() check in
+br_handle_frame() normally accepts the bytes it takes for h_source (frag_off,
+ttl, protocol and checksum). The bridge can then learn a bogus address and
+flood the packet with a garbage Ethernet header.
+
+There is no out-of-bounds write in this case, and the forwarding is the same
+as before the patch. Could the check also look at the type of the source
+device, for example with dev_is_mac_header_xmit()?
+
+> +	    tcf_mirred_add_eth_header(skb_to_send)) {
+> +		if (skb_to_send != skb)
+> +			kfree_skb(skb_to_send);
+> +		goto err_cant_do;
+> +	}
+> +
+
+[Severity: High]
+The v2 notes say:
+
+  "Dropping these packets in the bridge or in bonding is not needed with this
+  patch."
+
+Is that right for act_vlan pop_eth on the ingress of the port itself? That
+path never reaches tcf_mirred_to_dev().
+
+tcf_vlan_act() in net/sched/act_vlan.c calls skb_eth_pop(), which leaves
+mac_header at the start of the payload:
+
+	skb_pull_rcsum(skb, ETH_HLEN);
+	skb_reset_mac_header(skb);
+	skb_reset_mac_len(skb);
+
+If the action returns ok or pipe, the packet continues to the rx_handler of
+the same device:
+
+  __netif_receive_skb_core()
+    sch_handle_ingress()
+      tcf_vlan_act()
+        skb_eth_pop()
+    br_handle_frame() or bond_handle_frame()
+
+With an ebtables snat rule on a bridge port, ebt_snat_tg() in
+net/bridge/netfilter/ebt_snat.c then does:
+
+	if (skb_ensure_writable(skb, 0))
+		return EBT_DROP;
+
+	ether_addr_copy(eth_hdr(skb)->h_source, info->mac);
+
+ebt_dnat_tg() has the same kind of write. So does bond_handle_frame() for a
+balance-alb slave whose bond is a bridge port.
+
+For a frame with a payload of a few bytes that ends at skb->end, can this
+write into struct skb_shared_info in the same way as the reported crash? It
+needs only tc, bridge, bonding and ebtables configuration, and no BPF. This
+was derived from the source and not run.
+
+Would a check in the receive handlers, or in the common path before the
+rx_handler is called, cover this as well?
+
+[Severity: High]
+The v2 notes also say that fixing this in act_mirred covers all receive
+handlers. Does that include packets moved by bpf_redirect_peer()?
+
+In skb_do_redirect() in net/core/filter.c, the BPF_F_PEER branch without
+BPF_F_EGRESS has no check for a link layer header:
+
+		skb_scrub_packet(skb, false);
+		if (flags & BPF_F_EGRESS)
+			return __bpf_redirect(skb, dev, 0);
+		if (unlikely(!skb_at_tc_ingress(skb)))
+			goto out_drop;
+		skb->dev = dev;
+		dev_sw_netstats_rx_add(dev, skb->len);
+		return -EAGAIN;
+
+If a program on the TC ingress of an L3 tunnel redirects to a veth peer this
+way, __netif_receive_skb_core() goes to another_round and runs the peer's
+rx_handler with mac_header still at the start of the payload.
+
+If the peer is a bridge port with an ebtables snat rule, or a balance-alb
+slave whose bond is a bridge port, can ebt_snat_tg() or bond_handle_frame()
+still write a MAC address over a missing Ethernet header?
+
+This needs the privilege to load and attach a tc BPF program, so it is
+narrower than the act_mirred case. It was also derived from the source and
+not run.
+
+>  	skb_to_send->skb_iif = skb->dev->ifindex;
+>  	skb_to_send->dev = dev;
+>
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140106.657-1-sbfmt06%40gmail.com
